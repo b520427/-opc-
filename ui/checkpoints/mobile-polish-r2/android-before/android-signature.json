@@ -1,0 +1,22 @@
+{
+  "apkSHA256": "457aa54470b86cbcd52cb5723f36a6b1baaf3bbbc841d235caf31a051340077f",
+  "kind": "本机预览调试证书",
+  "schemes": {
+    "v1": false,
+    "v2": true,
+    "v3": true,
+    "v3.1": false,
+    "v4": false
+  },
+  "signers": 1,
+  "certificateDN": "CN=Jianz Local Preview, O=Local Development, C=CN",
+  "certificateSHA256": "b0d69d17719bfd450398c3ce4f2be2fdc0f55a6e7b3914c7bf6d9ed3f60e042b",
+  "keyAlgorithm": "RSA",
+  "keyBits": 2048,
+  "sourceStamp": false,
+  "rootPages": {
+    "见作-手机交互预览.html": "532daea0a690abe4db3e8ad2a45e8dfdf14576ad829209730cb21f779b898149",
+    "灵感星球-首页预览.html": "532daea0a690abe4db3e8ad2a45e8dfdf14576ad829209730cb21f779b898149"
+  },
+  "embeddedSHA256": "532daea0a690abe4db3e8ad2a45e8dfdf14576ad829209730cb21f779b898149"
+}

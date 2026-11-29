@@ -1,0 +1,6 @@
+<import src="../../templates/grid.wxml"/>
+<view class="page" wx:if="{{featured}}">
+  <view class="mast"><view class="brand">见作</view><text class="meta">河北地质大学 · 校园 AI 作品社区</text></view>
+  <view class="feature exhibit"><image class="backdrop" src="{{featured.cover}}" mode="aspectFill"/><view class="shade"/><view class="featureBody"><text class="featureMeta">本周试用精选 · {{featured.type}}</text><view class="display">{{featured.title}}</view><view>{{featured.short}}</view><view class="byline">{{featured.authorName}} · {{featured.college}}</view><view class="featureActions"><navigator class="heroAction" url="/pages/detail/detail?id={{featured.id}}">查看作品 →</navigator><navigator class="heroLink" url="/pages/trial/trial?id={{featured.id}}">{{featured.delivery==='android'?'体验说明':'直接试用'}}</navigator></view></view><button class="carousel" bindtap="next" aria-label="下一件精选作品">{{at+1}} / {{total}}　›</button></view>
+  <view class="section"><text>校园作品</text><navigator class="link" open-type="switchTab" url="/pages/plaza/plaza">全部作品 →</navigator></view><template is="grid" data="{{works:others}}"/>
+</view>

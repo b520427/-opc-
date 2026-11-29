@@ -1,0 +1,111 @@
+const desktopNav=document.getElementById('jz-side-nav');
+const storageKey='jianz.workspace.v1';
+const savedWorks=new Set(), recentWorks=new Map();
+let deskMode='works', persistFailed=false;
+Object.assign(glyph,{
+  bookmark:'M6 4h12v17l-6-4-6 4z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
+  edit:'m5 15 11-11 4 4L9 19l-5 1zM13 7l4 4', compass:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 9l-2 4-4 2 2-4z',
+  bell:'M5 17h14l-2-3v-4a5 5 0 0 0-10 0v4zm5 3h4'
+});
+function safeWorkUrl(value){
+  try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}
+}
+function restoreWorkspace(){
+  try{
+    const nativeSnapshot=window.JianzWorkspace?.read();
+    const snapshot=nativeSnapshot??localStorage.getItem(storageKey);
+    const d=JSON.parse(snapshot||'null');
+    if(!d||d.version!==1)return;
+    if(Array.isArray(d.own)) for(const p of d.own){
+      if(!p||p.author!=='me'||typeof p.id!=='string'||!/^work-[0-9a-z-]+$/.test(p.id)||getP(p.id)||(p.url?!safeWorkUrl(p.url):!p.sample)||!types.includes(p.type)||!co.includes(p.college)||!Object.prototype.hasOwnProperty.call(covers,p.art)||!Array.isArray(p.tags)||!['title','short','desc','date'].every(k=>typeof p[k]==='string'))continue;
+      works.push(p);
+    }
+    restoreStudio(d); restoreSocial(d); restoreCreation(d);
+    if(Array.isArray(d.searchHistory))searchHistory=[...new Set(d.searchHistory.filter(s=>typeof s==='string' && s.trim()).map(s=>s.slice(0,100)))].slice(0,10);
+    for(const [target,patch] of [[me,d.me],[threads,d.threads],[mineReviews,d.reviews],[authStates,d.auth]]){
+      if(patch&&typeof patch==='object'&&!Array.isArray(patch))for(const [key,value] of Object.entries(patch))if(!['__proto__','constructor','prototype'].includes(key))target[key]=value;
+    }
+    if(Array.isArray(d.posts)&&d.posts.every(p=>p&&typeof p.id==='string'&&Array.isArray(p.reply))) posts.splice(0,posts.length,...d.posts);
+    for(const [list,target] of [[d.saved,savedWorks],[d.liked,liked],[d.read,joinedReads]]) if(Array.isArray(list))list.filter(id=>typeof id==='string').forEach(id=>target.add(id));
+    if(Array.isArray(d.recent))for(const item of d.recent)if(Array.isArray(item)&&getP(item[0])&&Number.isFinite(item[1]))recentWorks.set(item[0],item[1]);
+    if(window.JianzWorkspace && nativeSnapshot==null) persistFailed=!window.JianzWorkspace.write(snapshot);
+  }catch{persistFailed=true}
+}
+function saveWorkspace(){
+  try{
+    const snapshot=JSON.stringify({version:1,...socialSnapshot(),...creationSnapshot(),searchHistory,candidates:[...candidates],feedback:feedbackRecords,own:works.filter(p=>p.author==='me'),me,threads,posts,reviews:mineReviews,auth:authStates,saved:[...savedWorks],liked:[...liked],read:[...joinedReads],recent:[...recentWorks]});
+    if(window.JianzWorkspace) persistFailed=!window.JianzWorkspace.write(snapshot);
+    else { localStorage.setItem(storageKey,snapshot); persistFailed=false; }
+  }catch{persistFailed=true}
+  refreshDraftSaveStatus();
+  return !persistFailed;
+}
+let toastTimer;
+function dismissConfirmation(){clearTimeout(toastTimer);const toast=document.getElementById('jz-toast');if(toast){toast.hidden=true;toast.textContent=''}}
+function confirmation(text){
+  const toast=document.getElementById('jz-toast');
+  toast.textContent=persistFailed?'已更新当前页面，但无法保存到本机。':text;
+  toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{toast.hidden=true},3200);
+}
+function saveButton(p){const on=savedWorks.has(p.id);return `<button type="button" class="secondary save-work" data-act="save-work" data-id="${e(p.id)}" aria-pressed="${on}">${ic('bookmark',17)}<span>${on?'已收藏':'收藏作品'}</span></button>`}
+function updateSave(node,id){
+  if(!getP(id))return;
+  const on=!savedWorks.has(id);if(on)savedWorks.add(id);else savedWorks.delete(id);
+  saveWorkspace();node.setAttribute('aria-pressed',String(on));node.querySelector('span').textContent=on?'已收藏':'收藏作品';confirmation(on?'已加入我的收藏':'已取消收藏');
+}
+function recordTrial(id){
+  if(!getP(id))return;
+  recentWorks.delete(id);recentWorks.set(id,Date.now());
+  if(recentWorks.size>30)recentWorks.delete(recentWorks.keys().next().value);
+  saveWorkspace();
+}
+function jumpTab(i){
+  if(active!==i)routes[i]=[{page:pages[i],id:''}];
+  changeTab(i);
+  body.scrollTop=0;
+}
+function itemLinks(items){return items.map((p,i)=>listRow(p,i+1,`${p.heat} 人试用`,`${p.type} · ${p.college}`)).join('')}
+function shelfContents(){
+  const rising=rankedWorks(works,'rise',7).slice(0,3);
+  return `<section class="shelf-card"><div class="shelf-heading"><h2>${ic('trend',18)} 本周上升榜</h2>${ib('rise-board','查看完整上升榜','arrow')}</div>
+    ${rising.map((p,i)=>`<button type="button" class="trend-row" data-act="open" data-id="${e(p.id)}"><b>${String(i+1).padStart(2,'0')}</b><span><strong>${e(p.title)}</strong><small>${e(p.college)}</small></span><em>↗ ${usage(p,7).growth}</em></button>`).join('')}</section>
+    <section class="shelf-card"><div class="shelf-heading"><h2>${ic('forum',18)} 校园热议</h2>${ib('showcase-forum','全部讨论','arrow')}</div>
+    ${posts.slice(0,2).map(p=>`<button class="shelf-thread" type="button" data-act="forum-thread" data-id="${e(p.id)}"><strong>${e(p.title)}</strong><small>${e(p.kind)} · ${p.reply.length} 条回复</small></button>`).join('')}</section>
+    <button class="mentor-gate" type="button" data-act="mentors">${ic('folder',20)}<span>导师候选夹</span>${ic('chevron',16)}</button>`;
+}
+function showcaseNav(){
+  const unread=Object.keys(threads).filter(id=>!joinedReads.has(id)).length;
+  document.getElementById('jz-unread').textContent=unread||'';
+  document.getElementById('jz-mini-avatar').innerHTML=avatar('me');
+  document.getElementById('jz-mini-name').textContent=me.name;
+  document.getElementById('jz-location').textContent=body.querySelector('h1')?.textContent||navnames[active];
+  desktopNav.querySelectorAll('button').forEach(node=>{
+    const current=node.dataset.act==='mentors'?['mentors','guidance','project-card'].includes(curr().page):node.dataset.act==='library'?curr().page==='mine'&&deskMode===node.dataset.id:node.dataset.act==='tab'&&Number(node.dataset.id)===active&&!['mentors','guidance','project-card'].includes(curr().page)&&(active!==3||deskMode==='works');
+    if(current)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');
+  });
+}
+function homeShowcase(p,at,n){
+  return `<section class="exhibit" data-art="${e(p.art)}" aria-label="本周精选作品"><div class="exhibit-image">${cover(p,true)}<span class="feature-stamp">${ic('spark',14)} 本周精选</span></div><div class="exhibit-content"><div class="exhibit-label">${e(p.task||p.type)}<span> / </span>${e(p.type)}</div><strong class="exhibit-title">${e(p.title)}</strong><p>${e(p.short)}</p><div class="exhibit-meta">${avatar(p.author)}<span>${e(getA(p.author).name)} · ${e(p.college)}</span></div><div class="exhibit-actions"><button type="button" class="exhibit-cta" data-act="open" data-id="${e(p.id)}" aria-label="查看作品：${e(p.title)}">查看作品 ${ic('arrow',16)}</button>${btn('experience',p.delivery==='android'?'体验说明':'直接试用','',p.id,'exhibit-try')}</div></div><div class="exhibit-switch">${ib('cycle','上一件精选作品','back','-1')}<span>${String(at+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span>${ib('cycle','下一件精选作品','chevron','1')}</div></section>`;
+}
+function featureIndex(){
+  const nav=(a,id,k,t)=>`<button type="button" class="side-item" data-act="${a}" data-id="${id}" aria-label="${t}">${ic(k,19)}<span>${t}</span></button>`;
+  desktopNav.innerHTML=nav('tab',0,'compass','首页')+nav('tab',1,'square','作品广场')+nav('tab',2,'forum','论坛')+'<p class="side-label">我的工作台</p>'+nav('mentors','','folder','导师候选夹')+nav('library','saved','bookmark','我的收藏')+nav('library','liked','heart','我的点赞')+nav('library','recent','clock','试用足迹')+nav('tab',3,'user','个人中心');
+  root.querySelector('#jz-top-controls').innerHTML=`<button type="button" class="global-search" data-act="global-search">${ic('search',16)}<span>搜索作品</span><kbd>Ctrl K</kbd></button>${ib('inbox','私信','tray','','top-bell')}<span id="jz-unread" aria-hidden="true"></span>${btn('publish','发布作品','plus','','primary top-publish')}`;
+  root.querySelector('.side-footer').innerHTML=`<button type="button" class="side-profile" data-act="tab" data-id="3"><span id="jz-mini-avatar"></span><span class="side-profile-text"><strong id="jz-mini-name"></strong><small>个人工作台</small></span>${ic('chevron',14)}</button>`;
+}
+function profileShelf(){
+  const own=works.filter(p=>p.author==='me').sort((a,b)=>b.id.localeCompare(a.id));
+  const saved=[...savedWorks].reverse().map(getP).filter(Boolean), recent=[...recentWorks.keys()].reverse().map(getP).filter(Boolean);
+  const likes=[...liked].reverse().map(getP).filter(Boolean);
+  const articles=posts.filter(post=>post.author==='me').sort((a,b)=>(b.time||0)-(a.time||0));
+  const drafts=contentDraftEntries();
+  const shelves={works:[own,'作品','还没有发布作品'],articles:[articles,'文章','还没有发布文章'],drafts:[drafts,'草稿','没有未完成的草稿'],liked:[likes,'点赞','还没有点赞作品'],saved:[saved,'收藏','还没有收藏作品'],recent:[recent,'足迹','还没有试用记录']};
+  const [list,label,empty]=shelves[deskMode]||shelves.works;
+  const mainTabs=['works','articles','drafts'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
+  const historyTabs=['liked','saved','recent'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
+  let content;
+  if(deskMode==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty">${ic('file',26)}<h3>${empty}</h3><p>写到一半的作品和文章会保存在这里。</p></div>`;
+  else if(deskMode==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty">${ic('file',26)}<h3>${empty}</h3>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
+  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,deskMode==='works'?'管理':'查看',p.short)).join('')}</div>`:`<div class="empty">${ic(({works:'folder',liked:'heart',saved:'bookmark',recent:'clock'})[deskMode]||'folder',26)}<h3>${empty}</h3>${btn(deskMode==='works'?'publish':'profile-plaza',deskMode==='works'?'发布第一件作品':'去作品广场','arrow','','secondary')}</div>`;
+  return `<section class="section profile-shelf"><h2>我的内容</h2><div class="tabs desk-tabs" role="group" aria-label="我的内容分类">${chips(mainTabs,deskMode,'desk-mode','tab')}</div><div class="content-history" role="group" aria-label="我的浏览记录">${chips(historyTabs,deskMode,'desk-mode','content-history-tab')}</div>${['liked','saved','recent'].includes(deskMode)?`<h3 class="content-history-title">我的${label}</h3>`:''}${content}</section>`;
+}

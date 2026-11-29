@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-23T07:23:11.575228+00:00",
+  "device": "127.0.0.1:16417",
+  "apkSHA256": "504af1a014c000c6ceb855718cc6a65f99f239b7117ee36ccc11775bbb94a8ab",
+  "htmlSHA256": "15972fb1ce3626f3d32ce1afbe07d24890a1e75849ff1bb4b65b2b76b3ec6c2c",
+  "restored": {
+    "size": "Physical size: 1440x2560",
+    "density": "Physical density: 360",
+    "fixed": "default",
+    "rotation": "free",
+    "rawRotation": "1",
+    "accelerometer": "1",
+    "night": "Night mode: no"
+  },
+  "instanceIndex": "1",
+  "androidStarted": false,
+  "processStarted": false,
+  "captureHashes": {
+    "android-portrait.png": "9fd74fad6d389e56ec95c5f7d265587c969d7657193f0df2d4e848f17b6563ee",
+    "android-portrait-detail.png": "27b3cfae67cc19747a61741d244f912d6776506aaedd955f12395c6918db9d92",
+    "android-portrait-forum.png": "cfb0ac04f3c1056a4eda6415142436299b68dff9fccb91e2f48f4df08cb7f17c",
+    "android-portrait-search-ime.png": "7fd0c4a674356dd8c0f1abb239a671ba12aba8ca076cc9bbffc7b8e55ac38233",
+    "android-portrait-filter.png": "a0d98ceb329f3be56584d2e12f94f079bc93711206cd4c255fba474e58f4275f"
+  }
+}

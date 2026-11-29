@@ -1,0 +1,9 @@
+{
+  "suite": "search-input",
+  "script": "verify_planet_search.py",
+  "html_sha256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "status": "passed",
+  "checked_at": "2026-11-23T06:56:20.535136+00:00",
+  "seconds": 4.7,
+  "exit_code": 0
+}

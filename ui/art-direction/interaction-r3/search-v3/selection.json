@@ -1,0 +1,28 @@
+{
+  "batch": "search-v3",
+  "selected": 1,
+  "reason": "第一稿保留返回按钮，页名与右侧小龙决定了稳定的页首；整行搜索及圆润焦点最清楚，结果为真实可落地的横向作品卡。保留原产品的分类与筛选，展示实际作品封面、简介和作者，不采用模型虚构的作品统计。",
+  "candidates": [
+    {
+      "candidate": 1,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "d37f5dcbb6524a430aa7bd54d69edd5d8ab9bd242eeb407b2714f3c58edeb50a"
+    },
+    {
+      "candidate": 2,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "9dcd9b7037e2d5d975ba1c44c4aaea45024dfe624aa5392a0d1fbf164ec3389c"
+    },
+    {
+      "candidate": 3,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "f51cd527277393f85bc6f6d7dcc93da02ba4ef8fb708af17ede643cb41ac43d4"
+    }
+  ]
+}

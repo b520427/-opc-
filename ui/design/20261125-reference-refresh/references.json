@@ -1,0 +1,62 @@
+[
+  {
+    "index": 1,
+    "file": "references/ref-01.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-72d86433-3e43-4b6e-8b7a-bfbcd97e955d.jpg",
+    "sha256": "95671617a7e25015b217eb15966d9133ce9234bf1b964fe1d4f188b950c667ed"
+  },
+  {
+    "index": 2,
+    "file": "references/ref-02.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-bacecb77-7374-458a-afec-3a4e8a6b8ea0.jpg",
+    "sha256": "2a05e93886bb2910d6238712ed40b0fb4d5482355cea5b111226782d9ea1a5ee"
+  },
+  {
+    "index": 3,
+    "file": "references/ref-03.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-f55ad569-5935-4692-b4c9-ede65ee38fce.jpg",
+    "sha256": "147a9552ca2df7833216090bd90d985d3875ab7952aad6ec20b0dda7482c90e5"
+  },
+  {
+    "index": 4,
+    "file": "references/ref-04.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-fd419d00-748d-4e84-a6eb-af319bf9f109.jpg",
+    "sha256": "3f3256ce72f06e4ce3c247266a4fceb5cfea1d73b98917c8eb680ebf2e394248"
+  },
+  {
+    "index": 5,
+    "file": "references/ref-05.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-97b33646-defa-4933-9403-256265d1300f.jpg",
+    "sha256": "3d26ebda3b340d0b06fda4a195952ac22bc3c3eeb5c858c8cccb0c13da8b4967"
+  },
+  {
+    "index": 6,
+    "file": "references/ref-06.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-5b7a1b9d-6cbf-4766-be9d-260f4ea210f8.jpg",
+    "sha256": "1439e387831a7c5a0e7d2bc628a552b4f6235289c657e3b002b7d0ca79e5fb4d"
+  },
+  {
+    "index": 7,
+    "file": "references/ref-07.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-22d02381-86b1-4939-90d4-5346f268eb7d.jpg",
+    "sha256": "34806caa4dc4ad4219b32a4bca6eebf95c758c4a2a35025e277cd3a77281057c"
+  },
+  {
+    "index": 8,
+    "file": "references/ref-08.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-bfdb79f4-9c3c-48d4-a2a3-2368bf575a2e.jpg",
+    "sha256": "6493d19e7e55632545fe08846c04498e598e3f5116627b06bd880e397fec637e"
+  },
+  {
+    "index": 9,
+    "file": "references/ref-09.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-4bf589af-5544-433f-9e88-424f986d5715.jpg",
+    "sha256": "710127656d8fd298ba6b976b08629a9474824c342ac018cdf3863bede7aa5dac"
+  },
+  {
+    "index": 10,
+    "file": "references/ref-10.jpg",
+    "source": "C:/Users/Administrator/AppData/Local/Temp/codex-clipboard-507a6d94-ca64-40ed-895e-ca2096a8b91c.jpg",
+    "sha256": "aad24a91936595e85adf5b0c3d3b83f6b31d9fe1b6ee3e5832129880f32b0f1c"
+  }
+]

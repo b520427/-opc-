@@ -1,0 +1,89 @@
+{
+  "checked_at": "2026-11-23T05:00:22.526585+00:00",
+  "preview_sha256": "824f4c6fd5b8f412896b135823fd3bf40083ad99f748261744505f1f2e339405",
+  "viewport": [
+    390,
+    844
+  ],
+  "routes": {
+    "home": {
+      "before": {
+        "top": 0,
+        "height": 764,
+        "content": 958,
+        "dockHeight": 80,
+        "dockTop": 764,
+        "viewport": 844,
+        "mainAtBottom": false
+      },
+      "concealed": {
+        "top": 75,
+        "height": 844,
+        "content": 958,
+        "dockHeight": 80,
+        "dockTop": 866,
+        "viewport": 844,
+        "mainAtBottom": true
+      },
+      "peak_scroll_px": 75,
+      "wake_gesture_px": -24
+    },
+    "discover": {
+      "before": {
+        "top": 0,
+        "height": 764,
+        "content": 1286,
+        "dockHeight": 80,
+        "dockTop": 764,
+        "viewport": 844,
+        "mainAtBottom": false
+      },
+      "concealed": {
+        "top": 75,
+        "height": 844,
+        "content": 1286,
+        "dockHeight": 80,
+        "dockTop": 866,
+        "viewport": 844,
+        "mainAtBottom": true
+      },
+      "peak_scroll_px": 75,
+      "wake_gesture_px": 24
+    },
+    "forum": {
+      "before": {
+        "top": 0,
+        "height": 764,
+        "content": 798,
+        "dockHeight": 80,
+        "dockTop": 764,
+        "viewport": 844,
+        "mainAtBottom": false
+      },
+      "concealed": {
+        "top": 0,
+        "height": 844,
+        "content": 844,
+        "dockHeight": 80,
+        "dockTop": 866,
+        "viewport": 844,
+        "mainAtBottom": true
+      },
+      "peak_scroll_px": 34,
+      "wake_gesture_px": -24
+    }
+  },
+  "checks": [
+    "All three native touch feeds give the content the complete dock area; jitter and time alone do not show it, and small fresh pans in either direction do.",
+    "A real horizontal swipe on the existing category strip leaves the dock unchanged.",
+    "A short reverse pan within the same finger contact reveals the dock.",
+    "A native fast flick, its inertial tail and the lower boundary do not oscillate the dock.",
+    "Opening a real work from the concealed feed and returning restores a visible dock.",
+    "Reduced motion skips the dock transition entirely. Keyboard navigation immediately reveals it.",
+    "Trusted desktop wheel input conceals and reveals the same content viewport.",
+    "A feed that fits the taller viewport stays visible after a genuine swipe."
+  ],
+  "errors": [],
+  "trusted_touch_moves": 59,
+  "status": "passed"
+}

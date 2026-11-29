@@ -1,0 +1,1969 @@
+{
+  "captured_at_utc": "2026-11-25T04:08:20.228634+00:00",
+  "source": "E:\\opc项目\\ui\\dist\\planet",
+  "index_sha256": "197a3ea841c13c01af52653962c1b12c2d6e68593393435ce34e733cb733d3f7",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "note": "Clean build, isolated storage. No OS status bar or team review toolbar. Static state captures, not business regression.",
+  "screens": [
+    {
+      "name": "home",
+      "file": "home-393.png",
+      "metrics": {
+        "route": "home",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 1293,
+        "controls": [
+          {
+            "selector": "h1.visually",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "24px",
+            "weight": "680",
+            "lineHeight": "33.12px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 13.140625,
+              "y": 31.5,
+              "width": 1,
+              "height": 1
+            }
+          },
+          {
+            "selector": "button.planet-search",
+            "text": "搜索作品、作者或说出你的需求…",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "24px",
+            "radius": "26px",
+            "shadow": "rgba(196, 209, 242, 0.1) 0px 4px 16px 0px",
+            "background": "rgba(255, 255, 255, 0.855)",
+            "rect": {
+              "x": 14.140625,
+              "y": 10,
+              "width": 312.71875,
+              "height": 44
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "发现校园\nAI 新玩法",
+            "font": "\"Planet Display\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "30.261px",
+            "weight": "500",
+            "lineHeight": "32.0767px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 29.28125,
+              "y": 83,
+              "width": 174.1875,
+              "height": 64.15625
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "校园智能助手",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "17.8815px",
+            "weight": "680",
+            "lineHeight": "26.4646px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.140625,
+              "y": 490.734375,
+              "width": 108.890625,
+              "height": 30
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "•••\n正在热议",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "17px",
+            "weight": "750",
+            "lineHeight": "22.95px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 27.140625,
+              "y": 1017.953125,
+              "width": 191.8125,
+              "height": 22.9375
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "上周精选",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "17px",
+            "weight": "730",
+            "lineHeight": "23.8px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 27.140625,
+              "y": 1155.859375,
+              "width": 64.953125,
+              "height": 23.796875
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "discover",
+      "file": "discover-393.png",
+      "metrics": {
+        "route": "discover",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 1206,
+        "controls": [
+          {
+            "selector": "h1.visually",
+            "text": "作品广场",
+            "font": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "24px",
+            "weight": "500",
+            "lineHeight": "33.12px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 12.75,
+              "y": 30.5,
+              "width": 1,
+              "height": 1
+            }
+          },
+          {
+            "selector": "button.planet-search",
+            "text": "搜索作品、作者或说出你的需求…",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "24px",
+            "radius": "26px",
+            "shadow": "rgba(114, 148, 201, 0.094) 0px 4px 15px 0px",
+            "background": "rgba(255, 255, 255, 0.808)",
+            "rect": {
+              "x": 13.75,
+              "y": 9,
+              "width": 313.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "全部",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "rgba(255, 255, 255, 0.46) 0px 1px 2px 0px inset, rgba(56, 138, 234, 0.26) 0px 2px 5px 0px",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 16.75,
+              "y": 71,
+              "width": 67.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "智能体",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 86.375,
+              "y": 71,
+              "width": 81.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "网页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 170,
+              "y": 71,
+              "width": 67.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "工作流",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 239.625,
+              "y": 71,
+              "width": 81.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "Skill",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 323.25,
+              "y": 71,
+              "width": 69.578125,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "安卓应用",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 394.828125,
+              "y": 71,
+              "width": 95.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill",
+            "text": "人气",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgb(217, 234, 255)",
+            "rect": {
+              "x": 14.75,
+              "y": 126,
+              "width": 64.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill",
+            "text": "上升",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 80.25,
+              "y": 126,
+              "width": 64.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill",
+            "text": "最新",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 145.75,
+              "y": 126,
+              "width": 64.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "校园智能助手",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 345.953125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "图像风格工坊",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 345.953125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "学习专注计时器",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 541.140625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "石迹手记",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 541.140625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "社团印刷室",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 736.328125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "回声磁带",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 736.328125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "引文夹",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 931.515625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "薄片灯箱",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 931.515625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "空堂本",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 1126.703125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "forum",
+      "file": "forum-393.png",
+      "metrics": {
+        "route": "forum",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 792,
+        "controls": [
+          {
+            "selector": "h1.visually",
+            "text": "校园论坛",
+            "font": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "23.58px",
+            "weight": "500",
+            "lineHeight": "28.296px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 13.140625,
+              "y": 35,
+              "width": 1,
+              "height": 1
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "mine",
+      "file": "mine-393.png",
+      "metrics": {
+        "route": "mine",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 755,
+        "controls": [
+          {
+            "selector": "h1.visually",
+            "text": "个人中心",
+            "font": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "23.58px",
+            "weight": "500",
+            "lineHeight": "28.296px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 12.53125,
+              "y": 10,
+              "width": 1,
+              "height": 1
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "小满",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "18px",
+            "weight": "680",
+            "lineHeight": "24.84px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 87.609375,
+              "y": 26,
+              "width": 89,
+              "height": 24.828125
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "我的作品空间",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "17px",
+            "weight": "750",
+            "lineHeight": "21.25px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 25.53125,
+              "y": 238.828125,
+              "width": 341.9375,
+              "height": 21.25
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "search",
+      "file": "search-393.png",
+      "metrics": {
+        "route": "search",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 755,
+        "controls": [
+          {
+            "selector": "h1.",
+            "text": "AI 搜索",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "20px",
+            "weight": "740",
+            "lineHeight": "26px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 77.75,
+              "y": 22,
+              "width": 237.5,
+              "height": 26
+            }
+          },
+          {
+            "selector": "form.searchform.pr-search-form",
+            "text": "搜索",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "24px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgb(244, 248, 253)",
+            "rect": {
+              "x": 13.75,
+              "y": 72,
+              "width": 365.5,
+              "height": 56
+            }
+          },
+          {
+            "selector": "input.",
+            "text": "作品名、作者或需求",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "455",
+            "lineHeight": "24px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 59.75,
+              "y": 78,
+              "width": 238.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "历史搜索",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "730",
+            "lineHeight": "22.08px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 28.75,
+              "y": 215,
+              "width": 62.34375,
+              "height": 22.078125
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "热门搜索",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "730",
+            "lineHeight": "22.08px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 13.75,
+              "y": 314.078125,
+              "width": 62.34375,
+              "height": 22.078125
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "filters",
+      "file": "filters-393.png",
+      "metrics": {
+        "route": "discover",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 1206,
+        "controls": [
+          {
+            "selector": "h1.visually",
+            "text": "作品广场",
+            "font": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "24px",
+            "weight": "500",
+            "lineHeight": "33.12px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 12.75,
+              "y": 30.5,
+              "width": 1,
+              "height": 1
+            }
+          },
+          {
+            "selector": "button.planet-search",
+            "text": "搜索作品、作者或说出你的需求…",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "400",
+            "lineHeight": "24px",
+            "radius": "26px",
+            "shadow": "rgba(114, 148, 201, 0.094) 0px 4px 15px 0px",
+            "background": "rgba(255, 255, 255, 0.808)",
+            "rect": {
+              "x": 13.75,
+              "y": 9,
+              "width": 313.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "全部",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "rgba(255, 255, 255, 0.46) 0px 1px 2px 0px inset, rgba(56, 138, 234, 0.26) 0px 2px 5px 0px",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 16.75,
+              "y": 71,
+              "width": 67.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "智能体",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 86.375,
+              "y": 71,
+              "width": 81.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "网页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 170,
+              "y": 71,
+              "width": 67.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "工作流",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 239.625,
+              "y": 71,
+              "width": 81.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "Skill",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 323.25,
+              "y": 71,
+              "width": 69.578125,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill.category-pill",
+            "text": "安卓应用",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 394.828125,
+              "y": 71,
+              "width": 95.625,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill",
+            "text": "人气",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgb(217, 234, 255)",
+            "rect": {
+              "x": 14.75,
+              "y": 126,
+              "width": 64.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill",
+            "text": "上升",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 80.25,
+              "y": 126,
+              "width": 64.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "button.dir-pill",
+            "text": "最新",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "14px",
+            "weight": "650",
+            "lineHeight": "21px",
+            "radius": "999px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 145.75,
+              "y": 126,
+              "width": 64.5,
+              "height": 44
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "校园智能助手",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 345.953125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "图像风格工坊",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 345.953125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "学习专注计时器",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 541.140625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "石迹手记",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 541.140625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "社团印刷室",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 736.328125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "回声磁带",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 736.328125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "引文夹",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 931.515625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "薄片灯箱",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 212.421875,
+              "y": 931.515625,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "strong.piece-title",
+            "text": "空堂本",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16.899px",
+            "weight": "680",
+            "lineHeight": "22.8137px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 24.171875,
+              "y": 1126.703125,
+              "width": 156.40625,
+              "height": 22.8125
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "detail",
+      "file": "detail-393.png",
+      "metrics": {
+        "route": "detail",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 1741,
+        "controls": [
+          {
+            "selector": "h1.",
+            "text": "作品详情",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "700",
+            "lineHeight": "22.08px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 65.75,
+              "y": 19.953125,
+              "width": 257.5,
+              "height": 22.078125
+            }
+          },
+          {
+            "selector": "h2.",
+            "text": "石迹手记",
+            "font": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "25.545px",
+            "weight": "680",
+            "lineHeight": "31.9312px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 35.75,
+              "y": 214.96875,
+              "width": 321.5,
+              "height": 31.921875
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "profile",
+      "file": "profile-393.png",
+      "metrics": {
+        "route": "profile",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 755,
+        "controls": [
+          {
+            "selector": "h1.",
+            "text": "编辑资料",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "19px",
+            "weight": "740",
+            "lineHeight": "26.6px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 158.03125,
+              "y": 27.203125,
+              "width": 76.921875,
+              "height": 26.59375
+            }
+          },
+          {
+            "selector": "input.",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "455",
+            "lineHeight": "24px",
+            "radius": "13px",
+            "shadow": "none",
+            "background": "rgb(246, 248, 255)",
+            "rect": {
+              "x": 35,
+              "y": 241.1875,
+              "width": 323,
+              "height": 46
+            }
+          },
+          {
+            "selector": "textarea.",
+            "text": "写下你的个人介绍…",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "455",
+            "lineHeight": "24px",
+            "radius": "13px",
+            "shadow": "none",
+            "background": "rgb(246, 248, 255)",
+            "rect": {
+              "x": 35,
+              "y": 443.375,
+              "width": 323,
+              "height": 70
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "inbox",
+      "file": "inbox-393.png",
+      "metrics": {
+        "route": "inbox",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 755,
+        "controls": [
+          {
+            "selector": "h1.",
+            "text": "私信",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "18px",
+            "weight": "650",
+            "lineHeight": "25.2px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 58,
+              "y": 16.90625,
+              "width": 277,
+              "height": 25.1875
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "首页",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 0,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "广场",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 78.59375,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn.dock-publish",
+            "text": "",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 157.1875,
+              "y": 773,
+              "width": 78.609375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "论坛",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 235.796875,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          },
+          {
+            "selector": "button.dockbtn",
+            "text": "我的",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "12px",
+            "weight": "565",
+            "lineHeight": "16px",
+            "radius": "10px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 314.390625,
+              "y": 773,
+              "width": 78.59375,
+              "height": 47
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    },
+    {
+      "name": "chat",
+      "file": "chat-393.png",
+      "metrics": {
+        "route": "chat",
+        "horizontalOverflow": false,
+        "mainScrollHeight": 852,
+        "controls": [
+          {
+            "selector": "h1.",
+            "text": "拾光工作室",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "18px",
+            "weight": "650",
+            "lineHeight": "25.2px",
+            "radius": "0px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 140.8125,
+              "y": 10,
+              "width": 91.359375,
+              "height": 25.1875
+            }
+          },
+          {
+            "selector": "textarea.",
+            "text": "发消息…",
+            "font": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+            "size": "16px",
+            "weight": "450",
+            "lineHeight": "24px",
+            "radius": "15px",
+            "shadow": "none",
+            "background": "rgba(0, 0, 0, 0)",
+            "rect": {
+              "x": 62.78125,
+              "y": 783,
+              "width": 211.4375,
+              "height": 42
+            }
+          }
+        ]
+      },
+      "page_errors": []
+    }
+  ],
+  "errors": []
+}

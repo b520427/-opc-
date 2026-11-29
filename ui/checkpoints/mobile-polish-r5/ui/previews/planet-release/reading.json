@@ -1,0 +1,79 @@
+{
+  "verified_at": "2026-11-23T06:56:48.903468+00:00",
+  "standalone": "灵感星球-首页预览.html",
+  "standalone_sha256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "viewport_css_pixels": {
+    "width": 390,
+    "height": 844
+  },
+  "device_scale_factor": 2,
+  "overflow_checked_widths": [
+    320,
+    390,
+    480
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "screens": {
+    "home-latest": {
+      "file": "screens/home-latest.png",
+      "sha256": "6dc067fa0c85d14bdcf6b3e123b2a29ccd2a64f78da04a76833344e0702f7995"
+    },
+    "home-rank": {
+      "file": "screens/home-rank.png",
+      "sha256": "5d61e638dff350ed4c317a8d73f975ca0bdf2a938ce6ca6fce05f948c94ca93e"
+    },
+    "search": {
+      "file": "screens/search.png",
+      "sha256": "166d0057a2d1fee17b6dc1d74329cb936d72443ec2647a4d8f1e002e8b954fe6"
+    },
+    "search-empty": {
+      "file": "screens/search-empty.png",
+      "sha256": "5f867a5f6f5717ba3f8cc6e7344b1c3562d93ce28372a8e1ef9216367e15e181"
+    },
+    "search-results": {
+      "file": "screens/search-results.png",
+      "sha256": "fca390d3fad9e44854a7a97710dcafa8f7e4697b741e4c6792b3ed1d3e71a1f3"
+    },
+    "detail": {
+      "file": "screens/detail.png",
+      "sha256": "4d62f1db67b4caf4dd055924ac09589ce63caac61809f5b8cdb1a4e084d495d3"
+    },
+    "detail-dossier": {
+      "file": "screens/detail-dossier.png",
+      "sha256": "7909f435214fc6f478e7616dce24a37e4174db790b6b51cdad7a8885ed68d8d5"
+    },
+    "review": {
+      "file": "screens/review.png",
+      "sha256": "5acbda82d15123cdb7cfe30b6d553b3cb2edc25a42978df01f218ba026a1ff44"
+    },
+    "experience": {
+      "file": "screens/experience.png",
+      "sha256": "34348501d58f3685452e469ec474905a95585669c77635836c63bd69326f1d6a"
+    },
+    "experience-result": {
+      "file": "screens/experience-result.png",
+      "sha256": "e7ad317227077df43882ee94f7c7c29a4ba39fc8da6f3373f0e29326d231b4b0"
+    },
+    "feedback": {
+      "file": "screens/feedback.png",
+      "sha256": "e2377c9832501f7f30a161ed92113062e58aef000c2437ca8e3fa362f6192d4f"
+    },
+    "experience-android": {
+      "file": "screens/experience-android.png",
+      "sha256": "8b96696cfcfd86153dd8b46bc07954994604a2e168e8513399a3a72ade3fd1aa"
+    },
+    "filters": {
+      "file": "screens/filters.png",
+      "sha256": "859592528b822c4753c9fd63123a7f4bf947a62392d3d6953f237514a85814d5"
+    },
+    "experience-sample": {
+      "file": "screens/experience-sample.png",
+      "sha256": "3964e3edf7d08b7aa3fcfa11438f6442cc7ad5c244d25a50a9b2a5e49cd8d6a6"
+    },
+    "experience-link": {
+      "file": "screens/experience-link.png",
+      "sha256": "fc279de491c750ea1eee0c7e995b0162022222ef7ab229ca880613438b70997a"
+    }
+  }
+}

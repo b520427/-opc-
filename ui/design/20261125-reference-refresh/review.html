@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>界面改版 · 设计评审</title>
+  <link rel="stylesheet" href="board.css">
+  <script src="board.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#review-panel">跳到当前审查主题</a>
+  <div class="workspace">
+    <aside class="sidebar" aria-label="评审目录">
+      <div class="board-brand">
+        <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><strong>界面改版</strong><span>设计评审工作板</span></div>
+      </div>
+      <div class="sidebar-caption">审查主题</div>
+      <nav id="theme-tabs" class="theme-tabs" role="tablist" aria-label="审查主题" aria-orientation="vertical"></nav>
+      <div class="sidebar-bottom">
+        <span class="phase-label"><i aria-hidden="true"></i>当前处于设计阶段</span>
+        <p>先确认结构与交互，再进入实现。此页不会修改产品。</p>
+        <a href="DESIGN-PLAN.md" target="_blank" rel="noopener">阅读完整改版方案 <span aria-hidden="true">↗</span></a>
+        <a href="architecture-audit.md" target="_blank" rel="noopener">功能保留与状态清单 <span aria-hidden="true">↗</span></a>
+        <a href="typography-controls-runtime.json" target="_blank" rel="noopener">字体与控件实测记录 <span aria-hidden="true">↗</span></a>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <header class="workspace-header">
+        <div class="breadcrumb"><span>校园 AI 创作社区</span><span aria-hidden="true">/</span><strong>参考图改版评审</strong></div>
+        <div class="header-meta"><span class="phase-label"><i aria-hidden="true"></i>方案 · 未实施</span><time datetime="2026-11-25">2026.11.25</time></div>
+      </header>
+      <main>
+        <section class="page-intro">
+          <div><p class="eyebrow">保留功能，重新组织界面</p><h1>让操作清楚，让内容先被看见。</h1></div>
+          <p class="intro-note">保留现有蓝色品牌与龙形吉祥物。借鉴参考的层级和密度，不迁移它的绿色、熊形 IP 或业务栏目。</p>
+        </section>
+
+        <section id="review-panel" class="review-panel" role="tabpanel" tabindex="-1" aria-labelledby="tab-search">
+          <header class="topic-heading">
+            <div><p id="topic-kicker" class="topic-kicker"></p><h2 id="topic-title"></h2><p id="topic-subtitle" class="topic-subtitle"></p></div>
+            <span id="topic-scope" class="scope-note"></span>
+          </header>
+          <div class="review-grid">
+            <section class="comparison" aria-label="截图对照">
+              <div class="evidence-note"><span class="evidence-mark" aria-hidden="true"></span><p>同宽呈现，便于比较信息层级；不是像素 1:1 对齐。点击任意截图查看原图。</p></div>
+              <div class="image-columns">
+                <figure class="shot-column current-column">
+                  <figcaption><span class="column-label"><i aria-hidden="true"></i>当前界面</span><span class="shot-source" id="current-source"></span></figcaption>
+                  <div class="state-controls" id="current-variants" role="group" aria-label="当前界面状态"></div>
+                  <button type="button" class="shot-open" id="current-open" aria-label="放大当前界面原图">
+                    <span class="shot-window"><img id="current-image" src="current/search-393.png" alt="当前搜索页截图" width="393" height="852"></span>
+                    <span class="zoom-hint"><span aria-hidden="true">＋</span> 放大原图</span>
+                  </button>
+                  <p class="shot-caption" id="current-caption"></p>
+                </figure>
+                <figure class="shot-column reference-column">
+                  <figcaption><span class="column-label"><i aria-hidden="true"></i><span id="reference-heading">参考结构</span></span><span class="shot-source" id="reference-source"></span></figcaption>
+                  <div class="state-controls" id="reference-variants" role="group" aria-label="参考截图"></div>
+                  <button type="button" class="shot-open" id="reference-open" aria-label="放大参考界面原图">
+                    <span class="shot-window"><img id="reference-image" src="references/ref-04.jpg" alt="参考搜索页截图"></span>
+                    <span class="zoom-hint"><span aria-hidden="true">＋</span> 放大原图</span>
+                  </button>
+                  <p class="shot-caption" id="reference-caption"></p>
+                </figure>
+              </div>
+              <p class="capture-note">当前截图为 393 × 852 CSS 像素，未包含系统状态栏与团队工具条；参考图保留其原始截图内容。</p>
+            </section>
+            <aside class="observations" aria-labelledby="observation-heading">
+              <div class="section-heading"><span class="small-line" aria-hidden="true"></span><h3 id="observation-heading">观察与改动方向</h3></div>
+              <div id="observations"></div>
+              <div class="preserve-note"><span>需要保留</span><p id="preserve-copy"></p></div>
+            </aside>
+          </div>
+          <div class="review-boundary"><strong>证据边界</strong><p id="topic-boundary"></p></div>
+        </section>
+
+        <section class="wireframe-section" aria-labelledby="wireframe-title">
+          <div class="section-title-row"><div><p class="eyebrow">结构建议 · 不是最终视觉稿</p><h2 id="wireframe-title">先整理层级，再设计组件。</h2></div><span>灰阶仅表达信息顺序</span></div>
+          <div class="wireframe-grid">
+            <article class="wireframe-card">
+              <header><span class="wire-index">01</span><div><h3>搜索一行</h3><p>返回、输入、提交，各司其职。</p></div></header>
+              <div class="wire-canvas search-wire" aria-label="建议搜索结构：一行返回、输入和搜索；下方类型、历史和结果" role="img">
+                <div class="wire-search-row"><span class="wire-back">‹</span><span class="wire-search-field"><span class="wire-magnifier"></span>搜索作品或作者</span><strong>搜索</strong></div>
+                <div class="wire-text-tabs"><b>全部</b><span>智能体</span><span>网页</span><span>筛选</span></div>
+                <div class="wire-rule"></div><div class="wire-label-row"><b>历史搜索</b><span>清空</span></div><div class="wire-history"><span>已有关键词</span></div>
+                <div class="wire-label-row"><b>编辑推荐</b></div><div class="wire-list-row"><i></i><span></span></div><div class="wire-list-row"><i></i><span></span></div>
+              </div>
+              <footer>减少大标题与套卡，输入直接进入首屏。</footer>
+            </article>
+            <article class="wireframe-card">
+              <header><span class="wire-index">02</span><div><h3>分类分层</h3><p>类型、排序与周期不再同级。</p></div></header>
+              <div class="wire-canvas category-wire" aria-label="建议分类结构：类型文字栏、排序与筛选行、周期和结果数、作品双列" role="img">
+                <div class="wire-text-tabs"><b>全部</b><span>智能体</span><span>网页</span><span>工作流</span></div>
+                <div class="wire-rule"></div>
+                <div class="wire-sort-row"><b>人气</b><span>上升</span><span>最新</span><span class="wire-sort-filter">筛选 ≡</span></div>
+                <div class="wire-label-row wire-muted"><span>近 7 天 / 30 天</span><span>结果数量</span></div>
+                <div class="wire-cards"><div><div></div><b></b><i></i></div><div><div></div><b></b><i></i></div></div>
+              </div>
+              <footer>强弱来自任务层级，不靠更多底板与阴影。</footer>
+            </article>
+            <article class="wireframe-card">
+              <header><span class="wire-index">03</span><div><h3>详情身份优先</h3><p>先知道作品是什么，再决定试用。</p></div></header>
+              <div class="wire-canvas detail-wire" aria-label="建议详情结构：返回和分享，作品名称与作者简介，封面，档案版本反馈，底部试用操作" role="img">
+                <div class="wire-detail-nav"><span>‹</span><span>收藏 · 分享</span></div>
+                <div class="wire-identity"><i></i><div><b>作品名称</b><span>作者 · 类型 · 学院</span></div></div>
+                <p class="wire-description">一句清楚的作品介绍与适用场景。</p>
+                <div class="wire-cover"></div>
+                <div class="wire-text-tabs"><b>档案</b><span>版本</span><span>反馈</span><span>评论</span></div>
+                <div class="wire-cta-row"><span>私信作者</span><strong>在线体验</strong></div>
+              </div>
+              <footer>试用、版本、反馈和导师链路完整保留。</footer>
+            </article>
+          </div>
+        </section>
+
+        <section class="next-section" aria-labelledby="next-title">
+          <div class="next-heading"><p class="eyebrow">下一轮顺序</p><h2 id="next-title">按依赖推进，不同时重画所有页面。</h2><p>以下是待实施顺序。本轮到设计评审为止。</p></div>
+          <ol class="next-list">
+            <li><span>1</span><div><h3>先统一基础组件</h3><p>输入、焦点、文字层级、类型与排序，确认长文案和小屏状态。</p></div><small>共同基础</small></li>
+            <li><span>2</span><div><h3>再完成搜索与广场</h3><p>验证筛选草稿、取消、应用、横向分类和作品密度。</p></div><small>首轮样板</small></li>
+            <li><span>3</span><div><h3>扩展到详情、论坛和资料</h3><p>复用已确认的结构，保留版本、反馈、导师与个人作品空间。</p></div><small>页面推广</small></li>
+            <li><span>4</span><div><h3>最后对齐 IP、导航与消息</h3><p>安排情境动作；实测键盘、返回、附件、分享取消和失败恢复。</p></div><small>交互验收</small></li>
+          </ol>
+        </section>
+        <footer class="page-footer"><p>静态参考能支持结构与比例判断，不能证明原产品动效、手势或真实业务行为。</p><a href="DESIGN-PLAN.md" target="_blank" rel="noopener">阅读完整改版方案 <span aria-hidden="true">↗</span></a></footer>
+      </main>
+    </div>
+  </div>
+  <dialog class="image-dialog" id="image-dialog" aria-labelledby="image-dialog-title">
+    <header><div><span>截图原图</span><h2 id="image-dialog-title"></h2></div><div class="dialog-tools"><button type="button" id="zoom-toggle" aria-pressed="false">实际像素</button><a id="image-original" href="current/search-393.png" target="_blank" rel="noopener">新窗口打开 <span aria-hidden="true">↗</span></a><button type="button" id="image-close" class="dialog-close" aria-label="关闭原图">×</button></div></header>
+    <div class="dialog-image-area"><img id="dialog-image" src="current/search-393.png" alt=""></div>
+    <p class="dialog-help">按 Esc 关闭 · 原图保留完整内容 · 可滚动查看</p>
+  </dialog>
+  <p class="sr-only" role="status" aria-live="polite" id="review-status"></p>
+  <noscript><p class="noscript-note">请启用 JavaScript 以切换主题。也可直接阅读 <a href="architecture-audit.md">完整审查文稿</a> 或打开本页默认截图。</p></noscript>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "at": "2026-11-23T03:47:59.946647+00:00",
+  "apkSHA256": "457aa54470b86cbcd52cb5723f36a6b1baaf3bbbc841d235caf31a051340077f",
+  "installedApkMatchesLocal": true,
+  "device": "127.0.0.1:16416",
+  "emulator": "MuMu Android 12, instance 1",
+  "api": "32",
+  "orientation": "portrait",
+  "screenshot": {
+    "file": "android-portrait.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "6989072da93e5b8509353af1980ec188e753dc7dc4a9ee99f6d52208288f055c"
+  },
+  "detailScreenshot": {
+    "file": "android-portrait-detail.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "da149f0f42a8bd0241910a410acef92f2a36d3ad677d960811e137c56817f4a5"
+  },
+  "densityDpi": 420,
+  "rotation": 0,
+  "webViewBounds": [
+    0,
+    63,
+    1080,
+    2340
+  ],
+  "mainViewportBounds": [
+    0,
+    63,
+    1080,
+    2134
+  ],
+  "topHomeButtonBounds": [
+    42,
+    91,
+    404,
+    220
+  ],
+  "visibleSystemInsets": {
+    "ITYPE_STATUS_BAR": "[0,0][1080,63]",
+    "ITYPE_TOP_MANDATORY_GESTURES": "[0,0][1080,63]",
+    "ITYPE_TOP_TAPPABLE_ELEMENT": "[0,0][1080,63]"
+  },
+  "systemBottomNavigationInsetPx": 0,
+  "dockButtons": {
+    "首页": [
+      23,
+      2149,
+      233,
+      2323
+    ],
+    "作品广场": [
+      231,
+      2149,
+      438,
+      2323
+    ],
+    "发布作品": [
+      435,
+      2126,
+      645,
+      2299
+    ],
+    "社区论坛": [
+      643,
+      2149,
+      853,
+      2323
+    ],
+    "个人中心": [
+      847,
+      2149,
+      1057,
+      2323
+    ]
+  },
+  "minimumButtonBottomClearancePx": 17,
+  "testedNavigation": [
+    "首页 → 点击底栏作品广场 → 点击底栏首页",
+    "首页 → 点击查看校园智能助手 → 作品详情 → Android 系统返回 → 首页"
+  ],
+  "safeAreaScope": "上方状态栏与 WebView 不重叠；五个底栏按钮在可用屏幕内。该 MuMu 未显示系统底部导航条，不涵盖带有非零底部系统导航区的机型。",
+  "environmentRestored": {
+    "size": "physical 1440x2560, no override",
+    "density": "physical 360dpi, no override",
+    "fixedToUserRotation": "default",
+    "userRotationMode": "free",
+    "accelerometerRotation": 1,
+    "savedUserRotation": 1,
+    "systemNightMode": "no",
+    "dedicatedInstanceRunning": false,
+    "dedicatedGuestAdbOnline": false,
+    "dedicatedVirtualMachineProcessCount": 0
+  }
+}

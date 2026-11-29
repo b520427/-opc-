@@ -1,0 +1,38 @@
+/* Keep main as the scroller. Giving back the dock's actual flex space lets
+   covers, cards, and touch hit targets extend to the bottom of the viewport. */
+#jz-pocket-062.planet-app:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea {
+  margin-bottom: 0;
+}
+#jz-pocket-062.planet-app[data-dock-motion]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea {
+  transition: margin-bottom 190ms cubic-bezier(.2,.68,.25,1), transform 190ms cubic-bezier(.2,.68,.25,1);
+}
+#jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea {
+  margin-bottom: calc(-1 * var(--feed-dock-space,80px));
+  transform: translateY(22px); /* The raised Publish button protrudes above the dock. */
+  pointer-events: none;
+}
+#jz-pocket-062.planet-app[data-dock-motion] .dockarea:has(:focus-visible) {transition:none!important}
+@media (prefers-reduced-motion: reduce) {
+  #jz-pocket-062.planet-app .dockarea {transition:none!important}
+}
+
+/* Each section keeps the same mast and tab widths as its siblings. */
+.planet-app .com-forum[data-section] {
+  --feed-pad:clamp(12px,3.6cqw,18px);
+  padding-inline:var(--feed-pad);
+}
+.planet-app .com-forum[data-section=community] {padding-inline:0}
+.planet-app .com-forum[data-section] .section-mast {min-height:48px;align-items:center;padding:0 0 5px}
+.planet-app .com-forum[data-section] .com-forum-dragon {width:clamp(54px,17cqw,76px);height:58px;top:auto;bottom:2px;inset-inline-end:24%}
+.planet-app :is(.com-forum .forum-tabs,.com-mine .desk-tabs) {
+  position:sticky;
+  top:0;
+  z-index:3;
+  isolation:isolate;
+  background:#f2f7ff;
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+}
+.planet-app .com-mine .profile-shelf {overflow:visible}
+.planet-app .com-mine .desk-tabs svg {display:none}

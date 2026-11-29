@@ -1,0 +1,1195 @@
+{
+  "capturedAt": "2026-11-25T04:14:53.923971+00:00",
+  "source": "E:\\opc项目\\ui\\dist\\planet",
+  "htmlSHA256": "197a3ea841c13c01af52653962c1b12c2d6e68593393435ce34e733cb733d3f7",
+  "viewport": {
+    "width": 393,
+    "height": 852
+  },
+  "note": "Isolated Chrome, shipped local build; no product edits/deployment and no business writes. Current DOM fonts measured after document.fonts.ready. Reference images do not reveal exact font families.",
+  "routes": {
+    "home": {
+      "elements": {
+        "hero": {
+          "text": "发现校园\nAI 新玩法",
+          "fontFamily": "\"Planet Display\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "30.261px",
+          "fontWeight": "500",
+          "fontSynthesis": "none",
+          "lineHeight": "32.0767px",
+          "letterSpacing": "0.242088px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(23, 53, 97)",
+          "outline": "rgb(23, 53, 97) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 29.28125,
+            "y": 83,
+            "width": 174.1875,
+            "height": 64.15625
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Display",
+              "postScriptName": "PlanetDisplay-display",
+              "isCustomFont": true,
+              "glyphCount": 10
+            }
+          ],
+          "selector": ".planet-hero h2"
+        },
+        "title": {
+          "text": "校园智能助手",
+          "fontFamily": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "17.8815px",
+          "fontWeight": "680",
+          "fontSynthesis": "none",
+          "lineHeight": "26.4646px",
+          "letterSpacing": "0.268223px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(22, 43, 71)",
+          "outline": "rgb(22, 43, 71) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "7px 0px",
+          "gap": "normal",
+          "rect": {
+            "x": 24.140625,
+            "y": 483.734375,
+            "width": 108.890625,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Editions",
+              "postScriptName": "PlanetEditions-serif",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ],
+          "selector": ".r6-feed .planet-work-title h2 button"
+        },
+        "body": {
+          "text": "查课表、看办事清单",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "400",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "19.5px",
+          "letterSpacing": "normal",
+          "borderRadius": "0px",
+          "border": "0px none rgb(72, 94, 121)",
+          "outline": "rgb(72, 94, 121) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 24.140625,
+            "y": 522.734375,
+            "width": 157.859375,
+            "height": 19.5
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface",
+              "isCustomFont": true,
+              "glyphCount": 9
+            }
+          ],
+          "selector": ".planet-feature-copy>p"
+        },
+        "tab": {
+          "text": "推荐",
+          "fontFamily": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "500",
+          "fontSynthesis": "none",
+          "lineHeight": "22.5px",
+          "letterSpacing": "0.525px",
+          "borderRadius": "24px",
+          "border": "0px none rgb(65, 87, 113)",
+          "outline": "rgb(65, 87, 113) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "5px",
+          "rect": {
+            "x": 17.140625,
+            "y": 257.953125,
+            "width": 89.578125,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Round",
+              "postScriptName": "PlanetRound-round",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".planet-tab"
+        },
+        "dock": {
+          "text": "首页",
+          "fontFamily": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "12.5px",
+          "fontWeight": "500",
+          "fontSynthesis": "none",
+          "lineHeight": "15px",
+          "letterSpacing": "0.9375px",
+          "borderRadius": "0px",
+          "border": "0px none color(srgb 0.0823529 0.298039 0.568627)",
+          "outline": "color(srgb 0.0823529 0.298039 0.568627) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 25.859375,
+            "y": 801.5,
+            "width": 26.875,
+            "height": 15
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Round",
+              "postScriptName": "PlanetRound-round",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".dockbtn[data-id=\"0\"] span"
+        }
+      },
+      "horizontalOverflow": false
+    },
+    "discover": {
+      "elements": {
+        "type": {
+          "text": "全部",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "borderRadius": "999px",
+          "border": "0px none rgb(255, 255, 255)",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "boxShadow": "rgba(255, 255, 255, 0.46) 0px 1px 2px 0px inset, rgba(56, 138, 234, 0.26) 0px 2px 5px 0px",
+          "background": "rgba(0, 0, 0, 0) linear-gradient(145deg, rgb(57, 187, 250), rgb(40, 123, 233)) repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "linear-gradient(145deg, rgb(57, 187, 250), rgb(40, 123, 233))",
+          "padding": "0px 9.825px",
+          "gap": "4px",
+          "rect": {
+            "x": 16.75,
+            "y": 71,
+            "width": 67.625,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".dir-types .dir-pill"
+        },
+        "sort": {
+          "text": "人气",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "borderRadius": "999px",
+          "border": "0px none rgb(22, 79, 138)",
+          "outline": "rgb(22, 79, 138) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(217, 234, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px 8.253px",
+          "gap": "4px",
+          "rect": {
+            "x": 14.75,
+            "y": 126,
+            "width": 64.5,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".dir-sort .dir-pill"
+        },
+        "filter": {
+          "text": "筛选",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "21px",
+          "letterSpacing": "normal",
+          "borderRadius": "999px",
+          "border": "1px solid rgba(255, 255, 255, 0.85)",
+          "outline": "rgb(83, 103, 138) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(255, 255, 255, 0.796) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px 9.825px",
+          "gap": "4px",
+          "rect": {
+            "x": 310.625,
+            "y": 126,
+            "width": 68.625,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".dir-filter"
+        },
+        "title": {
+          "text": "校园智能助手",
+          "fontFamily": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16.899px",
+          "fontWeight": "680",
+          "fontSynthesis": "none",
+          "lineHeight": "22.8137px",
+          "letterSpacing": "0.253485px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(23, 47, 93)",
+          "outline": "rgb(23, 47, 93) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 24.171875,
+            "y": 345.953125,
+            "width": 156.40625,
+            "height": 22.8125
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Editions",
+              "postScriptName": "PlanetEditions-serif",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ],
+          "selector": ".dir-card .piece-title"
+        },
+        "metric": {
+          "text": "2.3万",
+          "fontFamily": "\"Planet Figures\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "600",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "18px",
+          "letterSpacing": "0.06px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(83, 103, 138)",
+          "outline": "rgb(83, 103, 138) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "2px",
+          "rect": {
+            "x": 130.734375,
+            "y": 376.765625,
+            "width": 49.84375,
+            "height": 18
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Figures",
+              "postScriptName": "PlanetFigures-mono",
+              "isCustomFont": true,
+              "glyphCount": 3
+            },
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-SemiBold",
+              "isCustomFont": true,
+              "glyphCount": 1
+            }
+          ],
+          "selector": ".dir-stat"
+        },
+        "period": {
+          "text": "近 7 天",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "18px",
+          "letterSpacing": "normal",
+          "borderRadius": "0px",
+          "border": "0px none rgb(21, 92, 170)",
+          "outline": "rgb(21, 92, 170) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px 6px",
+          "gap": "normal",
+          "rect": {
+            "x": 14.75,
+            "y": 171,
+            "width": 48.46875,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 5
+            }
+          ],
+          "selector": ".dir-period button"
+        }
+      },
+      "horizontalOverflow": false
+    },
+    "forum": {
+      "elements": {
+        "tab": {
+          "text": "社区",
+          "fontFamily": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "740",
+          "fontSynthesis": "none",
+          "lineHeight": "20.25px",
+          "letterSpacing": "0.525px",
+          "borderRadius": "8px",
+          "border": "0px none rgb(21, 92, 164)",
+          "outline": "rgb(21, 92, 164) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "4px",
+          "gap": "6px",
+          "rect": {
+            "x": 14.140625,
+            "y": 12,
+            "width": 104.234375,
+            "height": 46
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Round",
+              "postScriptName": "PlanetRound-round",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".forum-tabs button"
+        },
+        "activeTab": {
+          "text": "社区",
+          "fontFamily": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "740",
+          "fontSynthesis": "none",
+          "lineHeight": "20.25px",
+          "letterSpacing": "0.525px",
+          "borderRadius": "8px",
+          "border": "0px none rgb(21, 92, 164)",
+          "outline": "rgb(21, 92, 164) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "4px",
+          "gap": "6px",
+          "rect": {
+            "x": 14.140625,
+            "y": 12,
+            "width": 104.234375,
+            "height": 46
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Round",
+              "postScriptName": "PlanetRound-round",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".forum-tabs button.active"
+        },
+        "inactiveTab": {
+          "text": "互动",
+          "fontFamily": "\"Planet Round\", \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "650",
+          "fontSynthesis": "none",
+          "lineHeight": "20.25px",
+          "letterSpacing": "0.525px",
+          "borderRadius": "8px",
+          "border": "0px none rgb(82, 101, 128)",
+          "outline": "rgb(82, 101, 128) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "4px",
+          "gap": "6px",
+          "rect": {
+            "x": 222.609375,
+            "y": 12,
+            "width": 104.25,
+            "height": 46
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Round",
+              "postScriptName": "PlanetRound-round",
+              "isCustomFont": true,
+              "glyphCount": 1
+            },
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 1
+            }
+          ],
+          "selector": ".forum-tabs button:last-of-type"
+        },
+        "title": {
+          "text": "招新海报上，二维码应该留多大？",
+          "fontFamily": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "17px",
+          "fontWeight": "680",
+          "fontSynthesis": "none",
+          "lineHeight": "25.5px",
+          "letterSpacing": "0.255px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(23, 46, 89)",
+          "outline": "rgb(23, 46, 89) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 57.140625,
+            "y": 149.171875,
+            "width": 321.71875,
+            "height": 25.5
+          },
+          "platformFonts": [
+            {
+              "familyName": "Planet Editions",
+              "postScriptName": "PlanetEditions-serif",
+              "isCustomFont": true,
+              "glyphCount": 15
+            }
+          ],
+          "selector": ".post-link strong"
+        },
+        "body": {
+          "text": "昨晚把两版海报贴在食堂门口，远一点就扫不到小的那张。你们印 A3 时会留多大？",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "14px",
+          "fontWeight": "425",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "23.8px",
+          "letterSpacing": "0.168px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(54, 78, 109)",
+          "outline": "rgb(54, 78, 109) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 57.140625,
+            "y": 176.671875,
+            "width": 321.71875,
+            "height": 47.59375
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface",
+              "isCustomFont": true,
+              "glyphCount": 39
+            }
+          ],
+          "selector": ".post-link span"
+        }
+      },
+      "horizontalOverflow": false
+    },
+    "search": {
+      "elements": {
+        "heading": {
+          "text": "AI 搜索",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "740",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "26px",
+          "letterSpacing": "0.3px",
+          "borderRadius": "0px",
+          "border": "0px none rgb(23, 47, 92)",
+          "outline": "rgb(23, 47, 92) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "normal",
+          "rect": {
+            "x": 77.75,
+            "y": 22,
+            "width": 237.5,
+            "height": 26
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 5
+            }
+          ],
+          "selector": ".pr-query-head h1"
+        },
+        "form": {
+          "text": "搜索",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "999px",
+          "border": "1px solid rgb(70, 122, 169)",
+          "outline": "rgb(23, 47, 92) none 0px",
+          "boxShadow": "none",
+          "background": "rgb(244, 248, 253) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "5px 6px 5px 9px",
+          "gap": "4px",
+          "rect": {
+            "x": 13.75,
+            "y": 72,
+            "width": 365.5,
+            "height": 56
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".pr-search-form"
+        },
+        "input": {
+          "text": "作品名、作者或需求",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "455",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "0px",
+          "border": "0px none rgb(23, 47, 92)",
+          "outline": "rgb(23, 47, 92) none 0px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px 4px",
+          "gap": "normal",
+          "rect": {
+            "x": 59.75,
+            "y": 78,
+            "width": 238.5,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Medium",
+              "isCustomFont": true,
+              "glyphCount": 9
+            }
+          ],
+          "selector": ".pr-search-form input"
+        },
+        "submit": {
+          "text": "搜索",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "670",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "22.5px",
+          "letterSpacing": "normal",
+          "borderRadius": "999px",
+          "border": "1px solid rgb(33, 105, 185)",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "boxShadow": "rgba(164, 219, 255, 0.42) 0px 1px 1px 0px inset, rgba(63, 121, 179, 0.17) 0px 2px 5px 0px",
+          "background": "rgba(0, 0, 0, 0) linear-gradient(152deg, rgb(9, 107, 169), rgb(25, 103, 219) 78%) repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "linear-gradient(152deg, rgb(9, 107, 169), rgb(25, 103, 219) 78%)",
+          "padding": "0px 19px",
+          "gap": "normal",
+          "rect": {
+            "x": 302.25,
+            "y": 78,
+            "width": 70,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".pr-search-form [type=submit]"
+        },
+        "type": {
+          "text": "全部",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "12px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "18px",
+          "letterSpacing": "normal",
+          "borderRadius": "16px",
+          "border": "1px solid rgb(255, 255, 255)",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) linear-gradient(152deg, rgb(9, 107, 169), rgb(25, 103, 219) 78%) repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "linear-gradient(152deg, rgb(9, 107, 169), rgb(25, 103, 219) 78%)",
+          "padding": "4px 11px",
+          "gap": "normal",
+          "rect": {
+            "x": 14.75,
+            "y": 142,
+            "width": 48,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".pr-search .category-pill"
+        },
+        "hotItem": {
+          "text": "01\n整理野外实习记录",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "400",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "13px",
+          "border": "1px solid rgb(255, 255, 255)",
+          "outline": "rgb(23, 47, 92) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(255, 255, 255, 0.74) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "7px",
+          "gap": "6px",
+          "rect": {
+            "x": 13.75,
+            "y": 345.15625,
+            "width": 179.25,
+            "height": 46
+          },
+          "selector": ".hot-terms button",
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface",
+              "isCustomFont": true,
+              "glyphCount": 8
+            },
+            {
+              "familyName": "Microsoft YaHei UI",
+              "postScriptName": "MicrosoftYaHeiUI-Bold",
+              "isCustomFont": false,
+              "glyphCount": 2
+            }
+          ]
+        },
+        "focus": {
+          "inputOutline": "rgb(23, 47, 92) none 0px",
+          "inputBorder": "0px none rgb(23, 47, 92)",
+          "inputShadow": "none",
+          "containerBorder": "1px solid rgb(70, 122, 169)",
+          "containerShadow": "none"
+        }
+      },
+      "horizontalOverflow": false
+    },
+    "filters": {
+      "elements": {
+        "head": {
+          "text": "学院\n全部学院",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "455",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "15px",
+          "border": "0px none rgb(32, 59, 96)",
+          "outline": "rgb(32, 59, 96) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "9px 12px",
+          "gap": "8px",
+          "rect": {
+            "x": 18.75,
+            "y": 438,
+            "width": 355.5,
+            "height": 48
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Medium",
+              "isCustomFont": true,
+              "glyphCount": 6
+            }
+          ],
+          "selector": ".choice-head"
+        },
+        "option": {
+          "text": "全部学院",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "17.55px",
+          "letterSpacing": "normal",
+          "borderRadius": "10px",
+          "border": "1px solid rgb(119, 167, 214)",
+          "outline": "rgb(23, 78, 131) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(231, 242, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "7px 8px",
+          "gap": "3px",
+          "rect": {
+            "x": 26.75,
+            "y": 487,
+            "width": 167.25,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 4
+            }
+          ],
+          "selector": ".choice-option"
+        },
+        "selected": {
+          "text": "全部学院",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "13px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "17.55px",
+          "letterSpacing": "normal",
+          "borderRadius": "10px",
+          "border": "1px solid rgb(119, 167, 214)",
+          "outline": "rgb(23, 78, 131) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(231, 242, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "7px 8px",
+          "gap": "3px",
+          "rect": {
+            "x": 26.75,
+            "y": 487,
+            "width": 167.25,
+            "height": 44
+          },
+          "selector": ".choice-option[aria-checked=true]",
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 4
+            }
+          ]
+        }
+      },
+      "horizontalOverflow": false
+    },
+    "profile": {
+      "elements": {
+        "label": {
+          "text": "昵称",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "22.2px",
+          "letterSpacing": "normal",
+          "borderRadius": "0px",
+          "border": "0px none rgb(32, 57, 89)",
+          "outline": "rgb(32, 57, 89) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px",
+          "gap": "8px",
+          "rect": {
+            "x": 35,
+            "y": 206,
+            "width": 323,
+            "height": 81.1875
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".ac-form .field"
+        },
+        "name": {
+          "text": "小满",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "455",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "13px",
+          "border": "1px solid rgb(204, 217, 235)",
+          "outline": "rgb(23, 47, 92) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(246, 248, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "10px 13px",
+          "gap": "normal",
+          "rect": {
+            "x": 35,
+            "y": 241.1875,
+            "width": 323,
+            "height": 46
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Medium",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".ac-form input[name=name]"
+        },
+        "bio": {
+          "text": "写下你的个人介绍…",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "455",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "13px",
+          "border": "1px solid rgb(204, 217, 235)",
+          "outline": "rgb(23, 47, 92) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(246, 248, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "10px 13px",
+          "gap": "normal",
+          "rect": {
+            "x": 35,
+            "y": 443.375,
+            "width": 323,
+            "height": 70
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Medium",
+              "isCustomFont": true,
+              "glyphCount": 9
+            }
+          ],
+          "selector": ".ac-form textarea"
+        },
+        "college": {
+          "text": "学院\n信息工程学院",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "455",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "15px",
+          "border": "0px none rgb(32, 59, 96)",
+          "outline": "rgb(32, 59, 96) none 3px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "9px 12px",
+          "gap": "8px",
+          "rect": {
+            "x": 36,
+            "y": 304.1875,
+            "width": 321,
+            "height": 48
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Medium",
+              "isCustomFont": true,
+              "glyphCount": 8
+            }
+          ],
+          "selector": ".ac-form .choice-head"
+        },
+        "save": {
+          "text": "保存资料",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "640",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "22.5px",
+          "letterSpacing": "normal",
+          "borderRadius": "25px",
+          "border": "0px none rgb(255, 255, 255)",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "boxShadow": "rgba(163, 223, 255, 0.5) 0px 1px 2px 0px inset, rgba(104, 155, 206, 0.137) 0px 4px 8px 0px",
+          "background": "rgba(0, 0, 0, 0) linear-gradient(152deg, rgb(9, 107, 169), rgb(25, 103, 219) 78%) repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "linear-gradient(152deg, rgb(9, 107, 169), rgb(25, 103, 219) 78%)",
+          "padding": "10px 16px",
+          "gap": "8px",
+          "rect": {
+            "x": 18,
+            "y": 543.375,
+            "width": 357,
+            "height": 48
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-SemiBold",
+              "isCustomFont": true,
+              "glyphCount": 4
+            }
+          ],
+          "selector": ".ac-form .primary"
+        },
+        "focus": {
+          "inputOutline": "rgb(23, 47, 92) none 0px",
+          "inputBorder": "1px solid rgb(70, 122, 169)",
+          "inputShadow": "none",
+          "containerBorder": "0px none rgb(24, 49, 88)",
+          "containerShadow": "none"
+        }
+      },
+      "horizontalOverflow": false
+    },
+    "chat": {
+      "elements": {
+        "bubble": {
+          "text": "拾光工作室：\n你们的校园作品展什么时候开放体验？",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "425",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "27.2px",
+          "letterSpacing": "0.192px",
+          "borderRadius": "5px 15px 15px",
+          "border": "1px solid rgb(228, 231, 235)",
+          "outline": "rgb(32, 42, 55) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(255, 255, 255) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "8px 13px",
+          "gap": "normal",
+          "rect": {
+            "x": 57.53125,
+            "y": 120,
+            "width": 283.859375,
+            "height": 72.375
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface",
+              "isCustomFont": true,
+              "glyphCount": 23
+            }
+          ],
+          "selector": ".bubble"
+        },
+        "composer": {
+          "text": "发消息…",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "16px",
+          "fontWeight": "450",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "24px",
+          "letterSpacing": "normal",
+          "borderRadius": "15px",
+          "border": "0px none rgb(32, 46, 62)",
+          "outline": "rgb(32, 46, 62) none 0px",
+          "boxShadow": "none",
+          "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "9px 12px",
+          "gap": "normal",
+          "rect": {
+            "x": 62.78125,
+            "y": 783,
+            "width": 211.4375,
+            "height": 42
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Medium",
+              "isCustomFont": true,
+              "glyphCount": 4
+            }
+          ],
+          "selector": ".ac-compose textarea"
+        },
+        "send": {
+          "text": "发送",
+          "fontFamily": "\"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": "650",
+          "fontSynthesis": "weight style small-caps",
+          "lineHeight": "19.5px",
+          "letterSpacing": "normal",
+          "borderRadius": "13px",
+          "border": "0px none rgb(102, 117, 133)",
+          "outline": "rgb(102, 117, 133) none 3px",
+          "boxShadow": "none",
+          "background": "rgb(230, 235, 240) none repeat scroll 0% 0% / auto padding-box border-box",
+          "backgroundImage": "none",
+          "padding": "0px 11px",
+          "gap": "normal",
+          "rect": {
+            "x": 325.21875,
+            "y": 783,
+            "width": 56,
+            "height": 44
+          },
+          "platformFonts": [
+            {
+              "familyName": "Jianz Interface",
+              "postScriptName": "Jianz-Interface-Bold",
+              "isCustomFont": true,
+              "glyphCount": 2
+            }
+          ],
+          "selector": ".ac-compose button[type=submit]"
+        }
+      },
+      "horizontalOverflow": false
+    }
+  },
+  "errors": [],
+  "declaredSubsetCoverage": {
+    "Planet Round": {
+      "sample": "社区私信互动首页广场论坛我的",
+      "covered": "社 区 私 信 动 首 页 广 场 论 坛 我 的",
+      "outsideSubset": "互",
+      "declaredWeights": [
+        "500"
+      ]
+    },
+    "Planet Editions": {
+      "sample": "校园智能助手图像风格工坊石迹手记碳酸氢钠",
+      "covered": "校 园 智 能 助 手 图 像 风 格 工 坊 石 迹 手 记",
+      "outsideSubset": "碳 酸 氢 钠",
+      "declaredWeights": [
+        "680"
+      ]
+    }
+  },
+  "syntheticTextProbe": {
+    "scope": "Isolated browser DOM only; no file or account writes; sample tests a future UGC title outside the shipped serif subset. This is not an existing user title.",
+    "result": {
+      "text": "校园·碳酸氢钠",
+      "fontFamily": "\"Planet Editions\", \"Songti SC\", \"Noto Serif CJK SC\", SimSun, \"Jianz Interface\", \"Jianz Interface Text\", \"PingFang SC\", \"Microsoft YaHei\", system-ui, sans-serif",
+      "fontSize": "16.899px",
+      "fontWeight": "680",
+      "fontSynthesis": "none",
+      "lineHeight": "22.8137px",
+      "letterSpacing": "0.253485px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(23, 47, 93)",
+      "outline": "rgb(23, 47, 93) none 3px",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box",
+      "backgroundImage": "none",
+      "padding": "0px",
+      "gap": "normal",
+      "rect": {
+        "x": 24.171875,
+        "y": 345.953125,
+        "width": 156.40625,
+        "height": 22.8125
+      },
+      "selector": ".dir-card .piece-title",
+      "platformFonts": [
+        {
+          "familyName": "Planet Editions",
+          "postScriptName": "PlanetEditions-serif",
+          "isCustomFont": true,
+          "glyphCount": 2
+        },
+        {
+          "familyName": "SimSun",
+          "postScriptName": "SimSun",
+          "isCustomFont": false,
+          "glyphCount": 5
+        }
+      ]
+    }
+  }
+}

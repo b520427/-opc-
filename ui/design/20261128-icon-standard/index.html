@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灵感星球 · 标准技巧新稿审查</title>
+  <style>
+    :root{color-scheme:light;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#202e3e;background:#f6f8fb}
+    *{box-sizing:border-box}body{margin:0;padding:32px clamp(16px,4vw,48px)}main{max-width:1440px;margin:auto}h1{margin:0 0 12px;font-size:26px}p{line-height:1.7;margin:8px 0}a{color:#2169b9;text-underline-offset:3px}header{margin-bottom:28px}.note{color:#52647a;max-width:88ch}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}.card{border:1px solid #dfe6ee;border-radius:12px;background:#fff;overflow:hidden}.copy{padding:16px}.copy h2{font-size:17px;margin:0 0 8px}.status{font-size:13px;color:#52647a}.failed{color:#a33333}.card img{display:block;width:100%;height:auto;background:#fff}.card p{font-size:14px}footer{margin-top:28px;font-size:14px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>标准技巧重生成 · 实际审查</h1>
+      <p class="note">5 次直连 API 请求，4 张成图，1 次失败。全部成图为真实 1440×3120 PNG，只使用两张吉祥物参考；尺寸通过不代表设计通过。这里是静态候选，不是已部署的应用。</p>
+      <p><a href="REVIEW.md">逐项审查与真实 UI 实施边界</a> · <a href="BRIEF.md">本轮规格</a> · <a href="../../../output/imagegen/20261128-icon-standard/manifest.json">文件校验清单</a></p>
+    </header>
+    <section class="gallery" aria-label="生成稿与审查结论">
+      <article class="card"><div class="copy"><h2>首页</h2><p class="status">局部参考，不整页采用</p><p>内容用途基本准确；公告偏大、右侧构图和发布标签仍需调整。</p></div><a href="../../../output/imagegen/20261128-icon-standard/01-home.png"><img src="../../../output/imagegen/20261128-icon-standard/01-home.png" alt="灵感星球首页候选，含公告、校园讨论和作品卡片" width="1440" height="3120"></a></article>
+      <article class="card"><div class="copy"><h2>搜索输入 · 首版</h2><p class="status failed">未通过</p><p>擅自加入吉祥物，返回和搜索拆行，历史仍是厚胶囊；不接入真实页面。</p></div><a href="../../../output/imagegen/20261128-icon-standard/02-search.png"><img src="../../../output/imagegen/20261128-icon-standard/02-search.png" alt="未通过的搜索候选，顶部出现不需要的吉祥物" width="1440" height="3120" loading="lazy"></a></article>
+      <article class="card"><div class="copy"><h2>组件与状态 · 首版</h2><p class="status failed">未通过</p><p>论坛语义变成信封，忙碌按钮宽度变化，整体胶囊过多。</p></div><a href="../../../output/imagegen/20261128-icon-standard/03-components.png"><img src="../../../output/imagegen/20261128-icon-standard/03-components.png" alt="未通过的首版组件板" width="1440" height="3120" loading="lazy"></a></article>
+      <article class="card"><div class="copy"><h2>组件与状态 · 二次稿</h2><p class="status">局部参考，不整板通过</p><p>单层输入、错误提示和图标语义更清楚；导航重复选中广场，禁用文字仍偏淡。</p></div><a href="../../../output/imagegen/20261128-icon-standard/03-components-r2.png"><img src="../../../output/imagegen/20261128-icon-standard/03-components-r2.png" alt="二次组件稿，包含输入、分类、按钮和五项导航" width="1440" height="3120" loading="lazy"></a></article>
+    </section>
+    <footer><p class="failed">搜索二次稿：API 返回 upstream_text_reply，没有图片，未计入成图数。</p><p>真实 UI 已完成若干定向修正和隔离验证；底栏存在其他任务并行写入，尚未完成最终联合构建与运行服务验收。<a href="../../checkpoints/icon-standard-20261128/CHECKPOINT.md">查看可续接检查点</a>。</p></footer>
+  </main>
+</body>
+</html>

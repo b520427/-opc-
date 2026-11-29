@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-11-23T09:51:29.296530+00:00",
+  "html_sha256": "edd236a58e1a8aa3679959f9e022e332c6f76f31735fd747df7327d04ff7a073",
+  "groups": {
+    "search": "search-v3",
+    "compose": "compose-v1",
+    "compose-icons": "compose-icons-v1"
+  },
+  "reviewed_4k_candidates": 9,
+  "excluded_groups": [
+    "search-v1: only two returned",
+    "search-v2: upstream response timeout, no images received"
+  ],
+  "current_build": {
+    "search-input": "passed",
+    "compose": "passed",
+    "dock-stability": "passed"
+  }
+}

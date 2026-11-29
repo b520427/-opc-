@@ -1,0 +1,10 @@
+<template name="grid">
+  <view class="grid">
+    <navigator wx:for="{{works}}" wx:key="id" class="tile" url="/pages/detail/detail?id={{item.id}}" hover-class="pressed">
+      <image wx:if="{{item.cover}}" class="thumb" src="{{item.cover}}" mode="aspectFill" lazy-load="{{true}}" />
+      <view class="meta tilemeta"><text>{{item.type}}</text><text>{{item.displayDate}}</text></view>
+      <view class="title">{{item.title}}</view>
+      <view class="small">{{item.short}}</view>
+    </navigator>
+  </view>
+</template>

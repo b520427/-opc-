@@ -1,0 +1,51 @@
+/* Keep a visible lower edge even in a WebView that already ends above the
+   system bar. An edge-to-edge viewport needs only the larger of the two gaps. */
+#jz-pocket-062.planet-app .dockarea {
+  --dock-bottom-gap: 32px;
+  --dock-clearance: max(var(--dock-bottom-gap), var(--safe-bottom));
+  padding-bottom: var(--dock-clearance);
+  background: linear-gradient(to bottom,
+    transparent var(--dock-rise), white var(--dock-rise),
+    white calc(100% - var(--dock-clearance)), #f6f8fb 100%);
+}
+
+@container (max-width: 359px) {
+  #jz-pocket-062.planet-app .dockarea { --dock-bottom-gap: 26px; }
+}
+
+/* A visible dock owns the gesture inset. Once it slides away, the last feed
+   card can still scroll clear of the system gesture region. */
+.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .com-page {
+  padding-bottom: 18px;
+}
+.planet-app[data-feed-dock="hidden"] main > .planet-home {
+  padding-bottom: max(28px, var(--safe-bottom));
+}
+.planet-app[data-feed-dock="hidden"] main > .planet-directory {
+  padding-bottom: max(20px, var(--safe-bottom));
+}
+
+/* Task routes own their footer: no empty primary-nav slot, no invisible
+   focusable tabs, and no second safe-area inset below a fixed action row. */
+#jz-pocket-062.planet-app .dockarea[hidden],
+#jz-pocket-062.planet-app:not([data-route-shell="root"]) .dockarea {
+  display: none !important;
+}
+#jz-pocket-062.planet-app[data-route-covered] .dockarea {
+  pointer-events: none;
+}
+#jz-pocket-062.planet-app[data-route-shell="task"][data-route-footer="none"] main {
+  padding-bottom: max(24px, var(--safe-bottom));
+}
+#jz-pocket-062.planet-app[data-route-footer="action"] main {
+  padding-bottom: 24px;
+}
+#jz-pocket-062.planet-app[data-route-footer="action"] .actionbar {
+  position: relative;
+  inset: auto;
+  flex: none;
+  padding-bottom: max(10px, var(--safe-bottom));
+}
+#jz-pocket-062.planet-app[data-route-footer="chat"] main {
+  padding-bottom: 0;
+}

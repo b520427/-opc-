@@ -1,0 +1,8 @@
+{
+  "description": "见作 · 校园项目分享本地预览",
+  "projectname": "见作",
+  "appid": "touristappid",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "mini/",
+  "setting": { "es6": true, "minified": false }
+}

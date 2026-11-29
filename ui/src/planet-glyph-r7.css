@@ -1,0 +1,42 @@
+/* Inline symbols follow text baselines; symbols in a control use the flex/grid
+   box instead. Never translate every SVG to compensate for one icon's path. */
+.planet-app :is(.jz-ic,.planet-icon) {
+  flex:none;
+  vertical-align:-.125em;
+}
+.planet-app :is(button,a,.primary,.secondary,.ghost,.filterbtn,.choice-chevron,.choice-check,.badge) > :is(.jz-ic,.planet-icon),
+.planet-app :is(.pr-search-symbol,.ac-compose-tool,.dir-search-icon) > svg {
+  display:block;
+  vertical-align:0;
+  align-self:center;
+}
+.planet-app :is(.iconbtn,.mainback,.planet-notification) {
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+}
+.planet-app :is(.iconbtn,.mainback,.planet-notification) > :is(.jz-ic,.planet-icon) {
+  margin:0;
+}
+.planet-app :is(.jz-ic,.planet-icon)[aria-hidden=true] {pointer-events:none}
+.planet-app .dockbtn > .planet-icon {filter:none}
+
+/* Each detail moves in local SVG coordinates, leaving its button and label
+   on the baseline. The planet rings pivot around the centre of the globe. */
+.planet-app .dock-glyph .glyph-ring {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.planet-app .dock-glyph .glyph-door {
+  transform-box: fill-box;
+  transform-origin: left center;
+  fill: currentColor;
+  stroke-width: 1.2;
+}
+.planet-app .dock-glyph :is(.glyph-wink, .glyph-smile) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.planet-app .dock .dock-publish svg {
+  transform-origin: center;
+}

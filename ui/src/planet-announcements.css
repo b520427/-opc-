@@ -1,0 +1,50 @@
+/* Homepage navigation is the first row, not a second toolbar below the banner. */
+.planet-home .planet-header{padding-top:10px;gap:8px;align-items:center}
+.planet-home .planet-header .planet-tabs{flex:1;min-width:0;margin:0;gap:6px}
+.planet-home .planet-header .planet-filter{padding-inline:10px}
+.planet-home .planet-header .planet-notification{flex:0 0 44px}
+.planet-home .planet-home-results{margin-top:13px;min-width:0}
+
+/* The only moving surface is the picture-and-text announcement strip. */
+.planet-home .planet-announcements{margin-top:12px;min-width:0}
+.planet-announcement-viewport{overflow:hidden;border-radius:19px;touch-action:pan-y pinch-zoom}
+.planet-announcement-track{display:flex;align-items:stretch}
+.planet-home .planet-announcement-slide.planet-hero{flex:0 0 100%;min-width:0;min-height:184px;margin:0;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);border-radius:19px;overflow:hidden}
+.planet-announcement-slide .planet-hero-copy{pointer-events:auto;padding-block:17px;align-self:center}
+.planet-announcement-slide .planet-hero-copy>p{min-height:21px;font-size:13px;line-height:1.6}
+.planet-announcement-slide .planet-hero-copy>p>span:only-child{white-space:normal}
+.planet-home .planet-announcement-slide .planet-hero-art{grid-column:auto;inset:auto 0 0 auto;width:49%;height:108%;overflow:hidden}
+.planet-home .planet-announcement-slide[data-theme=create]{background:radial-gradient(at 8% 0,#f9fff7,transparent 64%),linear-gradient(118deg,#e9f5e9,#dbece4 60%,#a7cebf)}
+.planet-home .planet-announcement-slide[data-theme=discuss]{background:radial-gradient(at 8% 0,#fffbff,transparent 64%),linear-gradient(118deg,#f1ebff,#e8e5ff 60%,#c3b5ef)}
+.planet-home .planet-announcement-slide[data-theme=create] .planet-hero-art,.planet-home .planet-announcement-slide[data-theme=discuss] .planet-hero-art{height:96%;width:46%;right:1%}
+.planet-announcement-controls{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:4px;min-height:44px;padding-left:4px;color:#47617f}
+.planet-announcement-label{font-size:12px;font-weight:500;letter-spacing:.02em}
+.planet-announcement-pages{display:flex;align-items:center;gap:0}
+.planet-announcement-pages button,.planet-announcement-rotation{display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;border:0;border-radius:50%;background:transparent;color:#355979;padding:0;cursor:pointer}
+.planet-announcement-pages button>span{display:block;width:6px;height:6px;border-radius:10px;background:#8498b3}
+.planet-announcement-rotation svg{pointer-events:none}
+.planet-announcements[data-rotation=paused] .planet-announcement-pause,.planet-announcements[data-rotation=playing] .planet-announcement-play{display:none}
+.planet-announcement-pages button[aria-pressed=true]>span{width:20px;background:#256bb6}
+.planet-home .planet-announcement-pages button:active,.planet-home .planet-announcement-rotation:active{transform:none;background:#dbe8f9}
+.planet-home .planet-announcement-pages button:focus-visible,.planet-home .planet-announcement-rotation:focus-visible{outline:2px solid #263e76;outline-offset:-4px}
+.planet-home .planet-announcements+.planet-discussion{margin-top:0}
+@container (max-width:355px){
+ .planet-home .planet-header{gap:6px}
+ .planet-home .planet-header .planet-tabs{gap:4px}
+ .planet-home .planet-header .planet-filter{padding-inline:7px;gap:3px;font-size:13px}
+ .planet-home .planet-header .planet-tab,.planet-home .planet-header .planet-ink-label{font-size:14px;gap:4px}
+ .planet-home .planet-header .planet-tab svg,.planet-home .planet-header .planet-ink-label svg{width:18px;height:18px}
+ .planet-announcement-slide .planet-hero-copy{padding-left:11px}
+ .planet-announcement-slide .planet-hero-copy>p{font-size:12px}
+}
+@media(hover:hover){
+ .planet-home .planet-announcement-pages button:hover,.planet-home .planet-announcement-rotation:hover{background:#dfeafb;filter:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .planet-announcement-track{transition:transform 280ms cubic-bezier(.22,.7,.25,1)}
+ .planet-announcement-pages button>span{transition:width 160ms ease,background-color 160ms ease}
+}
+@media(forced-colors:active){
+ .planet-announcement-pages button>span{background:ButtonText}
+ .planet-announcement-pages button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-6px}
+}

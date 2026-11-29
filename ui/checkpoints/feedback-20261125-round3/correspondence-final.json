@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "uniqueCases": 28,
+  "script": "ui\\team-review-deploy\\qa\\test_nov25_correspondence.py",
+  "scriptSha256": "14d0e9963fbdc5c831bd16d76f5513da14dc509d65566ee2846270ba9af7fba1",
+  "scope": "Local browser verification. No external message delivery or review note writes.",
+  "artifactZipSha256": "bffc7a444a6dfefb3f4ae13390958f4c6e2f005862a320ea439d1ca6402ce1c4",
+  "coveragePolicy": "28-case matrix; changes to deep-link routing and share-feedback visibility reverified in all affected share/external cases, and normal-motion compact regression.",
+  "cases": [
+    {
+      "device": "compact",
+      "scenario": "text",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "compact",
+      "scenario": "images",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "compact",
+      "scenario": "works",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "compact",
+      "scenario": "scroll",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "compact",
+      "scenario": "share",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "compact",
+      "scenario": "external",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "compact",
+      "scenario": "motion",
+      "status": "PASS",
+      "sourceLog": "correspondence-motion-final.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "text",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "images",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "works",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "scroll",
+      "status": "PASS",
+      "sourceLog": "correspondence-attempt-1.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "share",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "external",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "phone",
+      "scenario": "motion",
+      "status": "PASS",
+      "sourceLog": "correspondence-motion.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "text",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "images",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "works",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "scroll",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "share",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "external",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "large-phone",
+      "scenario": "motion",
+      "status": "PASS",
+      "sourceLog": "correspondence-motion.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "text",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "images",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "works",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "scroll",
+      "status": "PASS",
+      "sourceLog": "correspondence-large-desktop.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "share",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "external",
+      "status": "PASS",
+      "sourceLog": "correspondence-share-final.log"
+    },
+    {
+      "device": "desktop",
+      "scenario": "motion",
+      "status": "PASS",
+      "sourceLog": "correspondence-motion.log"
+    }
+  ]
+}

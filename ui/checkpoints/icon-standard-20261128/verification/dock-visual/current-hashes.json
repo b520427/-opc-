@@ -1,0 +1,28 @@
+{
+  "recorded_at_local": "2026-11-29",
+  "status": "checkpoint only; source writes and builds stopped",
+  "sources": {
+    "ui/src/planet-dock.js": "a1fc707b307d3b14c29c6dcf89383a2270fda20fde9cc7d4cd1c5479da4b520c",
+    "ui/src/planet-dock.css": "ef7f8b089f6249fb4e41e8ee8dbbe3660d18d70aa3b8097a20c4a1f79bac00b0",
+    "ui/src/planet-insets-r7.css": "03d8a31391b764eeae7658dcb5436958b330a73635023ba0ab86feceed822f6b"
+  },
+  "existing_backups_preserved": {
+    "before-visual/src/planet-dock.js": "49d31c5bc2e701ffc236941996ca5e617733553bfd8dc8ee1e83bef58aabeb64",
+    "before-visual/src/planet-dock.css": "9c990f17f5e39e23d4377d9d533ce9edbe6bfd912e59177be6c10e790ca642c5"
+  },
+  "tested_build": {
+    "path": "build/见作-手机交互预览.html",
+    "sha256": "0528dbbbbd52ad670c806c1ffd1e3552e34ef8651ab13545c2d77c436e7b951e",
+    "checks": 32,
+    "passed": 24,
+    "failed": 8,
+    "current_source_equal_to_tested_build": false,
+    "difference": "Current dock CSS no longer contains the explicit publish-label block that existed in the tested build. No new build was run after the stop instruction."
+  },
+  "recovery_patch": "Omitted as requested. Two generated, unapplied checkpoint patches were removed; no recovery was performed.",
+  "earlier_reading": {
+    "ui/src/planet-dock.css": "5297f5357e2e0ee1a300d5f93bb5404613098f944a5a4fc0f498185c4046d8fa",
+    "ui/src/planet-insets-r7.css": "550838a2dbf587038a7102c4e7649a10cd5989d4667d111e72a31722211c0c9d",
+    "note": "Concurrent writes changed these sources during checkpoint recording. No recovery was performed."
+  }
+}

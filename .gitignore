@@ -1,0 +1,68 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local credentials and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+team-invite.txt
+session_pool.json
+
+# Python, Node and local tooling caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+**/node_modules/
+.mimosa/
+
+# Generated previews, reports and temporary files
+ui/previews/
+ui/dist/
+ui/team-review-deploy/build/
+ui/design/**/build/
+android-preview/out/
+*.log
+*.tmp
+*.pid
+
+# Generated art-direction renders; keep its Markdown/JSON source notes.
+ui/art-direction/rendered/
+ui/art-direction/gallery/
+ui/art-direction/interaction-r3/**/*.png
+ui/art-direction/interaction-r3/**/*.jpg
+ui/art-direction/interaction-r3/**/*.jpeg
+ui/art-direction/interaction-r3/**/*.webp
+
+# Keep history and deployment receipts, not their bulky evidence snapshots.
+ui/checkpoints/**/*
+!ui/checkpoints/**/
+!ui/checkpoints/**/*.md
+!ui/checkpoints/**/*.json
+
+# Presentation working data and exports are local deliverables; retain prose notes.
+output/**/*
+!output/**/
+!output/**/*.md
+
+# Archives and chat exports are transfer artifacts, not source.
+*.zip
+*.7z
+*.rar
+
+# The mobile alias is generated from the canonical root preview.
+见作-手机交互预览.html

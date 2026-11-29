@@ -1,0 +1,189 @@
+{
+  "release": {
+    "release": "feedback-20261125-r3-reviewfix-7173a5b7",
+    "archive_sha256": "7173a5b73fbf31043d8e26ab1cc403d0e5ce811dd64df4f724c4ebc62adfcad2",
+    "old_index_sha256": "313f0341aaf1e69a03bed53ab20684952b1c64592ba453eff35fd273a2d8e0eb",
+    "new_index_sha256": "8391e917ba9ea78cf4b29b8b0ad805b33129f6d1b95adecaa2013754f489d994",
+    "files_verified": 54,
+    "review_count_before": 12,
+    "review_snapshot": "/root/opc-review-ops/snapshots/feedback-20261125-r3-reviewfix-7173a5b7/review-before.json",
+    "rollback_entry": "/root/opc-review-ops/snapshots/feedback-20261125-r3-reviewfix-7173a5b7/old-index.html",
+    "services_restarted": false
+  },
+  "new_scenarios": {
+    "passed": 28,
+    "expected": 28,
+    "cases": [
+      {
+        "device": "compact",
+        "scenario": "external"
+      },
+      {
+        "device": "compact",
+        "scenario": "images"
+      },
+      {
+        "device": "compact",
+        "scenario": "motion"
+      },
+      {
+        "device": "compact",
+        "scenario": "scroll"
+      },
+      {
+        "device": "compact",
+        "scenario": "share"
+      },
+      {
+        "device": "compact",
+        "scenario": "text"
+      },
+      {
+        "device": "compact",
+        "scenario": "works"
+      },
+      {
+        "device": "desktop",
+        "scenario": "external"
+      },
+      {
+        "device": "desktop",
+        "scenario": "images"
+      },
+      {
+        "device": "desktop",
+        "scenario": "motion"
+      },
+      {
+        "device": "desktop",
+        "scenario": "scroll"
+      },
+      {
+        "device": "desktop",
+        "scenario": "share"
+      },
+      {
+        "device": "desktop",
+        "scenario": "text"
+      },
+      {
+        "device": "desktop",
+        "scenario": "works"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "external"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "images"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "motion"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "scroll"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "share"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "text"
+      },
+      {
+        "device": "large-phone",
+        "scenario": "works"
+      },
+      {
+        "device": "phone",
+        "scenario": "external"
+      },
+      {
+        "device": "phone",
+        "scenario": "images"
+      },
+      {
+        "device": "phone",
+        "scenario": "motion"
+      },
+      {
+        "device": "phone",
+        "scenario": "scroll"
+      },
+      {
+        "device": "phone",
+        "scenario": "share"
+      },
+      {
+        "device": "phone",
+        "scenario": "text"
+      },
+      {
+        "device": "phone",
+        "scenario": "works"
+      }
+    ],
+    "logs": [
+      "public-correspondence-final.log",
+      "public-correspondence-completion.log"
+    ],
+    "single_uninterrupted_run": false
+  },
+  "existing_business": {
+    "passed": 12,
+    "log": "public-business-final.log"
+  },
+  "review_dialog_phases": {
+    "passed": 52,
+    "log": "public-review-final.log"
+  },
+  "clearance": {
+    "sizes": [
+      "320x425",
+      "441x544",
+      "588x693",
+      "412x839",
+      "1366x880"
+    ],
+    "log": "public-clearance-final.log"
+  },
+  "existing_review": {
+    "result": "passed read-only",
+    "log": "public-existing-review-isolated.log"
+  },
+  "server_state": {
+    "checked_at": "2026-11-24T19:31:41.240357+00:00",
+    "index_sha256": "8391e917ba9ea78cf4b29b8b0ad805b33129f6d1b95adecaa2013754f489d994",
+    "review_sha256": "485fe7cb562ac4a729cf2d3e15205e9a8536ac5cfb80996e2f249b2980f694b7",
+    "review_count": 12,
+    "services": {
+      "opc-review-network": "active",
+      "opc-review-static": "active",
+      "opc-review-harness": "active",
+      "opc-review-gateway": "active",
+      "ds-relay": "active"
+    }
+  },
+  "retained_anomalies": [
+    {
+      "log": "public-correspondence-final.log",
+      "result": "Browser TargetClosedError during large-phone images; remaining sizes repeated successfully; cause unconfirmed."
+    },
+    {
+      "log": "public-existing-review-final.log",
+      "result": "One mobile review toolbar tap timed out; diagnostic and isolated original-script reruns passed; cause unconfirmed."
+    }
+  ],
+  "scope": [
+    "Chromium desktop and emulated mobile viewports",
+    "No physical phone keyboard verification",
+    "Chat and self-published works are browser-local",
+    "WeChat demo callback only, no actual delivery",
+    "Native share and clipboard fault paths use explicit test doubles",
+    "No review or reviewer-name writes"
+  ]
+}

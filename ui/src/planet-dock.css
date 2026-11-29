@@ -1,0 +1,167 @@
+/* The shallow shoulder belongs to the bar, not to a separate button halo.
+   Keep its rise in layout so feed clearance and scroll-away measure it too. */
+#jz-pocket-062.planet-app .dockarea {
+  --dock-rise: 17px;
+  --dock-publish-size: 56px;
+  padding: var(--dock-rise) 0 env(safe-area-inset-bottom, 0px);
+  background: linear-gradient(to bottom, transparent var(--dock-rise), #fff var(--dock-rise));
+}
+#jz-pocket-062.planet-app .dock::before {
+  content: '';
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 144px;
+  height: 19px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  /* This local shoulder covers only the middle of the existing top border.
+     Its horizontal tangents meet that border without moving the four tabs. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 144 19'%3E%3Cpath fill='%23fff' d='M0 17C24 17 36 0 72 0S120 17 144 17V19H0Z'/%3E%3Cpath fill='none' stroke='%23e0e7f0' d='M0 17C24 17 36 0 72 0S120 17 144 17'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+#jz-pocket-062.planet-app .dock {
+  --dock-quiet: #344965;
+  --dock-active: #154c91;
+  /* Keep the four existing tabs on the font stack of the served baseline,
+     independent of unrelated typography changes elsewhere in the app. */
+  --font: 'Jianz Interface', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --type-text: var(--font);
+  position: relative;
+  height: 48px;
+  border: 0;
+  border-top: 1px solid #e0e7f0;
+  border-radius: 0;
+  background: #fff;
+  box-shadow: none;
+  overflow: visible;
+}
+.planet-app .dock .track {
+  align-items: stretch;
+}
+/* The marker keeps the touch motor's fractional position. That fraction
+   paints each glyph directly. No selection backdrop travels across Create. */
+.planet-app .dock .track .gel,
+.planet-app .dock .track[data-dragging] .gel {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.planet-app .dock .dockbtn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 2px;
+  gap: 0;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 565;
+  color: var(--dock-quiet);
+  background: transparent;
+  transform: none;
+}
+.planet-app .dockbtn[data-id="0"] { --dock-index: 0; }
+.planet-app .dockbtn[data-id="1"] { --dock-index: 1; }
+.planet-app .dockbtn[data-id="2"] { --dock-index: 3; }
+.planet-app .dockbtn[data-id="3"] { --dock-index: 4; }
+.planet-app .dock .track .dockbtn[data-act="tab"] {
+  /* 1 at the center of this slot, falling linearly to 0 at either neighbor. */
+  --dock-weight: clamp(0, min(1 + var(--dock-position, 0) - var(--dock-index),
+                              1 - var(--dock-position, 0) + var(--dock-index)), 1);
+  --dock-detail: currentColor;
+  color: color-mix(in srgb, var(--dock-quiet), var(--dock-active) calc(100% * var(--dock-weight)));
+}
+.planet-app .dock .dockbtn[aria-current]::after,
+.planet-app .dock .dock-publish::before {
+  content: none;
+}
+.planet-app .dock .dockbtn:focus-visible {
+  outline: 2px solid #1763af;
+  outline-offset: -3px;
+  box-shadow: none;
+}
+.planet-app .dock .track[data-pointer-input] .dockbtn:focus-visible {
+  outline: none;
+}
+.planet-app .dock-glyph {
+  display: block;
+  flex: none;
+  width: 25px;
+  height: 25px;
+  transform-origin: 50% 78%;
+}
+.planet-app .dock-glyph-body {
+  fill: #66baff;
+  fill-opacity: var(--dock-weight);
+}
+.planet-app .dock-glyph-detail { stroke: var(--dock-detail); }
+.planet-app .dock-glyph-eyes { stroke: none; fill: var(--dock-detail); }
+.planet-app .dock .dock-publish {
+  overflow: visible;
+  justify-content: center;
+  padding: 0;
+}
+.planet-app .dock .dock-publish i {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  margin: 0;
+  width: var(--dock-publish-size);
+  height: var(--dock-publish-size);
+  transform: translateX(-50%);
+  pointer-events: auto;
+  border: 0;
+  border-radius: 50%;
+  clip-path: none;
+  color: #fff;
+  background: linear-gradient(145deg, #557aff, #3c64ff);
+  box-shadow: inset 0 1px 1px #ffffff26, 0 2px 5px #4166ef14;
+  transition: background 160ms ease-out, box-shadow 160ms ease-out;
+}
+.planet-app .dock .dock-publish svg {
+  width: 29px;
+  height: 29px;
+  stroke-width: 2.6;
+}
+.planet-app .dock .dock-publish:active i,
+.planet-app .dock .dock-publish[aria-expanded=true] i {
+  background: #3457dc;
+  box-shadow: inset 0 1px 3px #2341ab26;
+  transform: translateX(-50%);
+}
+@media (hover: hover) and (pointer: fine) {
+  .planet-app .dock .dock-publish:hover i { background: #4166ef; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planet-app .dock .dock-publish i { transition: none; }
+}
+.planet-app[data-page=publish] .dock .dock-publish i {
+  outline: none;
+}
+.planet-app .dock .dock-publish:focus-visible {
+  outline: none;
+}
+.planet-app .dock .dock-publish:focus-visible i {
+  outline: 2px solid #16599f;
+  outline-offset: 2px;
+}
+.planet-app .dock .track[data-pointer-input] .dock-publish:focus-visible i {
+  outline: none;
+}
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .planet-app .dock .track .dockbtn[data-under-lens] { color: var(--dock-active); }
+  .planet-app .dock-glyph-detail { stroke: currentColor; }
+  .planet-app .dock-glyph-eyes { fill: currentColor; }
+  .planet-app [data-under-lens] .dock-glyph-detail { stroke: white; }
+  .planet-app [data-under-lens] .dock-glyph-eyes { fill: white; }
+}
+@media (forced-colors: active) {
+  #jz-pocket-062.planet-app .dock::before {
+    background: Canvas;
+    border-top: 1px solid CanvasText;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .planet-app .dock .track .dockbtn[data-act="tab"] { color: ButtonText; }
+  .planet-app .dock .track .dockbtn[aria-current=page] { color: Highlight; text-decoration: underline; }
+  .planet-app .dock .dock-publish i { border: 1px solid ButtonText; }
+  .planet-app .dock .dockbtn:focus-visible { outline-color: Highlight; }
+}

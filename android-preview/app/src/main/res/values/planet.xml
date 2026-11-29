@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">灵感星球</string>
+    <color name="planet_top">#E6EEFC</color>
+    <color name="planet_bottom">#E9EFFC</color>
+    <color name="planet_paper">#EDF2FF</color>
+    <style name="PlanetTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/planet_paper</item>
+        <item name="android:statusBarColor">@color/planet_top</item>
+        <item name="android:navigationBarColor">@color/planet_bottom</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowSplashScreenBackground">@color/planet_paper</item>
+        <item name="android:colorAccent">#1967DB</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

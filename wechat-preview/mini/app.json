@@ -1,0 +1,6 @@
+{
+  "pages":["pages/home/home","pages/plaza/plaza","pages/community/community","pages/mine/mine","pages/detail/detail","pages/trial/trial","pages/mentor/mentor","pages/publish/publish","pages/thread/thread"],
+  "window":{"navigationBarTitleText":"见作","navigationBarBackgroundColor":"#f7f7f2","navigationBarTextStyle":"black","backgroundColor":"#f7f7f2"},
+  "tabBar":{"color":"#66736b","selectedColor":"#154b44","backgroundColor":"#ffffff","list":[{"pagePath":"pages/home/home","text":"发现"},{"pagePath":"pages/plaza/plaza","text":"作品广场"},{"pagePath":"pages/community/community","text":"社区"},{"pagePath":"pages/mine/mine","text":"我的"}]},
+  "style":"v2"
+}

@@ -1,0 +1,56 @@
+{
+  "at": "2026-11-23T06:37:14.345460+00:00",
+  "apk": "见作-安卓预览.apk",
+  "size": 1466977,
+  "apkSHA256": "3274d023da496b5fcc7b7c182e4a8d1a5dc1f227b4a502a58e67c314afd50c84",
+  "embeddedBytes": 2124358,
+  "embeddedSHA256": "1b59e92f37634a1946351c4e143834e8c128fb85dd4b22bf4cae76e42ab51251",
+  "exactPageMatch": true,
+  "package": "campus.jianz.preview",
+  "androidApi": "32",
+  "emulator": "MuMu Android 12, instance 1",
+  "serial": "127.0.0.1:16416",
+  "brand": "灵感星球",
+  "coldLaunch": true,
+  "backTest": [
+    "发布选择 → 首页",
+    "发布选择 → 作品编辑 → 首页",
+    "首页 → 退出预览"
+  ],
+  "appearances": [
+    {
+      "nightMode": "no",
+      "capture": "android-day.png",
+      "size": [
+        2560,
+        1440
+      ],
+      "statusBarRGB": [
+        230,
+        238,
+        252
+      ],
+      "lightPixelFraction": 0.925,
+      "statusAndNavigationDarkIconFlags": true
+    },
+    {
+      "nightMode": "yes",
+      "capture": "android-night.png",
+      "size": [
+        2560,
+        1440
+      ],
+      "statusBarRGB": [
+        230,
+        238,
+        252
+      ],
+      "lightPixelFraction": 0.925,
+      "statusAndNavigationDarkIconFlags": true
+    }
+  ],
+  "restoredNightMode": "no",
+  "restoredOrientation": [
+    "free"
+  ]
+}

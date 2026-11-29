@@ -1,0 +1,169 @@
+{
+  "scope": "isolated file build; no live-service changes or business submissions",
+  "build_sha256": "7d7b84ce9858c53ed9b4c672fcc6286ac2fc008740c512277e855e2dc955ec74",
+  "checks": [
+    {
+      "name": "IME Escape keeps article editor open",
+      "passed": true,
+      "evidence": {
+        "route": "newpost",
+        "isComposing": true
+      }
+    },
+    {
+      "name": "IME keyCode 229 keeps article editor open",
+      "passed": true,
+      "evidence": {
+        "route": "newpost",
+        "keyCode": 229
+      }
+    },
+    {
+      "name": "ordinary Escape still returns",
+      "passed": true,
+      "evidence": {
+        "route": "forum"
+      }
+    },
+    {
+      "name": "existing common supplement renders without system fallback",
+      "passed": true,
+      "evidence": {
+        "text": "校园乡冬冰亿",
+        "fonts": [
+          {
+            "familyName": "Jianz Interface",
+            "postScriptName": "Jianz-Interface",
+            "isCustomFont": true,
+            "glyphCount": 2
+          },
+          {
+            "familyName": "Jianz Interface Text",
+            "postScriptName": "JianzInterfaceText-common-90",
+            "isCustomFont": true,
+            "glyphCount": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "profile helper text contrast reaches 4.5 to 1",
+      "passed": true,
+      "evidence": {
+        "foreground": "rgb(95, 111, 128)",
+        "background": "rgb(248, 249, 251)",
+        "ratio": 4.895
+      }
+    },
+    {
+      "name": "search sorting targets are at least 44 by 44 at 320px",
+      "passed": true,
+      "evidence": [
+        {
+          "text": "相关",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "text": "最新",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "text": "人气",
+          "width": 44,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "search page has no root overflow at 320px",
+      "passed": true,
+      "evidence": {
+        "overflow": false
+      }
+    },
+    {
+      "name": "search sorting targets are at least 44 by 44 at 390px",
+      "passed": true,
+      "evidence": [
+        {
+          "text": "相关",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "text": "最新",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "text": "人气",
+          "width": 44,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "search page has no root overflow at 390px",
+      "passed": true,
+      "evidence": {
+        "overflow": false
+      }
+    },
+    {
+      "name": "search sorting targets are at least 44 by 44 at 473px",
+      "passed": true,
+      "evidence": [
+        {
+          "text": "相关",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "text": "最新",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "text": "人气",
+          "width": 44,
+          "height": 44
+        }
+      ]
+    },
+    {
+      "name": "search page has no root overflow at 473px",
+      "passed": true,
+      "evidence": {
+        "overflow": false
+      }
+    },
+    {
+      "name": "no browser page errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "observations": {
+    "outside_existing_supplement": {
+      "text": "校园碳酸氢钠",
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface",
+          "isCustomFont": true,
+          "glyphCount": 2
+        },
+        {
+          "familyName": "Microsoft YaHei",
+          "postScriptName": "MicrosoftYaHei",
+          "isCustomFont": false,
+          "glyphCount": 4
+        }
+      ],
+      "limitation": "Characters outside both shipped font ranges still use the system fallback."
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,48 @@
+/* Design system CSS variables */
+:root {
+  --color-primary: #1890FF;
+  --color-success: #52C41A;
+  --color-warning: #FAAD14;
+  --color-error: #FF4D4F;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #666;
+  --color-text-muted: #999;
+  --color-bg-light: #F5F5F5;
+  --color-border: #e2eafa;
+  
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 50%;
+  
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.1);
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.15);
+  
+  --transition-fast: 100ms ease;
+  --transition-base: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+/* The real buttons retain their hit areas, accessible names and keyboard focus. */
+.planet-home .planet-tab-tray{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:stretch}
+.planet-home .planet-tab-tray .planet-tab{border:0;background:transparent;box-shadow:none;color:#415771;padding:0;transform:none}
+.planet-home .planet-tab-tray .planet-tab:focus-visible{outline:2px solid #263e76;outline-offset:2px}
+.planet-home .planet-tab-tray[data-slot="0"]{--ink-l:0%;--ink-r:calc(66.66667% + 2px)}
+.planet-home .planet-tab-tray[data-slot="1"]{--ink-l:calc(33.33333% + 1px);--ink-r:calc(33.33333% + 1px)}
+.planet-home .planet-tab-tray[data-slot="2"]{--ink-l:calc(66.66667% + 2px);--ink-r:0%}
+.planet-home .planet-selection-ink{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:stretch;pointer-events:none;user-select:none;color:white;background:var(--planet-blue);clip-path:inset(0 var(--ink-r) 0 var(--ink-l) round 28px)}
+.planet-home .planet-ink-label{display:flex;gap:5px;align-items:center;justify-content:center;font-size:15px;font-weight:650;white-space:nowrap}
+.planet-home .planet-ink-label svg{width:20px;height:20px;stroke-width:2}
+@media(max-width:359px){.planet-home .planet-ink-label{font-size:14px;gap:4px}.planet-home .planet-ink-label svg{width:18px;height:18px}}
+.planet-app button:is(.primary,.secondary,.planet-cta,.planet-filter,.filterbtn,.pr-primary)[data-contact=down]{filter:brightness(.94)}
+@media(prefers-reduced-motion:no-preference){
+ .planet-app main[data-enter=switch]>:first-child{animation:planet-cross-in 140ms ease-out}
+ @keyframes planet-cross-in{from{opacity:.72}to{opacity:1}}
+ .planet-app button:is(.primary,.secondary,.planet-cta,.planet-filter,.filterbtn,.pr-primary){transition:scale 135ms cubic-bezier(.2,.7,.25,1),filter 100ms linear}
+ .planet-app button:is(.primary,.secondary,.planet-cta,.planet-filter,.filterbtn,.pr-primary)[data-contact=down]{scale:.978;transition-duration:75ms}
+ .planet-home button:is(.planet-filter,.planet-cta,.planet-tab):active{transform:none}
+}
+@media(forced-colors:active){.planet-home .planet-selection-ink{display:none}.planet-home .planet-tab.selected{outline:2px solid Highlight;outline-offset:-3px}}
+

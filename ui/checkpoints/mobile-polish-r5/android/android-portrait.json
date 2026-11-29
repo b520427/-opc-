@@ -1,0 +1,159 @@
+{
+  "at": "2026-11-23T06:57:43.882025+00:00",
+  "status": "passed",
+  "package": "campus.jianz.preview",
+  "device": "127.0.0.1:16416",
+  "emulator": "MuMu Android 12, instance 1",
+  "api": "32",
+  "apkSHA256": "889fdf08aa9be1f411738a89973bf13b26f312d22d28eb97e6a38f9787b97924",
+  "installedApkMatchesLocal": true,
+  "installedEmbeddedSHA256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "coldLaunch": true,
+  "orientation": "portrait",
+  "densityDpi": 420,
+  "rotation": 0,
+  "screenshot": {
+    "file": "android-portrait.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "7704252876a0008ec8eb37ce9e0907889fbc373442e75ed3e568e290344938ce"
+  },
+  "detailScreenshot": {
+    "file": "android-portrait-detail.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "88d6f664d8de014bf0ef460d860e1006118903eb4ff50b4fa789d0bc0881e0ca"
+  },
+  "forumScreenshot": {
+    "file": "android-portrait-forum.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "50d1e2cdebc11ca656f12f806bba1676322c82eb99fe42ae80d580f11ac8d3ae"
+  },
+  "visibleSystemInsets": {
+    "ITYPE_STATUS_BAR": "[0,0][1080,63]",
+    "ITYPE_TOP_MANDATORY_GESTURES": "[0,0][1080,63]",
+    "ITYPE_TOP_TAPPABLE_ELEMENT": "[0,0][1080,63]"
+  },
+  "webViewBounds": [
+    0,
+    63,
+    1080,
+    2340
+  ],
+  "mainViewportBounds": [
+    0,
+    63,
+    1080,
+    2134
+  ],
+  "topHomeButtonBounds": [
+    42,
+    91,
+    404,
+    220
+  ],
+  "systemBottomNavigationInsetPx": 0,
+  "dockButtons": {
+    "首页": [
+      23,
+      2149,
+      233,
+      2323
+    ],
+    "作品广场": [
+      231,
+      2149,
+      438,
+      2323
+    ],
+    "选择发布内容": [
+      435,
+      2126,
+      645,
+      2299
+    ],
+    "社区论坛": [
+      643,
+      2149,
+      853,
+      2323
+    ],
+    "个人中心": [
+      847,
+      2149,
+      1057,
+      2323
+    ]
+  },
+  "minimumButtonBottomClearancePx": 17,
+  "testedNavigation": [
+    "首页 → 底栏作品广场 → 首页",
+    "首页 → 校园智能助手详情 → Android 系统返回 → 首页",
+    "首页 → 校园论坛 → 首页"
+  ],
+  "searchKeyboard": {
+    "inputMethod": "com.sohu.inputmethod.sogou.chuizi/com.sohu.inputmethod.sogou.SogouIME",
+    "imeShown": true,
+    "homeButtonBefore": [
+      23,
+      2149,
+      233,
+      2323
+    ],
+    "visibleSystemImeFramePx": [
+      0,
+      2340,
+      1080,
+      2340
+    ],
+    "softPanelHeightPx": 0,
+    "softPanelVisible": false,
+    "scope": "系统输入法已激活，模拟器未显示占屏软键盘；无法据此验证实体手机的软键盘遮挡。",
+    "enteredText": "AI",
+    "screenshot": {
+      "file": "android-portrait-search-ime.png",
+      "pixels": [
+        1080,
+        2340
+      ],
+      "sha256": "90644cf77fb0dee0e393c93d542b420b35b1104fd6bd02d8e4bdb649e5adb89a"
+    },
+    "webViewWhileTyping": [
+      0,
+      63,
+      1080,
+      2340
+    ],
+    "homeButtonWhileTyping": [
+      23,
+      2149,
+      233,
+      2323
+    ],
+    "firstBackClosedKeyboardOnSearch": true,
+    "homeButtonAfterKeyboardClosed": [
+      23,
+      2149,
+      233,
+      2323
+    ],
+    "returnedToHomepage": true
+  },
+  "safeAreaScope": "本实例未显示底部系统导航栏；该项为零底部系统导航区上的实测。",
+  "environmentRestored": {
+    "size": "Physical size: 1440x2560",
+    "density": "Physical density: 360",
+    "fixed": "default",
+    "rotation": "free",
+    "rawRotation": "1",
+    "accelerometer": "1",
+    "night": "Night mode: no"
+  }
+}

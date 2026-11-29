@@ -1,0 +1,11 @@
+{
+  "release": "feedback-20261125-r2-0c7ae7b2",
+  "archive_sha256": "0c7ae7b2d9cd19783bc2968a20a24d48cdfd4d732c256cc2b0341423ba8f40b4",
+  "old_index_sha256": "96910ed377b142c25c56af445bf10125fed8b7f854cc5debf11897c90d52268e",
+  "new_index_sha256": "51085fd38326622689a9183396a212bc3afc3eb40bfb9f1c6cf06d9810df73c3",
+  "files_verified": 54,
+  "review_count_before": 12,
+  "review_snapshot": "/root/opc-review-ops/snapshots/feedback-20261125-r2-0c7ae7b2/review-before.json",
+  "rollback_entry": "/root/opc-review-ops/snapshots/feedback-20261125-r2-0c7ae7b2/old-index.html",
+  "services_restarted": false
+}

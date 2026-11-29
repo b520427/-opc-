@@ -1,0 +1,65 @@
+[
+  {
+    "name": "douyin-chat-card.png",
+    "url": "https://sf1-cdn-tos.douyinstatic.com/obj/microapp/frontend/docs/images/img1671536901667",
+    "status": 200,
+    "bytes": 289184,
+    "type": "image/png"
+  },
+  {
+    "name": "douyin-share-flow.png",
+    "url": "https://sf1-cdn-tos.douyinstatic.com/obj/microapp/frontend/docs/images/img1716279727623",
+    "status": 200,
+    "bytes": 190654,
+    "type": "image/png"
+  },
+  {
+    "name": "douyin-external-share.png",
+    "url": "https://sf1-cdn-tos.douyinstatic.com/obj/microapp/frontend/docs/images/img1716279733581",
+    "status": 200,
+    "bytes": 426541,
+    "type": "image/png"
+  },
+  {
+    "name": "douyin-share-confirm.jpg",
+    "url": "https://p9-douyin-open.byteimg.com/tos-cn-i-9nona0m7ha/2d3da5c5f5294171843584c75a5c4dac~tplv-9nona0m7ha-image.image",
+    "status": 200,
+    "bytes": 1054124,
+    "type": "image/jpeg"
+  },
+  {
+    "name": "douyin-contacts.jpg",
+    "url": "https://p9-douyin-open.byteimg.com/tos-cn-i-9nona0m7ha/c86373a6eb3344a5840ab7b05ecc5ad6~tplv-9nona0m7ha-image.image",
+    "status": 200,
+    "bytes": 818565,
+    "type": "image/jpeg"
+  },
+  {
+    "name": "wechat-jssdk.html",
+    "url": "https://developers.weixin.qq.com/doc/subscription/guide/h5/jssdk.html",
+    "status": 200,
+    "bytes": 136818,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "name": "weibo-21617.html",
+    "url": "https://kefu.weibo.com/faqdetail?id=21617",
+    "status": 200,
+    "bytes": 16088,
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "name": "weibo-chat.png",
+    "url": "https://cs.s.weibo.com/knowledge/atts/bb62d03ac7947c18aacfd30397829de1.png",
+    "status": 200,
+    "bytes": 21757,
+    "type": "image/png"
+  },
+  {
+    "name": "wechat-chat.png",
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/15/76/a7/1576a71e-6ec8-92af-6ec6-a715e78a0ca3/021c1617-8529-4b9e-8951-cbb57d3ef5ab_2_U7fa4_U804a_ios_1242_U00d72208.png/392x696bb.png",
+    "status": 200,
+    "bytes": 134545,
+    "type": "image/png"
+  }
+]

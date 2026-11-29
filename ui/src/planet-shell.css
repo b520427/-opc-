@@ -1,0 +1,185 @@
+/* Shared mobile shell. The home reference supplies the proportions, rather than a scaled screenshot. */
+#jz-pocket-062.planet-app {
+  --ink:#242b36; --muted:#69727f; --brand:#1769cf; --surface:#fff; --pale:#eaf2fc;
+  --paper:#f6f7f9; --wash:#f0f2f5; --quiet:#f8f9fa; --recess:#e5e8ed; --on-brand:#fff;
+  --field-line:#dce0e6; --field-fill:#fff; --field-focus-stroke:#597d9f; --field-focus-fill:#fff;
+  --field-disabled-fill:#f1f3f5; --field-disabled-ink:#7a8490; --field-error-fill:#fff8f7;
+  --line:#e4e7ec; --danger:#b33f42; --ring-in:#245f9f; --ring-out:#d1e3f7;
+  --planet-blue:linear-gradient(145deg,#2087ed,#1766d4);
+  --planet-glass:#fff;
+  --planet-shadow:0 3px 12px #23364a08;
+  --radius-field:12px; --radius-control:12px; --radius-card:16px; --radius-sheet:24px;
+  --font:'Jianz Interface','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  font-family:var(--font);color-scheme:light;min-width:0;overflow:hidden;
+}
+#jz-pocket-062.planet-app .app {width:100%;min-width:0;max-width:100%;grid-template:none;overflow:hidden;position:relative;padding-top:env(safe-area-inset-top,0px)}
+#jz-pocket-062.planet-app main {min-width:0;max-width:100%;overscroll-behavior-y:contain;scrollbar-gutter:auto}
+#jz-pocket-062.planet-app main>* {min-width:0}
+.planet-app .planet-home,.planet-app input,.planet-app textarea,.planet-app select,.planet-app button{font-family:var(--font)}
+.planet-app :where(h1,h2,h3,.name,.piece-title){text-wrap:pretty;overflow-wrap:anywhere}
+.planet-app :where(.copy,.posttext,.message-list,.bubble,.demoout,textarea){overflow-wrap:anywhere;line-break:strict}
+.planet-app :is(button,a,summary):not(:where(.ac-compose *)):focus-visible{outline:2px solid var(--ring-in);outline-offset:2px;box-shadow:none}
+/* Fields have one quiet surface. States change colour, never border width or
+   layout. :user-invalid waits for user interaction instead of flagging empty
+   required fields as errors as soon as an editor opens. */
+#jz-pocket-062.planet-app :where(.field,.input,.pr-field,.ac-form) :where(input:not([type=file],[type=checkbox],[type=radio],[type=range],[type=color]),textarea,select),
+#jz-pocket-062.planet-app :where(input.input,textarea.input) {
+  border:1px solid var(--field-line);
+  border-radius:var(--radius-field);
+  background:var(--field-fill);
+  color:var(--ink);
+  box-shadow:none;
+  outline:0;
+  transition:border-color .14s ease,background-color .14s ease;
+}
+.planet-app :is(input,textarea)::placeholder {color:#79828d;opacity:1}
+/* Standalone fields carry their own focus border. Grouped inputs share the border of their visible container. */
+#jz-pocket-062.planet-app :is(input:not([type=file],[type=checkbox],[type=radio],[type=range],[type=color]),textarea,select):focus {
+  border-color:var(--field-focus-stroke);
+  background:var(--field-focus-fill);
+  outline:0;
+  box-shadow:none;
+}
+#jz-pocket-062 :is(.searchform:not(.ac-compose),.ac-password-field > div,.com-compose .field):has(> :is(input,textarea):focus) {
+  border-color:var(--field-focus-stroke);
+  background:var(--field-focus-fill);
+  outline:0;
+  box-shadow:none;
+}
+#jz-pocket-062.planet-app :is(.searchform:not(.ac-compose),.ac-password-field > div,.com-compose .field,.mm-search,.ps-search) > :is(input,textarea) {
+  border:0;
+  background:transparent;
+  outline:0;
+  box-shadow:none;
+}
+#jz-pocket-062.planet-app :is(input:not([type=file],[type=checkbox],[type=radio],[type=range],[type=color]),textarea,select):is([aria-invalid=true],:user-invalid) {
+  border-color:var(--danger);
+  background:var(--field-error-fill);
+}
+#jz-pocket-062.planet-app :is(.searchform:not(.ac-compose),.ac-password-field > div,.com-compose .field,.mm-search,.ps-search):has(> :is(input,textarea):is([aria-invalid=true],:user-invalid)) {
+  border-color:var(--danger);
+  background:var(--field-error-fill);
+}
+#jz-pocket-062.planet-app :is(.searchform:not(.ac-compose),.ac-password-field > div,.com-compose .field,.mm-search,.ps-search) > :is(input,textarea):is([aria-invalid=true],:user-invalid) {
+  background:transparent;
+}
+#jz-pocket-062.planet-app :is(input:not([type=file],[type=checkbox],[type=radio],[type=range],[type=color]),textarea,select):disabled {
+  border-color:var(--field-line);
+  color:var(--field-disabled-ink);
+  -webkit-text-fill-color:var(--field-disabled-ink);
+  background:var(--field-disabled-fill);
+  opacity:1;
+  cursor:not-allowed;
+}
+#jz-pocket-062.planet-app :is(input,textarea)[readonly] {
+  background:var(--quiet);
+  color:var(--muted);
+}
+.planet-app .formerror:not(:empty) {font-size:13px;line-height:1.5;font-weight:400;color:var(--danger)}
+@media (forced-colors:active) {
+  #jz-pocket-062.planet-app {
+    --field-line:ButtonBorder; --field-fill:Field; --field-focus-stroke:Highlight; --field-focus-fill:Field;
+    --field-disabled-fill:Field; --field-disabled-ink:GrayText; --field-error-fill:Field;
+  }
+  .planet-app :is(button,a,summary):not(:where(.ac-compose *)):focus-visible { outline-color:Highlight; }
+  #jz-pocket-062.planet-app :is(input,textarea,select):focus-visible {outline:2px solid Highlight;outline-offset:2px}
+  #jz-pocket-062.planet-app :is(input,textarea,select)[aria-invalid=true] {outline:2px dashed Mark;outline-offset:2px}
+}
+.planet-app .planet-home{padding-inline:clamp(12px,3.6cqw,17px)}
+.planet-home .planet-status{display:none}
+.planet-home .planet-header{min-height:0;padding:10px 0 0;gap:8px;justify-content:flex-end}
+.planet-header .planet-notification{flex:none}
+.planet-home .planet-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);margin-top:13px;min-height:165px;border-radius:19px;background:radial-gradient(at 12% 0%,#c0e9ff,transparent 53%),radial-gradient(at 0 100%,#fcffff 0%,transparent 70%),linear-gradient(117deg,#e1f3ff 10%,#e3efff 55%,#acbdfb)}
+.planet-hero .planet-hero-copy{grid-column:1;min-width:0;align-self:center;padding:15px 0 14px clamp(11px,3.6cqw,16px);width:auto}
+.planet-hero .planet-hero-copy h2{font-size:clamp(26px,6.3cqw,31px);line-height:1.18;letter-spacing:.015em;font-weight:820}
+.planet-hero .planet-hero-copy>p{display:flex;align-items:center;flex-wrap:wrap;gap:0 3px;margin-top:6px;font-size:13px;letter-spacing:0;white-space:normal}
+.planet-hero-copy>p>span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.planet-hero-copy>p>span+span::before{content:"";width:2px;height:2px;border-radius:50%;background:currentColor}
+.planet-hero .planet-hero-copy .planet-cta{margin-top:10px;min-height:44px;padding-inline:clamp(9px,2.8cqw,14px);gap:5px}
+.planet-home .planet-hero-art{grid-column:2;inset:auto 0 0;width:100%;height:109%}
+.planet-home .planet-hero-art img{object-position:center bottom}
+.planet-hero .planet-hero-deco{position:absolute;right:3%;top:13%;width:27px;height:22px;color:#527fde;background:#edf6ffc7;border:2px solid #ffffffcf;border-radius:6px;transform:rotate(12deg);box-shadow:1px 3px 0 #8fa6e538}
+.planet-hero-deco::after{content:'';display:block;position:absolute;inset:4px 7px;background:currentColor;clip-path:polygon(10% 0,100% 50%,10% 100%)}
+.planet-home .planet-tabs{margin:12px 0 8px;min-height:49px;padding:2px;border-radius:24px}
+.planet-app .planet-cta,.planet-app .planet-tab.selected{background:var(--planet-blue);border:1px solid #67b9fc;box-shadow:inset 0 2px 2px #a6eeff70,0 3px 8px #649ce03b}
+.planet-home .planet-tab:not(.selected){color:#536783}
+.planet-home .planet-feature{min-height:151px;padding:9px;gap:12px;border-radius:18px}
+.planet-home .planet-feature-visual{display:grid;grid-template-rows:auto minmax(0,1fr);align-self:stretch;align-content:start;gap:5px;flex:0 0 31%;min-width:0}
+.planet-home .planet-feature-visual .planet-badge{position:static;justify-self:start}
+.planet-home .planet-feature-cover{min-height:100px;width:100%;border-radius:13px}
+.planet-home .planet-feature-copy{padding:0}
+.planet-home .planet-feature-copy>p{color:#506483;margin-top:0;font-size:14px;line-height:1.48}
+.planet-home .planet-author{margin-top:5px}
+.planet-home .planet-work-title button{min-height:44px}
+.planet-home .planet-work-title h2{white-space:normal;font-size:clamp(15px,4.35cqw,20px)}
+.planet-home .planet-feature-bottom{display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:2px 7px;padding-top:4px}
+.planet-home .planet-feature-bottom .planet-cta{width:auto;min-width:0;min-height:44px;padding:6px 11px;font-size:13px}
+.planet-home .planet-stats{font-family:var(--font);color:#596a8b;font-weight:510;gap:7px}
+.planet-home .planet-badge.blue{color:#175ea9}
+.planet-home .planet-badge.purple{background:#7846bd}
+.planet-home .planet-small-grid{gap:8px;margin-top:9px}
+.planet-home .planet-small-card{display:grid;grid-template-columns:minmax(44px,30%) minmax(0,1fr);grid-template-areas:"label copy" "art copy";grid-template-rows:auto auto;align-content:center;gap:5px 8px;min-height:101px;padding:9px;border-radius:16px}
+.planet-home .planet-small-art{grid-area:art;height:auto;aspect-ratio:1;border-radius:11px;overflow:hidden;min-width:0}
+.planet-home .planet-small-art>.planet-art{object-fit:cover;border-radius:inherit}
+.planet-home .planet-small-card>.planet-badge{grid-area:label;justify-self:start;align-self:center;background:#def4ed;color:#176655;padding:2px 7px;font-size:11px}
+.planet-home .planet-small-copy{grid-area:copy;gap:4px;align-self:center}
+.planet-home .planet-small-copy strong{font-size:14px;line-height:1.38;font-weight:720;letter-spacing:0;text-wrap:pretty}
+.planet-home .planet-small-summary{display:block;overflow:visible;font-size:12px;color:#536785;line-height:1.5;-webkit-line-clamp:unset}
+.planet-home .planet-small-card .planet-stats{flex-wrap:wrap;gap:2px 5px}
+.planet-home .planet-discussion{display:grid;grid-template-columns:minmax(0,1fr) clamp(45px,15.5cqw,74px) max-content;grid-template-areas:"heading art go" "people art go" "topic art go";align-content:center;gap:5px 6px;min-height:102px;margin-top:11px;padding:11px 12px;border-radius:18px}
+.planet-home .planet-discussion h2{grid-area:heading;font-size:17px;line-height:1.35}
+.planet-home .planet-discussion-people{grid-area:people;margin:0;max-width:none;min-width:0;color:#536785}
+.planet-home .planet-discussion>p{grid-area:topic;font-size:13px;max-width:none;margin:0;color:#536785;overflow-wrap:anywhere}
+.planet-home .planet-discussion-art{position:static;grid-area:art;align-self:end;height:auto;width:100%;aspect-ratio:.9}
+.planet-home .planet-discussion>button{position:static;grid-area:go;align-self:center;margin:0;min-height:44px;padding:5px 8px;border-radius:22px;background:#e8ddff;color:#6535b8;font-size:12px;gap:2px;white-space:nowrap}
+.planet-home .planet-archive{margin-top:14px;padding:5px 12px 10px;border:1px solid #fff;border-radius:18px;background:var(--planet-glass);box-shadow:var(--planet-shadow)}
+.planet-archive>header,.planet-archive>header>div{display:flex;align-items:center}
+.planet-archive>header{justify-content:space-between;gap:8px}
+.planet-archive>header h2{font-size:17px;line-height:1.4;font-weight:730;color:var(--ink)}
+.planet-archive>header>div{gap:2px;color:#51698b;font-size:13px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.planet-home .planet-archive .iconbtn{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;display:grid;place-items:center;color:#235e9f;background:radial-gradient(circle,#e8f2ff 0 14px,transparent 15px);border:0;border-radius:50%}
+.planet-home .planet-archive .iconbtn:active{background:radial-gradient(circle,#cde4ff 0 15px,transparent 16px)}
+.planet-home .planet-archive .projectrow{display:flex;width:100%;min-height:64px;align-items:center;gap:11px;padding:8px 0 1px;border-top:1px solid #e4ecf8;background:transparent;text-align:left}
+.planet-archive .tinyart{display:block;flex:0 0 51px;height:51px;overflow:hidden;border-radius:12px}
+.planet-archive .tinyart img{width:100%;height:100%;object-fit:cover}
+.planet-archive .projectrow .grow{min-width:0;display:grid;gap:3px}
+.planet-archive .projectrow .name{font-size:15px;line-height:1.45;font-weight:680;color:var(--ink)}
+.planet-archive .projectrow small{color:#536785;font-size:13px;line-height:1.45}
+.planet-archive .projectrow .route:empty{display:none}
+.planet-avatar-stack .planet-avatar+.planet-avatar{margin-left:-5px;box-shadow:0 0 0 2px #fff}
+#jz-pocket-062.planet-app .dockarea{padding:7px 9px max(7px,env(safe-area-inset-bottom));background:linear-gradient(0deg,#e9effc 0%,#e9effcda 60%,#edf2ff00)}
+#jz-pocket-062.planet-app .dock{height:66px;border-radius:28px;box-shadow:0 3px 15px #658bca29,inset 0 1px 2px #fff}
+.planet-app .dockbtn{color:#5e6f90;gap:4px;font-weight:550}
+.planet-app .dockbtn[aria-current=page]{color:#135ebd}
+.planet-app .dockbtn[aria-current=page]::after{bottom:3px;background:#368dfa}
+.planet-app .dock-publish i{width:48px;height:48px;clip-path:none;border-radius:50%;background:radial-gradient(ellipse at 30% 0,#6cdeff,transparent 65%),linear-gradient(150deg,#36a8fa,#2b75f5);border:1px solid #81cbff;box-shadow:inset 0 2px 3px #b2f0ffb3,0 4px 9px #659ce24d}
+.planet-app .dock-publish>span{bottom:0;font-size:11px;color:#345d93}
+.planet-app .dock-publish::before{top:-9px;width:61px;height:58px;left:calc(50% - 30.5px)}
+.planet-app .track[data-dragging] .dockbtn[data-under-lens]{color:#104eae;background:#ddedffd9}
+.planet-app .track .marker{display:grid;z-index:0;pointer-events:none;align-items:start}
+.planet-app .track .gel{margin-top:4px;width:min(84%,64px);height:36px;background:radial-gradient(ellipse at 50% 80%,#d5ebffbd,#eaf4ff30 76%);box-shadow:none}
+.planet-app .track[data-dragging] .gel{background:#cce4ff;border:1px solid #a8cfff}
+.planet-app .track[data-dragging] .dockbtn[data-under-lens]{background:transparent}
+.planet-app[data-page=publish] .dock-publish i{outline:2px solid #96c4fc;outline-offset:3px}
+.planet-app :is(button,input,textarea,select,summary,a)[id]{scroll-margin-block:12px}
+.planet-app :where(.stats,.ranknum,time,.planet-stats){font-variant-numeric:tabular-nums}
+@container (max-width:355px){
+ .planet-hero .planet-hero-copy>p{font-size:12px;line-height:1.5}
+ .planet-home .planet-small-card{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"art label" "copy copy";align-content:start;align-items:start;gap:6px}
+ .planet-home .planet-small-art{width:50px;max-width:100%}
+ .planet-home .planet-small-card>.planet-badge{align-self:start;justify-self:end}
+ .planet-home .planet-discussion{grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"heading art" "people art" "topic go";gap:4px 8px}
+ .planet-home .planet-discussion-art{width:46px;justify-self:center}
+ .planet-home .planet-discussion-people{font-size:11px}.planet-home .planet-feature{gap:8px}.planet-home .planet-stats{gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .planet-app .dockbtn>.planet-icon{transition:transform .19s cubic-bezier(.2,.8,.3,1),color .15s}
+ .planet-app .dockbtn[aria-current=page]>.planet-icon{transform:translateY(-1px) scale(1.06)}
+ .planet-app .dock-publish:active i{transform:scale(.94)}
+ .planet-app main[data-enter=push]>:first-child,.planet-app main[data-enter=pop]>:first-child{animation:planet-in .19s ease-out}
+ @keyframes planet-in{from{opacity:.72;translate:var(--planet-from,5px) 0}to{opacity:1;translate:0 0}}
+ .planet-app main[data-enter=pop]{--planet-from:-5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #jz-pocket-062.planet-app *,#jz-pocket-062.planet-app *::before,#jz-pocket-062.planet-app *::after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important}
+}

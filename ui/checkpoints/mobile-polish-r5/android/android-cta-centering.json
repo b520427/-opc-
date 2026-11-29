@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "device": "MuMu Android 12 instance 1",
+  "captureSizePx": [
+    1080,
+    2340
+  ],
+  "apkSHA256": "889fdf08aa9be1f411738a89973bf13b26f312d22d28eb97e6a38f9787b97924",
+  "embeddedSHA256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "scope": "首页「探索精选作品」右端箭头及白圆，Android 合成画面；仅测本尺寸。",
+  "method": "取同一截图区域内纯白圆和纯色箭头全部实心像素的包围框，含端点，中心为两端均值；忽略抗锯齿边缘。坐标从截图左上角计。",
+  "roiPxLeftTopRightExclusiveBottomExclusive": [
+    333,
+    713,
+    398,
+    784
+  ],
+  "before": {
+    "file": "ui/checkpoints/home-cta-r4/android/android-portrait.png",
+    "screenshotSHA256": "10a9f4006d0c66d352dac979cc7b8d79102e9ec721f1602a1fdb6a369763b990",
+    "circle": {
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "pixelCount": 1289,
+      "inclusiveBoundsPx": [
+        346,
+        727,
+        389,
+        768
+      ],
+      "centerPx": [
+        367.5,
+        747.5
+      ]
+    },
+    "chevron": {
+      "rgb": [
+        60,
+        154,
+        250
+      ],
+      "pixelCount": 90,
+      "inclusiveBoundsPx": [
+        364,
+        750,
+        373,
+        771
+      ],
+      "centerPx": [
+        368.5,
+        760.5
+      ]
+    },
+    "offsetPx": [
+      1.0,
+      13.0
+    ]
+  },
+  "after": {
+    "file": "ui/previews/planet-release/android-portrait.png",
+    "screenshotSHA256": "7704252876a0008ec8eb37ce9e0907889fbc373442e75ed3e568e290344938ce",
+    "circle": {
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "pixelCount": 1367,
+      "inclusiveBoundsPx": [
+        348,
+        726,
+        390,
+        769
+      ],
+      "centerPx": [
+        369.0,
+        747.5
+      ]
+    },
+    "chevron": {
+      "rgb": [
+        23,
+        105,
+        177
+      ],
+      "pixelCount": 106,
+      "inclusiveBoundsPx": [
+        364,
+        738,
+        374,
+        757
+      ],
+      "centerPx": [
+        369.0,
+        747.5
+      ]
+    },
+    "offsetPx": [
+      0.0,
+      0.0
+    ]
+  }
+}

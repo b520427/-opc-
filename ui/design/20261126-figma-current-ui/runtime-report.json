@@ -1,0 +1,337 @@
+[
+  {
+    "key": "home",
+    "title": "01 / 首页 · 推荐",
+    "ok": true,
+    "page": "home",
+    "textElements": 85,
+    "svg": 35,
+    "images": 9,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "rank",
+    "title": "02 / 首页 · 排行",
+    "ok": true,
+    "page": "home",
+    "textElements": 91,
+    "svg": 32,
+    "images": 12,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "discover",
+    "title": "03 / 作品广场",
+    "ok": true,
+    "page": "discover",
+    "textElements": 83,
+    "svg": 42,
+    "images": 11,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "filters",
+    "title": "04 / 广场 · 筛选弹层",
+    "ok": true,
+    "page": "discover",
+    "textElements": 115,
+    "svg": 67,
+    "images": 11,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": [
+      "jz-filters"
+    ]
+  },
+  {
+    "key": "search",
+    "title": "05 / 搜索 · 未聚焦",
+    "ok": true,
+    "page": "search",
+    "textElements": 53,
+    "svg": 30,
+    "images": 3,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "search-focus",
+    "title": "06 / 搜索 · 聚焦",
+    "ok": true,
+    "page": "search",
+    "textElements": 53,
+    "svg": 30,
+    "images": 3,
+    "focus": "q",
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "search-results",
+    "title": "07 / 搜索 · 结果",
+    "ok": true,
+    "page": "search",
+    "textElements": 48,
+    "svg": 25,
+    "images": 4,
+    "focus": "q",
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "detail",
+    "title": "08 / 作品详情",
+    "ok": true,
+    "page": "detail",
+    "textElements": 91,
+    "svg": 47,
+    "images": 4,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "share",
+    "title": "09 / 详情 · 分享弹层",
+    "ok": true,
+    "page": "detail",
+    "textElements": 113,
+    "svg": 53,
+    "images": 5,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": [
+      "planet-share-sheet"
+    ]
+  },
+  {
+    "key": "experience",
+    "title": "10 / 在线体验",
+    "ok": true,
+    "page": "experience",
+    "textElements": 38,
+    "svg": 22,
+    "images": 3,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "forum",
+    "title": "11 / 论坛社区",
+    "ok": true,
+    "page": "forum",
+    "textElements": 70,
+    "svg": 36,
+    "images": 5,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "compose",
+    "title": "12 / 发布 · 选择菜单",
+    "ok": true,
+    "page": "home",
+    "textElements": 85,
+    "svg": 35,
+    "images": 9,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": [
+      "planet-compose-sheet"
+    ]
+  },
+  {
+    "key": "publish",
+    "title": "13 / 发布作品",
+    "ok": true,
+    "page": "publish",
+    "textElements": 74,
+    "svg": 36,
+    "images": 4,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "newpost",
+    "title": "14 / 写文章",
+    "ok": true,
+    "page": "newpost",
+    "textElements": 70,
+    "svg": 38,
+    "images": 3,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "mine",
+    "title": "15 / 个人中心",
+    "ok": true,
+    "page": "mine",
+    "textElements": 51,
+    "svg": 31,
+    "images": 3,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "profile",
+    "title": "16 / 编辑资料",
+    "ok": true,
+    "page": "profile",
+    "textElements": 54,
+    "svg": 26,
+    "images": 2,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "profile-focus",
+    "title": "17 / 资料 · 输入聚焦",
+    "ok": true,
+    "page": "profile",
+    "textElements": 54,
+    "svg": 26,
+    "images": 2,
+    "focus": "name",
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "inbox",
+    "title": "18 / 私信列表",
+    "ok": true,
+    "page": "inbox",
+    "textElements": 43,
+    "svg": 23,
+    "images": 2,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "chat",
+    "title": "19 / 私信会话",
+    "ok": true,
+    "page": "chat",
+    "textElements": 63,
+    "svg": 26,
+    "images": 2,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "key": "settings",
+    "title": "20 / 设置",
+    "ok": true,
+    "page": "settings",
+    "textElements": 40,
+    "svg": 30,
+    "images": 3,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  },
+  {
+    "captureScriptLoaded": true,
+    "target": "eDp4gFV7M1omz0mf0M9ewU"
+  },
+  {
+    "captureHttp": 410,
+    "fileUrl": null,
+    "claimUrl": null,
+    "error": null,
+    "resultFields": [
+      "success",
+      "errorCode"
+    ]
+  },
+  {
+    "key": "home",
+    "title": "01 / 首页 · 推荐",
+    "ok": true,
+    "page": "home",
+    "textElements": 85,
+    "svg": 35,
+    "images": 9,
+    "focus": null,
+    "sourceViewport": {
+      "width": 393,
+      "height": 852
+    },
+    "dialogs": []
+  }
+]

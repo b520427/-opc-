@@ -1,0 +1,9 @@
+{
+  "suite": "navigation",
+  "script": "verify_planet_navigation.py",
+  "html_sha256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "status": "passed",
+  "checked_at": "2026-11-23T06:56:56.572276+00:00",
+  "seconds": 8.0,
+  "exit_code": 0
+}

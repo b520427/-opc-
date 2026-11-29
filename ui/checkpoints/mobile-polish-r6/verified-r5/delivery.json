@@ -1,0 +1,195 @@
+{
+  "checked_at": "2026-11-23T07:27:54.930663+00:00",
+  "status": "passed",
+  "html_sha256": "15972fb1ce3626f3d32ce1afbe07d24890a1e75849ff1bb4b65b2b76b3ec6c2c",
+  "web_archive": "c6aef793e2ee11cbfad960368bbf3abe46058df6cb1befd4fdeb99cf8c25ac12",
+  "android_archive": "504af1a014c000c6ceb855718cc6a65f99f239b7117ee36ccc11775bbb94a8ab",
+  "android_portrait": [
+    1080,
+    2340
+  ],
+  "serving_exact_html": true,
+  "reviewed_groups": 59,
+  "reviewed_candidates": 177,
+  "interaction_revision": {
+    "checked_at": "2026-11-23T07:21:47.821414+00:00",
+    "html_sha256": "15972fb1ce3626f3d32ce1afbe07d24890a1e75849ff1bb4b65b2b76b3ec6c2c",
+    "groups": {
+      "search": "search-v3",
+      "compose": "compose-v1",
+      "compose-icons": "compose-icons-v1"
+    },
+    "reviewed_4k_candidates": 9,
+    "excluded_groups": [
+      "search-v1: only two returned",
+      "search-v2: upstream response timeout, no images received"
+    ],
+    "current_build": {
+      "search-input": "passed",
+      "compose": "passed",
+      "dock-stability": "passed"
+    }
+  },
+  "suites": [
+    "home",
+    "account",
+    "reading",
+    "studio",
+    "community",
+    "loader",
+    "navigation",
+    "interaction",
+    "spacing",
+    "timeline",
+    "scrollnav",
+    "search-input",
+    "compose",
+    "dock-stability"
+  ],
+  "captured_screens": {
+    "cert": "6647903efcb4cc16bef7c9774a45c877f16cc6bab3a4b8a7eaecf8e11b4ff9b3",
+    "cert-company": "c55c48beb3957bab2ffeaaa78d095c831f48ef184ffe27afef0a7df8855399e2",
+    "cert-pending": "ab2404f2f018f140bf5b73d468be0c9fc7d63c48edbdd8bdb00fe36009fb0d46",
+    "cert-school": "b5ced6d8e19af8712b5a8da1b222ccd52aa46bf9b2714ef983b662a50c1cafd8",
+    "certs": "e874aef7e9e9e5311e1a75d9ef3d9ff15d95ad1bdca1b46f84c1d56a5756a0bc",
+    "chat": "d11f8d83237ce0eb3048419c3dc775f968b368359d8dc9dfc468f50388a2957c",
+    "detail": "d7965f5a6a15c4316636d27f14009d4a7c9dcb3bf84becc7c9330e3a7f680046",
+    "detail-dossier": "6acbfe9e2391979a588f9147d18f9650a611f6d35c994bd93a377dabfec8c5b2",
+    "discover": "03a5e9f5e99e8f597c4d4693f92c3331114826bee36751ee225dced262c63563",
+    "discover-empty": "5309326a7f733dfcef1215495ae53eef45fcbb7a6612780fef9833b441972408",
+    "edit-work": "4780cb8c91c968f75823768add1c1f9a45640edb3ec3630319c6c544272b9ee6",
+    "experience": "20d1da6411bb100be1ee5df4f206f71b28e4144b90b23151794c06c63b3d3f12",
+    "experience-android": "452c225ba99f996d3857da28b769f5b4974571dfdbf9c135feb101471520bc93",
+    "experience-link": "660b2c8e7d321d95bcd74546b728a8e99f06a7220abf4c0138da916c767befc5",
+    "experience-result": "15e303975bc5ae0c13514470aa91e195080256f625ea8de5bfdb3e907d65ad4c",
+    "experience-sample": "a70097d3eef4818eace423038bbe945a496853b39e9d7ce9e00ea7c75bbf2818",
+    "feedback": "aad635b3b6f43ab559237bcaaf7a173601c4e7c8c3026cac395091b5c50b90d8",
+    "filters": "bb918efec0f0a6ef98c8f409718388c49e964af40088c94dd4b671ac5b748304",
+    "forum": "e10ae61f2287d8f0e739c41b0c1094f527e20dfcb658cf05109952e65dd963bc",
+    "forum-activity": "01410283f40493ab55f0b99138cfc27a2eb82f8b12224ec1c5813c54b64e3177",
+    "forum-messages": "ddaface03ba667741f5f97c0069f8b66862e922fca0adc9dfef652d1e043366e",
+    "guidance": "43f803bf441dbae3e876bb47bb2cfb16faea707779ea7c7a36894f70f47f5300",
+    "home": "93bc8d58486fafb44ee03c924cf4ebcffacd80c331cf2181a4fc995cb2f5dbb4",
+    "home-latest": "c9f924b6b68165fd4cdc4655522a719528c2a9e2e8e71b58b223c60e8b0c95e3",
+    "home-rank": "930592b460a108190876feb87dd0e591726439ad8b1ec1d92abd64838535f7ab",
+    "inbox": "e2861869da4dd67f4d2bda178e16e1e8e90ec7f0728c1b60c2c5555d66383167",
+    "loading": "ddeaf516b8ab5cbd67dd0650fe803e5833959c0e6a6121c4e0d6a16fd4875ac9",
+    "login": "a11311565c69004d51a45ecb763adbda2dae2919876844c91dbaa45ed0594dba",
+    "mentors": "7d1afdcc51cc078ae825f1026772cca0467de884d468a980f9f7c73d421b5799",
+    "mentors-empty": "fa678ccad7f3856904856df077e2f1f7717db40bcbf2d73735a2e22eb45d3233",
+    "mine": "3fc32ccc9de009b7371d0a6569921f3d12a5b222e9f1b1f6593724d43b6ef6b0",
+    "mine-liked": "65699e9feeccfc66424c1eaa6d0ce0136d5c37c44bfb42edc69da5a0218889d6",
+    "mine-recent": "daeaa08f90da130ae78908768ad30204d5718348133d0f60ad99c38889886112",
+    "mine-saved": "ed3160641fe4bd8b3e83479e3efab3fe36b86805eba7936c16158dbb5e4311dc",
+    "newpost": "e4d585c6614fe683e0010eb3c803855d3cbbbcafcd7d3217c3ec327144d4dc2d",
+    "opinion": "edbea400d2def06bdadb494dc74eec5680567880b541b47d3ae323e55f94540a",
+    "password": "4d52e4efbbe16938dd1c99664d5c9fffdebca15cdd1e51055ffbc80057dfd886",
+    "password-change": "4afb75102a698b835d2ee7458a3f85526ce72520b9ec340c20f34a4dfc1da3d7",
+    "photo": "190c35d0f1f3bcda51d43bce0a978384906e7939b21410eedc0b64d34a9ba097",
+    "preferences": "0960d2c3fa97dbd20fbc5ff0ba76f5a2a59f8606993ee5896054f7c987535655",
+    "profile": "775ae3e14a218235e302911b6f3edb44c2133f82e4d70dd8d3b69a844ab636d7",
+    "project-card": "c5466f911a65721b00e14ba1dfed232456d4e1062babe3bcbfa203e93acf4317",
+    "publish": "b4469f51fb07f8d1f0045cc38d530508cdbc32319a5eb86a565cd9d36cbd87ec",
+    "review": "d735f7026082ee1242b312f21e8a56c6f373ea3a80a0215b4f6f1e24e43a7a18",
+    "search": "e2feb03a72c1f6bc83c89358e42591bf555b7ca4329fba404b08a9b0fa1fe8ca",
+    "search-empty": "5eae918cf9d22aa1cd31dc462014be2469b044110b15e66bfc22d1f23cf2c329",
+    "search-results": "e3d9f0b0004e9533384129a03351fd508482643e38e000336cd6d0674f95b8ec",
+    "session": "7b28173429386f18b56ab75c2edb58ab673861e544a5aa4147d6205753483c9e",
+    "settings": "a8282040dbf854c6c23caf89d8d8b1ac748e729ebbd0f49ac76d89c61a9b19f7",
+    "thread": "cc510245d2e5f8a74ccbef28f5dbeec3cd319f279b834669e952da9cb44e6fd4"
+  },
+  "runtime_typography": {
+    "首页标题": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface-ExtraBold",
+          "isCustomFont": true,
+          "glyphCount": 10
+        }
+      ],
+      "size": "26px",
+      "weight": "820",
+      "lineHeight": "30.68px"
+    },
+    "作品介绍": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface",
+          "isCustomFont": true,
+          "glyphCount": 24
+        }
+      ],
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "20.72px"
+    },
+    "主行动按钮": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface-Bold",
+          "isCustomFont": true,
+          "glyphCount": 6
+        }
+      ],
+      "size": "14px",
+      "weight": "650",
+      "lineHeight": "17.5px"
+    },
+    "底部导航": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface-SemiBold",
+          "isCustomFont": true,
+          "glyphCount": 2
+        }
+      ],
+      "size": "12px",
+      "weight": "610",
+      "lineHeight": "16px"
+    },
+    "文章标题": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface-Bold",
+          "isCustomFont": true,
+          "glyphCount": 15
+        }
+      ],
+      "size": "17.94px",
+      "weight": "680",
+      "lineHeight": "26.013px"
+    },
+    "文章正文": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface",
+          "isCustomFont": true,
+          "glyphCount": 39
+        }
+      ],
+      "size": "15px",
+      "weight": "400",
+      "lineHeight": "25.8px"
+    },
+    "发布表单标签": {
+      "fonts": [
+        {
+          "familyName": "Jianz Interface",
+          "postScriptName": "Jianz-Interface-Medium",
+          "isCustomFont": true,
+          "glyphCount": 4
+        }
+      ],
+      "size": "14px",
+      "weight": "500",
+      "lineHeight": "21px"
+    }
+  },
+  "credential_check": "No matching service key in either standalone HTML, deployed ZIP members or APK members."
+}

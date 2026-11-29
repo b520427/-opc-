@@ -1,0 +1,225 @@
+{
+  "html_sha256": "1fae2d3740644932532f5f79878a264ed1b6ba16f92a01501420cbd6347cfaea",
+  "viewports": [
+    {
+      "size": [
+        320,
+        568
+      ],
+      "boxes": [
+        {
+          "x": 12,
+          "y": 11.59375,
+          "w": 143.5,
+          "h": 273.875,
+          "coverHeight": 135.375,
+          "title": "校园智能助手",
+          "author": "林檬",
+          "users": "2.3万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 164.5,
+          "y": 11.59375,
+          "w": 143.5,
+          "h": 319.1875,
+          "coverHeight": 181.640625,
+          "title": "图像风格工坊",
+          "author": "唐栗",
+          "users": "1.1万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 12,
+          "y": 294.59375,
+          "w": 143.5,
+          "h": 257.125,
+          "coverHeight": 119.578125,
+          "title": "学习专注计时器",
+          "author": "周南",
+          "users": "845 人试用",
+          "decoded": true
+        },
+        {
+          "x": 164.5,
+          "y": 340.59375,
+          "w": 143.5,
+          "h": 282.484375,
+          "coverHeight": 144.9375,
+          "title": "社团印刷室",
+          "author": "唐栗",
+          "users": "121 人试用",
+          "decoded": true
+        }
+      ],
+      "bodyOverflow": 0,
+      "geometry_issues": [],
+      "page_errors": []
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "boxes": [
+        {
+          "x": 14.03125,
+          "y": 12.453125,
+          "w": 176.46875,
+          "h": 304.96875,
+          "coverHeight": 166.46875,
+          "title": "校园智能助手",
+          "author": "林檬",
+          "users": "2.3万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 199.5,
+          "y": 12.453125,
+          "w": 176.46875,
+          "h": 342.53125,
+          "coverHeight": 223.375,
+          "title": "图像风格工坊",
+          "author": "唐栗",
+          "users": "1.1万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 14.03125,
+          "y": 326.453125,
+          "w": 176.46875,
+          "h": 266.203125,
+          "coverHeight": 147.046875,
+          "title": "学习专注计时器",
+          "author": "周南",
+          "users": "845 人试用",
+          "decoded": true
+        },
+        {
+          "x": 199.5,
+          "y": 364.453125,
+          "w": 176.46875,
+          "h": 316.90625,
+          "coverHeight": 178.25,
+          "title": "社团印刷室",
+          "author": "唐栗",
+          "users": "121 人试用",
+          "decoded": true
+        }
+      ],
+      "bodyOverflow": 0,
+      "geometry_issues": [],
+      "page_errors": []
+    },
+    {
+      "size": [
+        438,
+        533
+      ],
+      "boxes": [
+        {
+          "x": 15.765625,
+          "y": 12.265625,
+          "w": 198.734375,
+          "h": 325.984375,
+          "coverHeight": 187.484375,
+          "title": "校园智能助手",
+          "author": "林檬",
+          "users": "2.3万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 223.5,
+          "y": 12.265625,
+          "w": 198.734375,
+          "h": 372.5625,
+          "coverHeight": 251.5625,
+          "title": "图像风格工坊",
+          "author": "唐栗",
+          "users": "1.1万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 15.765625,
+          "y": 347.265625,
+          "w": 198.734375,
+          "h": 286.609375,
+          "coverHeight": 165.609375,
+          "title": "学习专注计时器",
+          "author": "周南",
+          "users": "845 人试用",
+          "decoded": true
+        },
+        {
+          "x": 223.5,
+          "y": 394.265625,
+          "w": 198.734375,
+          "h": 321.734375,
+          "coverHeight": 200.734375,
+          "title": "社团印刷室",
+          "author": "唐栗",
+          "users": "121 人试用",
+          "decoded": true
+        }
+      ],
+      "bodyOverflow": 0,
+      "geometry_issues": [],
+      "page_errors": []
+    },
+    {
+      "size": [
+        480,
+        932
+      ],
+      "boxes": [
+        {
+          "x": 17,
+          "y": 12.109375,
+          "w": 218.5,
+          "h": 344.625,
+          "coverHeight": 206.125,
+          "title": "校园智能助手",
+          "author": "林檬",
+          "users": "2.3万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 244.5,
+          "y": 12.109375,
+          "w": 218.5,
+          "h": 397.578125,
+          "coverHeight": 276.578125,
+          "title": "图像风格工坊",
+          "author": "唐栗",
+          "users": "1.1万 人试用",
+          "decoded": true
+        },
+        {
+          "x": 17,
+          "y": 366.109375,
+          "w": 218.5,
+          "h": 303.078125,
+          "coverHeight": 182.078125,
+          "title": "学习专注计时器",
+          "author": "周南",
+          "users": "845 人试用",
+          "decoded": true
+        },
+        {
+          "x": 244.5,
+          "y": 419.109375,
+          "w": 218.5,
+          "h": 341.703125,
+          "coverHeight": 220.703125,
+          "title": "社团印刷室",
+          "author": "唐栗",
+          "users": "121 人试用",
+          "decoded": true
+        }
+      ],
+      "bodyOverflow": 0,
+      "geometry_issues": [],
+      "page_errors": []
+    }
+  ]
+}

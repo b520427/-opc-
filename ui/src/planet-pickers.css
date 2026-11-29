@@ -1,0 +1,67 @@
+/* Quiet fields, one blue selection, and compact but fully tappable filter choices. */
+.planet-app {
+  --picker-edge:#c5d6eb; --picker-quiet:#4b6080; --picker-ink:#203b60;
+  --picker-active:#174e83; --picker-tint:#e7f2ff; --picker-focus:#1768b5;
+}
+.planet-app .choice-block[data-picker=field],
+.planet-app #jz-filters .choice-block {
+  min-width:0; padding:0; border:1px solid var(--picker-edge); border-radius:15px; background:#fcfdff;
+}
+.planet-app .choice-block[data-picker=field]>.choice-head,
+.planet-app #jz-filters .choice-head {
+  display:grid; grid-template-columns:auto minmax(0,1fr) 16px; align-items:center; gap:8px;
+  width:100%; min-width:0; min-height:48px; margin:0; padding:9px 12px;
+  border:0; border-radius:inherit; background:transparent; color:var(--picker-ink);
+  font-size:14px; line-height:1.4; font-weight:650;
+}
+.planet-app .choice-head>.choice-current {
+  min-width:0; max-width:100%; margin:0; text-align:end; color:var(--picker-quiet);
+  font-size:13px; font-weight:500; line-height:1.4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.planet-app .choice-head[aria-expanded=true]>.choice-current { color:var(--picker-active); }
+.planet-app .choice-block[data-picker=field]>.choice-head .choice-chevron,
+.planet-app #jz-filters .choice-head .choice-chevron { width:16px; height:16px; color:#52739c; }
+.planet-app .choice-block[data-picker=field]>select[hidden] { display:none; }
+.planet-app .choice-block .choice-options {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px;
+  padding:1px 8px 9px; align-items:stretch;
+}
+.planet-app .choice-block:is([data-choice=ref],[data-choice=art]) .choice-options { grid-template-columns:minmax(0,1fr); }
+.planet-app .choice-block[data-picker=field] .choice-options { max-height:min(270px,40dvh); overflow:auto; overscroll-behavior-y:contain; }
+.planet-app .choice-block .choice-option,
+.planet-app #jz-filters .choice-option {
+  display:grid; grid-template-columns:minmax(0,1fr) 13px; gap:3px;
+  align-items:center; min-width:0; min-height:44px; padding:7px 8px;
+  border:1px solid #dee7f1; border-radius:10px; color:var(--picker-quiet); background:#fff;
+  font-size:13px; line-height:1.35; font-weight:500; overflow-wrap:anywhere;
+}
+.planet-app .choice-block .choice-option[aria-checked=true],
+.planet-app #jz-filters .choice-option[aria-checked=true] {
+  color:var(--picker-active); border-color:#77a7d6; background:var(--picker-tint); font-weight:650;
+}
+.planet-app .choice-block .choice-check { height:14px; width:14px; color:var(--picker-active); }
+.planet-app .choice-check svg { width:14px; height:14px; }
+.planet-app .choice-block button:disabled { opacity:.48; }
+.planet-app #jz-filters { height:min(490px,82vh); height:min(490px,82dvh); inset-block-start:auto; }
+.planet-app #jz-filters .panel-form { height:100%; max-height:none; padding-inline:clamp(12px,3.5vw,20px); }
+.planet-app #jz-filters .panelbody { flex:1; align-content:start; }
+.planet-app #jz-filters .panelhead { padding:0 2px 6px; }
+.planet-app #jz-filters .panelhead h2 { font-size:19px; }
+.planet-app #jz-filters .panelhead button { min-width:44px; min-height:44px; color:var(--picker-quiet); }
+.planet-app #jz-filters .panelfoot { padding-top:10px; border-top:1px solid #dce6f1; }
+.planet-app #jz-filters .panelfoot button { min-height:46px; }
+.planet-app :is(.dir-types,.pr-facets .plaza-categories) { scroll-padding-inline:9px; }
+.planet-app :is(.dir-types,.pr-facets .plaza-categories)[data-picker-edges=r] { mask-image:linear-gradient(90deg,#000 calc(100% - 13px),transparent); }
+.planet-app :is(.dir-types,.pr-facets .plaza-categories)[data-picker-edges=l] { mask-image:linear-gradient(90deg,transparent,#000 13px); }
+.planet-app :is(.dir-types,.pr-facets .plaza-categories)[data-picker-edges=lr] { mask-image:linear-gradient(90deg,transparent,#000 13px,#000 calc(100% - 13px),transparent); }
+.planet-app :is(.dir-types,.pr-facets .plaza-categories) .category-pill { min-height:44px; min-width:44px; }
+.planet-app .planet-directory :is(.dir-sort button,.dir-filter,.dir-period-button) { min-height:44px; min-width:44px; }
+.planet-app :is(.choice-head,.choice-option,.category-pill):focus-visible { outline:2px solid var(--picker-focus); outline-offset:-3px; }
+@media (hover:hover) and (pointer:fine) {
+  .planet-app .choice-option:not(:disabled):not([aria-checked=true]):hover { border-color:#a2c0df; background:#f5f9ff; }
+}
+@media (forced-colors:active) {
+  .planet-app :is(.dir-types,.pr-facets .plaza-categories)[data-picker-edges] { mask-image:none; }
+  .planet-app .choice-option[aria-checked=true] { outline:2px solid Highlight; outline-offset:-2px; }
+}
+

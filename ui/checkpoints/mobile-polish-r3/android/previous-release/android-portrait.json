@@ -1,0 +1,114 @@
+{
+  "at": "2026-11-23T05:02:25.728496+00:00",
+  "status": "passed",
+  "package": "campus.jianz.preview",
+  "device": "127.0.0.1:16416",
+  "emulator": "MuMu Android 12, instance 1",
+  "api": "32",
+  "apkSHA256": "364321e23c5df2de4dbb0a4d761ca46f71b509aef81f0b85edb1cb6667f1d92f",
+  "installedApkMatchesLocal": true,
+  "installedEmbeddedSHA256": "934398e95fe9356d27c07c874ce392430ecf03418b0c1a8939f584f8aa7a910d",
+  "coldLaunch": true,
+  "orientation": "portrait",
+  "densityDpi": 420,
+  "rotation": 0,
+  "screenshot": {
+    "file": "android-portrait.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "623208c8cbdc6d0c41e2123c645690ff8bebfceb58ee93b227527ff3cf1c4f33"
+  },
+  "detailScreenshot": {
+    "file": "android-portrait-detail.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "e6d13a35cd129b99dfa27a02c2992688c2d85515427cd90821c0339a66431046"
+  },
+  "forumScreenshot": {
+    "file": "android-portrait-forum.png",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "e9f4df0f795ed4a8749dc9b6ae941311f715861c80668c2ac215066298b51f87"
+  },
+  "visibleSystemInsets": {
+    "ITYPE_STATUS_BAR": "[0,0][1080,63]",
+    "ITYPE_TOP_MANDATORY_GESTURES": "[0,0][1080,63]",
+    "ITYPE_TOP_TAPPABLE_ELEMENT": "[0,0][1080,63]"
+  },
+  "webViewBounds": [
+    0,
+    63,
+    1080,
+    2340
+  ],
+  "mainViewportBounds": [
+    0,
+    63,
+    1080,
+    2134
+  ],
+  "topHomeButtonBounds": [
+    42,
+    91,
+    404,
+    220
+  ],
+  "systemBottomNavigationInsetPx": 0,
+  "dockButtons": {
+    "首页": [
+      23,
+      2149,
+      233,
+      2323
+    ],
+    "作品广场": [
+      231,
+      2149,
+      438,
+      2323
+    ],
+    "发布作品": [
+      435,
+      2126,
+      645,
+      2299
+    ],
+    "社区论坛": [
+      643,
+      2149,
+      853,
+      2323
+    ],
+    "个人中心": [
+      847,
+      2149,
+      1057,
+      2323
+    ]
+  },
+  "minimumButtonBottomClearancePx": 17,
+  "testedNavigation": [
+    "首页 → 底栏作品广场 → 首页",
+    "首页 → 校园智能助手详情 → Android 系统返回 → 首页",
+    "首页 → 校园论坛 → 首页"
+  ],
+  "safeAreaScope": "本实例未显示底部系统导航栏；该项为零底部系统导航区上的实测。",
+  "environmentRestored": {
+    "size": "Physical size: 1440x2560",
+    "density": "Physical density: 360",
+    "fixed": "default",
+    "rotation": "free",
+    "rawRotation": "1",
+    "accelerometer": "1",
+    "night": "Night mode: no",
+    "dedicatedInstanceRunning": false,
+    "dedicatedGuestAdbOnline": false,
+    "dedicatedVirtualMachineProcessCount": 0
+  }
+}

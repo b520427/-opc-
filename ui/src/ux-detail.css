@@ -1,0 +1,279 @@
+/* Quiet task surfaces. Homepage, directory and correspondence retain their
+   own layouts; the IP stays in discovery and meaningful empty states. */
+#jz-pocket-062.planet-app:is([data-page="detail"],[data-page="review"],[data-page="feedback"],[data-page="experience"],[data-page="settings"],[data-page="preferences"],[data-page="password"],[data-page="opinion"]) main {
+  background:#f6f8fb;
+  color:#202e3e;
+  padding-inline:16px;
+}
+#jz-pocket-062.planet-app :is(.ux-detail,.pr-form-page,.pr-trial) {
+  --ink:#202e3e;
+  --muted:#52647a;
+  --pr-line:#dfe6ee;
+  gap:16px;
+}
+#jz-pocket-062.planet-app :is(.ux-detail,.pr-form-page,.pr-trial) .pr-card {
+  background:#fff;
+  border:1px solid #e7ecf2;
+  border-radius:14px;
+  box-shadow:none;
+  padding:16px;
+}
+#jz-pocket-062.planet-app :is(.pr-nav,.ac-head) {
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;
+  gap:8px;
+  min-height:52px;
+  margin:0 0 4px;
+  padding:0;
+  border-radius:0;
+}
+#jz-pocket-062.planet-app .pr-detail .pr-nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#f6f8fbf5;
+  border-bottom:1px solid #e7ecf2;
+  backdrop-filter:blur(8px);
+}
+#jz-pocket-062.planet-app :is(.pr-nav,.ac-head) h1,
+#jz-pocket-062.planet-app .pr-review .pr-nav h1 {
+  position:static;
+  height:auto;
+  width:auto;
+  clip-path:none;
+  overflow:visible;
+  margin:0;
+  padding:0;
+  text-align:center;
+  font:600 18px/1.4 var(--type-text,var(--font));
+  letter-spacing:0;
+  color:#202e3e;
+}
+#jz-pocket-062.planet-app :is(.pr-nav,.ac-head) .mainback,
+#jz-pocket-062.planet-app .pr-share-trigger {
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  min-height:44px;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+  border-radius:10px;
+  color:#34485e;
+}
+#jz-pocket-062.planet-app :is(.pr-nav,.ac-head)>div {
+  min-width:0;
+  justify-self:end;
+}
+#jz-pocket-062.planet-app .ux-detail .pr-detail-hero {
+  position:static;
+  display:grid;
+  gap:16px;
+  padding:0;
+}
+#jz-pocket-062.planet-app .ux-detail .pr-detail-cover {
+  position:relative;
+  inset:auto;
+  height:clamp(142px,45cqw,220px);
+  min-height:0;
+  border-radius:14px;
+  background:#e8eef5;
+}
+#jz-pocket-062.planet-app .ux-detail .pr-detail-cover::after {display:none}
+#jz-pocket-062.planet-app .ux-detail .detailtitle {
+  margin:0;
+  padding:0;
+  border:0;
+  background:none;
+  border-radius:0;
+}
+#jz-pocket-062.planet-app .ux-detail .detailtitle h2 {
+  margin:5px 0 6px;
+  color:#202e3e;
+  font:600 24px/1.35 var(--type-text,var(--font));
+  overflow-wrap:anywhere;
+}
+#jz-pocket-062.planet-app .ux-detail .detailtitle>p {font-size:15px;color:#52647a;line-height:1.55}
+#jz-pocket-062.planet-app .ux-detail .pr-meta {font-size:12px;line-height:1.5;color:#52647a}
+#jz-pocket-062.planet-app .ux-detail .pr-author {gap:6px;margin-top:12px;font-size:12px;color:#52647a}
+#jz-pocket-062.planet-app .ux-detail .pr-author strong {font-size:13px;color:#34485e}
+#jz-pocket-062.planet-app .ux-detail .pr-stats {
+  margin:0;
+  padding:12px 0;
+  border:0;
+  border-top:1px solid #dfe6ee;
+  border-bottom:1px solid #dfe6ee;
+  background:none;
+  border-radius:0;
+}
+#jz-pocket-062.planet-app .ux-detail .pr-stats dt {font-size:12px;color:#52647a;gap:4px}
+#jz-pocket-062.planet-app .ux-detail .pr-stats dt svg {display:none}
+#jz-pocket-062.planet-app .ux-detail .pr-stats dd {font-size:18px;line-height:1.5;color:#34485e}
+#jz-pocket-062.planet-app .ux-detail .pr-stats dd small {font-size:12px;font-weight:400}
+#jz-pocket-062.planet-app .ux-detail .ux-work-tools {
+  display:flex;
+  align-items:start;
+  gap:0;
+  margin:-8px 0 0;
+}
+#jz-pocket-062.planet-app .ux-work-tools>button,
+#jz-pocket-062.planet-app .ux-work-more>summary {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  padding:8px 10px;
+  border:0;
+  border-radius:8px;
+  background:none;
+  color:#52647a;
+  font:500 13px/1.4 var(--type-text,var(--font));
+  box-shadow:none;
+  cursor:pointer;
+}
+#jz-pocket-062.planet-app .ux-work-tools>button[aria-pressed=true] {color:#2169b9;background:#eaf2fb}
+#jz-pocket-062.planet-app .ux-work-more {position:relative;flex:1;min-width:0}
+#jz-pocket-062.planet-app .ux-work-more>summary {list-style:none;width:100%}
+#jz-pocket-062.planet-app .ux-work-more>summary::marker,
+#jz-pocket-062.planet-app .ux-work-more>summary::-webkit-details-marker {display:none;content:""}
+#jz-pocket-062.planet-app .ux-work-more-actions {
+  position:absolute;
+  top:calc(100% + 4px);
+  right:0;
+  z-index:20;
+  display:grid;
+  width:176px;
+  padding:4px;
+  background:#fff;
+  border:1px solid #dfe6ee;
+  border-radius:12px;
+  box-shadow:0 8px 24px #2038521a;
+}
+#jz-pocket-062.planet-app .ux-work-more:not([open])>.ux-work-more-actions {display:none}
+#jz-pocket-062.planet-app .ux-work-more-actions button {
+  display:flex;
+  justify-content:start;
+  gap:8px;
+  width:100%;
+  min-height:44px;
+  margin:0;
+  padding:10px 12px;
+  border:0;
+  border-radius:8px;
+  background:none;
+  color:#34485e;
+  font-size:14px;
+  text-align:start;
+  box-shadow:none;
+}
+#jz-pocket-062.planet-app .ux-detail .ux-detail-sections {
+  display:flex;
+  flex-wrap:wrap;
+  gap:0;
+  align-items:center;
+  padding:0 2px;
+  border:0;
+  border-bottom:1px solid #dfe6ee;
+  background:none;
+  border-radius:0;
+}
+#jz-pocket-062.planet-app .ux-detail-sections button {
+  flex:1;
+  min-width:58px;
+  min-height:44px;
+  padding:8px 4px;
+  justify-content:center;
+  border:0;
+  border-radius:8px;
+  color:#52647a;
+}
+#jz-pocket-062.planet-app .ux-detail-sections button span {flex:none;font-size:13px;font-weight:500}
+#jz-pocket-062.planet-app .ux-detail :is(.pr-card h3,.pr-card header h3) {font-size:16px;font-weight:600;line-height:1.5}
+#jz-pocket-062.planet-app .ux-detail .pr-card h3>.jz-ic {display:none}
+#jz-pocket-062.planet-app .ux-detail .pr-copy {margin:0;font-size:16px;line-height:1.65;color:#34485e}
+#jz-pocket-062.planet-app .ux-detail .pr-inline {min-height:44px;color:#2169b9;font-size:13px;border-radius:8px}
+#jz-pocket-062.planet-app .ux-detail h3[id] {scroll-margin-top:68px}
+#jz-pocket-062.planet-app .ux-detail .pr-facts dt {color:#52647a;font-size:12px}
+#jz-pocket-062.planet-app .ux-detail .pr-facts dd {color:#34485e;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#jz-pocket-062.planet-app[data-page="detail"] #jz-actions {
+  background:#fff;
+  border-top:1px solid #dfe6ee;
+  box-shadow:none;
+  padding-inline:16px;
+}
+#jz-pocket-062.planet-app[data-page="detail"] #jz-actions :is(.primary,.secondary) {
+  min-height:46px;
+  border-radius:12px;
+  box-shadow:none;
+  font-size:15px;
+  font-weight:600;
+}
+#jz-pocket-062.planet-app[data-page="detail"] #jz-actions .primary {background:#2169b9;border:1px solid #2169b9}
+#jz-pocket-062.planet-app[data-page="detail"] #jz-actions .secondary {background:#fff;color:#2169b9;border:1px solid #cbd9e8}
+
+/* Task headers carry context, not a second promotional hero. */
+#jz-pocket-062.planet-app:is([data-page="settings"],[data-page="preferences"],[data-page="password"],[data-page="opinion"]) .ac-page {
+  --ac-card:#fff;
+  --ac-line:#dfe6ee;
+  --ac-muted:#52647a;
+  color:#202e3e;
+}
+#jz-pocket-062.planet-app .ac-setting-scene {display:none}
+#jz-pocket-062.planet-app:is([data-page="preferences"],[data-page="password"],[data-page="opinion"]) .ac-summary {
+  min-height:0;
+  padding:8px 0 20px;
+  border:0;
+  border-radius:0;
+  background:none;
+}
+#jz-pocket-062.planet-app:is([data-page="preferences"],[data-page="password"],[data-page="opinion"]) .ac-summary .ac-art {display:none}
+#jz-pocket-062.planet-app:is([data-page="preferences"],[data-page="password"],[data-page="opinion"]) .ac-summary h2 {font-size:16px;font-weight:500;color:#52647a}
+#jz-pocket-062.planet-app:is([data-page="settings"],[data-page="preferences"],[data-page="password"],[data-page="opinion"]) :is(.ac-panel,.settings-block) {
+  border:1px solid #e7ecf2;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:none;
+}
+#jz-pocket-062.planet-app .pr-form-page .pr-feedback-title {grid-template-columns:minmax(0,1fr)}
+#jz-pocket-062.planet-app .pr-feedback-title>.pr-mascot {display:none}
+#jz-pocket-062.planet-app .pr-trial .pr-stage {min-height:0;padding:3px 0 4px;margin:0}
+#jz-pocket-062.planet-app .pr-trial .pr-stage>div {padding:0}
+#jz-pocket-062.planet-app .pr-trial .pr-stage>.pr-mascot {display:none}
+#jz-pocket-062.planet-app .pr-trial .pr-stage h2 {font-size:22px;line-height:1.4;font-weight:600}
+#jz-pocket-062.planet-app .pr-trial .pr-android-cover>.pr-mascot {display:none}
+#jz-pocket-062.planet-app .pr-trial .pr-android-cover>img {width:100%}
+#jz-pocket-062.planet-app :is(.pr-form-page,.pr-trial) .pr-context {
+  background:#fff;border:1px solid #e7ecf2;border-radius:12px;box-shadow:none;
+}
+#jz-pocket-062.planet-app :is(.pr-form-page,.pr-trial) .pr-primary {
+  border:1px solid #2169b9;background:#2169b9;box-shadow:none;border-radius:12px;min-height:46px;
+}
+#jz-pocket-062.planet-app :is(.pr-form-page,.pr-trial) .pr-field.field textarea {
+  background:#fff;border:1px solid #cbd7e5;border-radius:10px;color:#202e3e;
+}
+#jz-pocket-062.planet-app :is(.pr-form-page,.pr-trial) .pr-notebook {
+  border:1px solid #e0e7ef;border-radius:14px;background:#fff;box-shadow:none;
+}
+#jz-pocket-062.planet-app :is(.ux-detail,.pr-form-page,.pr-trial,.ac-page) :is(button,summary) {
+  transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease;
+}
+#jz-pocket-062.planet-app :is(.ux-detail,.pr-form-page,.pr-trial) :is(button,summary):focus-visible {
+  outline:2px solid #2169b9;outline-offset:2px;
+}
+#jz-pocket-062.planet-app :is(.ux-work-tools,.ux-detail-sections) :is(button,summary):active {background:#e9f0f8}
+@media (hover:hover) {
+  #jz-pocket-062.planet-app :is(.ux-work-tools,.ux-detail-sections) :is(button,summary):hover {background:#edf3fa;color:#2169b9}
+}
+@media (prefers-reduced-motion:reduce) {
+  #jz-pocket-062.planet-app :is(.ux-detail,.pr-form-page,.pr-trial,.ac-page) :is(button,summary) {transition:none}
+}
+@media (forced-colors:active) {
+  #jz-pocket-062.planet-app :is(.ux-detail,.pr-form-page,.pr-trial) :is(button,summary):focus-visible {outline-color:Highlight}
+  #jz-pocket-062.planet-app .ux-work-more-actions {border-color:CanvasText}
+}

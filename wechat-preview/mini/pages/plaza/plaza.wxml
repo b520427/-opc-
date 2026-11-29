@@ -1,0 +1,12 @@
+<import src="../../templates/grid.wxml" />
+<view class="page">
+  <input class="search" type="text" value="{{query}}" placeholder="搜索作品、作者或关键词" confirm-type="search" cursor-spacing="24" bindinput="search" />
+  <view class="filters"><picker range="{{tasks}}" value="{{task}}" data-field="task" bindchange="choose"><view class="choice">{{tasks[task]}} ﹀</view></picker><picker range="{{periods}}" value="{{period}}" data-field="period" bindchange="choose"><view class="choice">{{periods[period]}} ﹀</view></picker>
+    <picker mode="selector" range="{{colleges}}" value="{{college}}" data-field="college" bindchange="choose"><view class="choice">{{colleges[college]}} ﹀</view></picker>
+    <picker mode="selector" range="{{types}}" value="{{type}}" data-field="type" bindchange="choose"><view class="choice">{{types[type]}} ﹀</view></picker>
+    <picker mode="selector" range="{{orders}}" value="{{order}}" data-field="order" bindchange="choose"><view class="choice">{{orders[order]}} ﹀</view></picker>
+  </view>
+  <view class="footnote">示例榜单按试用人数去重，上升榜比较两个完整周期。</view><view class="section"><text>作品目录</text><text class="meta">{{results.length}} 件作品</text></view>
+  <view wx:if="{{results.length}}" class="rank-list"><navigator wx:for="{{results}}" wx:key="id" class="rank-row" url="/pages/detail/detail?id={{item.id}}" hover-class="pressed"><text class="rank-idx">{{index + 1}}</text><image wx:if="{{item.cover}}" src="{{item.cover}}" class="rank-cover" mode="aspectFill" lazy-load="{{true}}"/><view class="rank-body"><view class="rank-name">{{item.title}}</view><view class="meta">{{item.type}} · {{item.college}}</view></view><view class="rank-data"><text wx:if="{{order === 0}}">{{item.users}} 人试用</text><text wx:elif="{{order === 1}}">{{item.growth > 0 ? '+' : ''}}{{item.growth}} 人</text><text wx:else>{{item.displayDate}}</text></view></navigator></view>
+  <view wx:else class="empty"><view class="title">没有找到匹配的作品</view><button bindtap="reset" class="action">重置搜索与筛选</button></view>
+</view>

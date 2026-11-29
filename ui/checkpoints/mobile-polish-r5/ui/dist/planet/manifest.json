@@ -1,0 +1,187 @@
+{
+  "source_file": "灵感星球-首页预览.html",
+  "source_sha256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "deployment": "Extract the ZIP into the chosen directory on a static web host. Serve the directory URL ending in /. All asset URLs are relative.",
+  "recommended_cache_control": {
+    "index.html": "no-cache",
+    "assets/*": "public, max-age=31536000, immutable"
+  },
+  "archive": {
+    "path": "planet-web.zip",
+    "bytes": 1436768,
+    "sha256": "e478b684142e8c13da9f7e44320cf532e34e560f6a9ad665d1890de9ed0b1112"
+  },
+  "files": {
+    "assets/1438fdc0f882affaf453fb7613b025031be25fddd66fd6ca32792de419d792b2.woff2": {
+      "bytes": 2368,
+      "sha256": "1438fdc0f882affaf453fb7613b025031be25fddd66fd6ca32792de419d792b2"
+    },
+    "assets/14bb9aad7d07ec32aa94477e985bd32d15d61794bd6746092b6b97ea9af1f556.woff2": {
+      "bytes": 39452,
+      "sha256": "14bb9aad7d07ec32aa94477e985bd32d15d61794bd6746092b6b97ea9af1f556"
+    },
+    "assets/14e7510a70dba91e7240100d9d77417b2d921fccfc064f677637608077589ef8.woff2": {
+      "bytes": 15728,
+      "sha256": "14e7510a70dba91e7240100d9d77417b2d921fccfc064f677637608077589ef8"
+    },
+    "assets/1c1e2e16d629683c350bd2e8e22572c28d314d4432fd083d6f4ad2925b5cb343.webp": {
+      "bytes": 83074,
+      "sha256": "1c1e2e16d629683c350bd2e8e22572c28d314d4432fd083d6f4ad2925b5cb343"
+    },
+    "assets/1f89c41f804da172fb56f52c753f7d999f840d219cdf0941d75603102637ce74.woff2": {
+      "bytes": 39560,
+      "sha256": "1f89c41f804da172fb56f52c753f7d999f840d219cdf0941d75603102637ce74"
+    },
+    "assets/206037a418f7245e2d502c356a27e2b9fe64a4d1ec32cc5dd3978ec85ecfe81a.webp": {
+      "bytes": 16360,
+      "sha256": "206037a418f7245e2d502c356a27e2b9fe64a4d1ec32cc5dd3978ec85ecfe81a"
+    },
+    "assets/2682dcf1c759476a115e6f6682963e4f308d751d7e7aa78cfa0e681a51d9d828.webp": {
+      "bytes": 14938,
+      "sha256": "2682dcf1c759476a115e6f6682963e4f308d751d7e7aa78cfa0e681a51d9d828"
+    },
+    "assets/2b04b694b28e3d03ea55d2a70b4dd718e1864df09008ef468905ce15354e00c7.woff2": {
+      "bytes": 1068,
+      "sha256": "2b04b694b28e3d03ea55d2a70b4dd718e1864df09008ef468905ce15354e00c7"
+    },
+    "assets/3b786e2a88203d67b59615108efdda23fb7d8993e2e6cedfc8a4b8c5c9fae83f.webp": {
+      "bytes": 34362,
+      "sha256": "3b786e2a88203d67b59615108efdda23fb7d8993e2e6cedfc8a4b8c5c9fae83f"
+    },
+    "assets/3d1db69f10844374f55e03f6ace069e8ba9a01bb47b522bb1651e88e0ecdaa12.webp": {
+      "bytes": 23762,
+      "sha256": "3d1db69f10844374f55e03f6ace069e8ba9a01bb47b522bb1651e88e0ecdaa12"
+    },
+    "assets/4508ce3273df8234643c4ca66d0ec6fd1c7a9d38ab3c9802fa9fc4c3260f569b.woff2": {
+      "bytes": 34476,
+      "sha256": "4508ce3273df8234643c4ca66d0ec6fd1c7a9d38ab3c9802fa9fc4c3260f569b"
+    },
+    "assets/45867e98d33a5a526890eadf9631d7359416a684d7d810f73e4d6b6e9b9e297f.webp": {
+      "bytes": 15628,
+      "sha256": "45867e98d33a5a526890eadf9631d7359416a684d7d810f73e4d6b6e9b9e297f"
+    },
+    "assets/4f4b36cc49070f994fc59090c6456814bdbdda38d44cf99224553941201da5f9.woff2": {
+      "bytes": 4664,
+      "sha256": "4f4b36cc49070f994fc59090c6456814bdbdda38d44cf99224553941201da5f9"
+    },
+    "assets/6b8fa1767136b0a868726c8ee95dd40b5eef0cb26459220816aa041685f1ffb6.woff2": {
+      "bytes": 2652,
+      "sha256": "6b8fa1767136b0a868726c8ee95dd40b5eef0cb26459220816aa041685f1ffb6"
+    },
+    "assets/6f58a7413dc8d6e65094b79b64db782bd4949108c283ca691ea299ab0d9ab269.woff2": {
+      "bytes": 7584,
+      "sha256": "6f58a7413dc8d6e65094b79b64db782bd4949108c283ca691ea299ab0d9ab269"
+    },
+    "assets/6f8977911196af27671b23ba436ab8efea796bf94de97651985279697bccdf4a.css": {
+      "bytes": 159385,
+      "sha256": "6f8977911196af27671b23ba436ab8efea796bf94de97651985279697bccdf4a"
+    },
+    "assets/702428dada835e39052a6ce5fdcd2ddab1d8e992b5e4cda2af8d3272dffbafba.woff2": {
+      "bytes": 1176,
+      "sha256": "702428dada835e39052a6ce5fdcd2ddab1d8e992b5e4cda2af8d3272dffbafba"
+    },
+    "assets/879cfdd9360b9a2d07a51af1cc301005f6edd0b5b24bb2772f98323fb12776e4.js": {
+      "bytes": 191462,
+      "sha256": "879cfdd9360b9a2d07a51af1cc301005f6edd0b5b24bb2772f98323fb12776e4"
+    },
+    "assets/8d3441e88f339445c21403a468e9736acfbc3917f2ae214660ee5dcf7b31a3de.webp": {
+      "bytes": 139986,
+      "sha256": "8d3441e88f339445c21403a468e9736acfbc3917f2ae214660ee5dcf7b31a3de"
+    },
+    "assets/8e104ff6a7928e20ed0d2178b7e10ac348049e4aad389234fba4d54972a2ce2f.woff2": {
+      "bytes": 1616,
+      "sha256": "8e104ff6a7928e20ed0d2178b7e10ac348049e4aad389234fba4d54972a2ce2f"
+    },
+    "assets/93d12f6d5592f7cee0acd5e86fbf1fe7f979aab626f4fb07d26fea7010320adc.woff2": {
+      "bytes": 23252,
+      "sha256": "93d12f6d5592f7cee0acd5e86fbf1fe7f979aab626f4fb07d26fea7010320adc"
+    },
+    "assets/9a01bf3bc62002d527337885acebf42fd4d3650c2202e55ad064e0df167ce4df.woff2": {
+      "bytes": 14020,
+      "sha256": "9a01bf3bc62002d527337885acebf42fd4d3650c2202e55ad064e0df167ce4df"
+    },
+    "assets/9e5e07cd687c98bb7a2d3b6dc7ef5134e7c2448a672df4900f95afd82f6db338.webp": {
+      "bytes": 100944,
+      "sha256": "9e5e07cd687c98bb7a2d3b6dc7ef5134e7c2448a672df4900f95afd82f6db338"
+    },
+    "assets/a1ee88a8abf9fef3032e5b4162857ed5b1d1438a8efd848e3f500f86cec277a9.woff2": {
+      "bytes": 3356,
+      "sha256": "a1ee88a8abf9fef3032e5b4162857ed5b1d1438a8efd848e3f500f86cec277a9"
+    },
+    "assets/a37267631f3267e7dc9aff8f3a790cb17e5a290aa4a2b7fb7e2637f961359fd5.webp": {
+      "bytes": 46170,
+      "sha256": "a37267631f3267e7dc9aff8f3a790cb17e5a290aa4a2b7fb7e2637f961359fd5"
+    },
+    "assets/a4c9c7fb13b41b5bb67da08576b8ade1f22b29dbd57e8671d943cf726622e386.webp": {
+      "bytes": 54348,
+      "sha256": "a4c9c7fb13b41b5bb67da08576b8ade1f22b29dbd57e8671d943cf726622e386"
+    },
+    "assets/ad96985070520d06ac2af07051ca5f72392a7b9ff180b810e29a86f20ab3f827.webp": {
+      "bytes": 137424,
+      "sha256": "ad96985070520d06ac2af07051ca5f72392a7b9ff180b810e29a86f20ab3f827"
+    },
+    "assets/b2a31c8307744d833ca3a2924d949600cc6702974cd2a3c5cebcbbc8d98d4204.webp": {
+      "bytes": 56502,
+      "sha256": "b2a31c8307744d833ca3a2924d949600cc6702974cd2a3c5cebcbbc8d98d4204"
+    },
+    "assets/bc5ae70f6d1328fc93e4e8296b187f078ceffcf81ac07d653ecab77f0d4a2386.webp": {
+      "bytes": 110178,
+      "sha256": "bc5ae70f6d1328fc93e4e8296b187f078ceffcf81ac07d653ecab77f0d4a2386"
+    },
+    "assets/c10a1f45cadc613b11fb326c728567040b484b16b83bbf74982ca8e73f55977b.webp": {
+      "bytes": 49614,
+      "sha256": "c10a1f45cadc613b11fb326c728567040b484b16b83bbf74982ca8e73f55977b"
+    },
+    "assets/c63137b78ae01ca7f7633d9e02cf9969838a49deb4cfb6be00b92d3dfa3766d9.woff2": {
+      "bytes": 1436,
+      "sha256": "c63137b78ae01ca7f7633d9e02cf9969838a49deb4cfb6be00b92d3dfa3766d9"
+    },
+    "assets/caa0a393e931945849edeeb8e5a42d8b8755cb9ba8f2c7f909b6e163ffefd5f7.woff2": {
+      "bytes": 13788,
+      "sha256": "caa0a393e931945849edeeb8e5a42d8b8755cb9ba8f2c7f909b6e163ffefd5f7"
+    },
+    "assets/cbd074bb7a39a3cf0d2db6213598483a875622bcd3daf154eea89ee1576a1bda.woff2": {
+      "bytes": 2688,
+      "sha256": "cbd074bb7a39a3cf0d2db6213598483a875622bcd3daf154eea89ee1576a1bda"
+    },
+    "assets/d5af6f1d51d3ce53b79d61df7fbc2bd1f248318eae85c43507c1cd7515934538.webp": {
+      "bytes": 120226,
+      "sha256": "d5af6f1d51d3ce53b79d61df7fbc2bd1f248318eae85c43507c1cd7515934538"
+    },
+    "assets/d64892b71c67972570ee4ec27d8914ba0294e2e5cc95572dc7865b41c4d1908b.woff2": {
+      "bytes": 3576,
+      "sha256": "d64892b71c67972570ee4ec27d8914ba0294e2e5cc95572dc7865b41c4d1908b"
+    },
+    "assets/e07b14c9bbc49012d6e3e703e12bef1e68e92e6d3e72cb65467e3661f3b41764.webp": {
+      "bytes": 45060,
+      "sha256": "e07b14c9bbc49012d6e3e703e12bef1e68e92e6d3e72cb65467e3661f3b41764"
+    },
+    "assets/eb36c4ebfa2ee59e2de9d281f5713cab263a6481723fca6ba229835433a6d0ef.webp": {
+      "bytes": 48346,
+      "sha256": "eb36c4ebfa2ee59e2de9d281f5713cab263a6481723fca6ba229835433a6d0ef"
+    },
+    "assets/efefdf2a64b4deda663945a82d0a8ca3ad8d8af5c15ad349778a90da83f3f3ea.webp": {
+      "bytes": 12154,
+      "sha256": "efefdf2a64b4deda663945a82d0a8ca3ad8d8af5c15ad349778a90da83f3f3ea"
+    },
+    "index.html": {
+      "bytes": 13880,
+      "sha256": "3f7c42a2b37cf910bcc7f9ac57801cfe2bbddd7d7d99eb664bbb907e470989fd"
+    }
+  },
+  "verification": {
+    "deployment_path": "/preview/campus/planet/",
+    "http_files_verified": 39,
+    "conditional_304_verified": 39,
+    "page_errors": [],
+    "http_errors": [],
+    "offsite_or_outside_mount_requests": [],
+    "flows": [
+      "home",
+      "search",
+      "detail",
+      "experience",
+      "back"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "batch": "compose-v1",
+  "selected": 2,
+  "reason": "选择第二稿：横排作品和文章各占一个入口，两张图标可辨认。面板靠近拇指，背后的发起页面保留得最多；标题和关闭键各有位置。",
+  "candidates": [
+    {
+      "candidate": 1,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "f1ab966dab07e73ea2220b67cfcc31cd4ec71f464de161279b6b42dc422acfbf"
+    },
+    {
+      "candidate": 2,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "9031af859c6e02b5e23936534ed898a1c4539d39cb6810813aec262b5a6e5e24"
+    },
+    {
+      "candidate": 3,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "7a1da6f9433027d24b4fbc94a9d5b2da310a4272bbb4a58a866a5a43c84878db"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "n": 4,
+    "status": "open",
+    "note": "去除不需要",
+    "selector": "label.field:nth-of-type(5)"
+  },
+  {
+    "n": 5,
+    "status": "open",
+    "note": "去除不需要",
+    "selector": "label.field:nth-of-type(6)"
+  },
+  {
+    "n": 6,
+    "status": "open",
+    "note": "去除不需要",
+    "selector": "label.consent:nth-of-type(7)"
+  },
+  {
+    "n": 7,
+    "status": "open",
+    "note": "封面只需要自己上传，就是必须上传那种，然后去除内置封面",
+    "selector": "section.com-cover-panel:nth-of-type(1)"
+  },
+  {
+    "n": 8,
+    "status": "open",
+    "note": "去除不需要",
+    "selector": "section.editor-group:nth-of-type(2) > label.field:nth-of-type(2)"
+  },
+  {
+    "n": 9,
+    "status": "open",
+    "note": "去除不需要",
+    "selector": "section.editor-group:nth-of-type(2) > label.field:nth-of-type(3)"
+  },
+  {
+    "n": 10,
+    "status": "open",
+    "note": "这个蓝标显示太一般，应该跟抖音那种蓝标显示一样，你必须去搜素参考",
+    "selector": "header.ac-head"
+  },
+  {
+    "n": 11,
+    "status": "open",
+    "note": "参考抖音的私信界面布局和ui细节设计，做的有质感以及显示时间等等，必须真实参考",
+    "selector": "button.ac-conversation.listrow:nth-of-type(1)"
+  },
+  {
+    "n": 12,
+    "status": "open",
+    "note": "已经有这个功能入口了，这块不需要出现了",
+    "selector": "div.com-shortcuts.profile-shortcuts > button:nth-of-type(4)"
+  }
+]

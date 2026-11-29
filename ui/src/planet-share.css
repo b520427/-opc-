@@ -1,0 +1,142 @@
+/* The sheet itself is stable: swapping steps never replaces the review host. */
+#planet-share-sheet {
+  box-sizing:border-box; position:fixed; inset:auto 0 0; margin:auto auto 0;
+  width:min(100%,520px); max-width:100%; max-height:calc(100dvh - var(--ph-review-space,env(safe-area-inset-top,0px)) - 12px);
+  padding:0; overflow:hidden; color:#24364d; background:#fbfcff;
+  border:1px solid #fff; border-bottom:0; border-radius:25px 25px 0 0;
+  box-shadow:0 -10px 40px #182e5a20; font-family:var(--type-text,var(--font));
+}
+#planet-share-sheet::backdrop {background:#17233a66}
+#planet-share-sheet[open] {display:flex}
+#planet-share-sheet .ps-shell {display:flex;flex-direction:column;min-width:0;width:100%;max-height:inherit}
+#planet-share-sheet .ps-head {position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;flex:none;min-height:66px;padding:12px 12px 2px}
+#planet-share-sheet .ps-head::before {content:"";position:absolute;top:8px;left:calc(50% - 17px);width:34px;height:4px;border-radius:4px;background:#d5dce6}
+#planet-share-sheet .ps-head h2 {margin:0;font:680 19px/1.45 var(--type-label,var(--font));text-align:center;outline:none}
+#planet-share-sheet .ps-icon {display:grid;place-items:center;width:44px;height:44px;padding:0;min-height:44px;border:0;border-radius:50%;background:transparent;color:#445a75}
+#planet-share-sheet .ps-icon[data-share-action=close] svg {width:16px;height:16px;padding:6px;box-sizing:content-box;border-radius:50%;background:#ecf0f6}
+#planet-share-sheet .ps-content {min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 20px 12px;scrollbar-width:thin;scrollbar-color:#c5cfdf transparent}
+#planet-share-sheet .ps-work {display:flex;gap:12px;align-items:center;min-width:0;padding:12px;border:1px solid #e4eaf3;background:#f1f5fb;border-radius:16px}
+#planet-share-sheet .ps-work-cover {flex:none;width:64px;height:64px;overflow:hidden;border-radius:10px;background:#e4ecf8}
+#planet-share-sheet .ps-work-cover img {display:block;width:100%;height:100%;object-fit:cover}
+#planet-share-sheet .ps-work-copy {display:grid;gap:3px;min-width:0}
+#planet-share-sheet .ps-work-copy strong {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font:650 15px/1.45 var(--type-label,var(--font));color:#273b58}
+#planet-share-sheet .ps-work-copy>span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;line-height:1.5;color:#68778d}
+#planet-share-sheet .ps-work-copy small {display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:11px;line-height:1.45;color:#65748a}
+#planet-share-sheet .ps-work-copy i {font-style:normal;color:#a1adbd}
+#planet-share-sheet .ps-section-head {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+#planet-share-sheet .ps-section-head h3 {margin:0;font:650 14px/1.5 var(--type-label,var(--font))}
+#planet-share-sheet .ps-more {display:flex;align-items:center;gap:4px;min-height:44px;padding:0;border:0;background:transparent;color:#52709b;font-size:12px}
+#planet-share-sheet .ps-recent {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#planet-share-sheet .ps-recent button {display:grid;justify-items:center;align-content:start;gap:7px;min-height:78px;min-width:0;padding:5px 2px;border:0;background:transparent;border-radius:13px}
+#planet-share-sheet .ps-recent .avatar,#planet-share-sheet .ps-contact .avatar,#planet-share-sheet .ps-recipient .avatar {width:46px;height:46px;border-radius:15px;flex:none;font:650 19px/1 var(--type-label,var(--font))}
+#planet-share-sheet .ps-recent button>span:last-child {max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;line-height:1.5;color:#445b78}
+#planet-share-sheet .ps-local-note {margin:7px 0 8px;color:#728096;font-size:11px;line-height:1.6;text-align:center}
+#planet-share-sheet .ps-channels {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:16px;margin-top:11px;border-top:1px solid #e6ebf2}
+#planet-share-sheet .ps-channel {display:grid;justify-items:center;gap:8px;align-content:start;min-width:0;min-height:78px;padding:0 1px;background:transparent;border:0;border-radius:12px;color:#53627a;font-size:11px;line-height:1.5}
+#planet-share-sheet .ps-channel-icon {display:grid;place-items:center;width:48px;height:48px;background:#eaf1fc;border:1px solid #e0e9f8;border-radius:16px;color:#3569ac}
+#planet-share-sheet .ps-channel[data-share-action=wechat] .ps-channel-icon {background:#e7f5ed;color:#2b8b5a;border-color:#d9eee2}
+#planet-share-sheet .ps-channel[data-share-action=quote] .ps-channel-icon {background:#eeedfb;color:#7168b3;border-color:#e5e3f6}
+#planet-share-sheet .ps-access-note {margin:8px 0 0;font-size:11px;line-height:1.65;color:#718098}
+#planet-share-sheet .ps-status {margin:8px 0 0;min-height:0;color:#3b6e9f;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#planet-share-sheet .ps-status:empty {display:none}
+#planet-share-sheet .ps-status.is-error {color:#b04b58}
+#planet-share-sheet .ps-footer {flex:none;display:grid;gap:8px;padding:10px 20px max(16px,env(safe-area-inset-bottom,0px));border-top:1px solid #e7ecf3;background:#fbfcff}
+#planet-share-sheet .ps-footer-pair {grid-template-columns:1fr 1fr}
+#planet-share-sheet .ps-primary,#planet-share-sheet .ps-cancel {display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:46px;padding:10px 12px;border-radius:14px;font:650 14px/1.4 var(--type-label,var(--font));letter-spacing:.025em}
+#planet-share-sheet .ps-primary {border:1px solid #216aca;background:#276fd0;color:#fff;box-shadow:0 3px 8px #1b66c423,inset 0 1px #ffffff28}
+#planet-share-sheet .ps-cancel {border:1px solid #e3e9f2;background:#f0f3f8;color:#536782;box-shadow:none}
+#planet-share-sheet .ps-primary:disabled {opacity:.5;cursor:wait}
+#planet-share-sheet .ps-search-wrap {padding:0 20px 10px;flex:none}
+#planet-share-sheet .ps-search {display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid #e0e6ef;border-radius:14px;background:#eef2f8;color:#71839b}
+#planet-share-sheet .ps-search input {width:100%;min-width:0;min-height:44px;padding:10px 0;border:0;border-radius:0;background:transparent;color:#29405e;font:400 14px/1.5 var(--type-text,var(--font));outline:0;box-shadow:none}
+#planet-share-sheet .ps-search:focus-within {border-color:#92b1df;background:#f5f8fd;box-shadow:inset 0 0 0 1px #d8e4f5}
+#planet-share-sheet .ps-contact-list {min-height:80px;max-height:54dvh;padding-top:0}
+#planet-share-sheet .ps-contact {display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:12px 1px;min-height:72px;text-align:left;background:transparent;border:0;border-bottom:1px solid #e8edf4;border-radius:0}
+#planet-share-sheet .ps-contact>span:not(.avatar) {display:grid;gap:3px;min-width:0;flex:1}
+#planet-share-sheet .ps-contact strong {font-size:15px;color:#304560;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#planet-share-sheet .ps-contact small {font-size:12px;color:#758198;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#planet-share-sheet .ps-contact>svg {flex:none;color:#91a1b8}
+#planet-share-sheet .ps-empty {display:grid;gap:7px;justify-items:center;padding:30px 8px;color:#8290a5;font-size:13px}
+#planet-share-sheet .ps-empty strong {font-size:15px;color:#52627c}
+#planet-share-sheet .ps-recipient {display:flex;align-items:center;gap:11px;margin:3px 0 17px}
+#planet-share-sheet .ps-recipient>div {display:grid;gap:3px}
+#planet-share-sheet .ps-recipient small {font-size:12px;color:#7c899b}
+#planet-share-sheet .ps-recipient strong {font:650 16px/1.4 var(--type-label,var(--font))}
+#planet-share-sheet .ps-note-label {display:block;margin-top:18px;margin-bottom:7px;color:#475d7a;font-size:13px}
+#planet-share-sheet .ps-note-label span {margin-left:5px;color:#7d8b9e;font-size:11px}
+#planet-share-sheet #ps-note,#planet-share-sheet .ps-copy-field {box-sizing:border-box;display:block;width:100%;min-height:84px;resize:none;max-height:140px;padding:11px 12px;margin:0;border:1px solid #dce4f0;border-radius:13px;background:#f2f5fa;color:#304967;font:400 14px/1.6 var(--type-text,var(--font));outline:none;box-shadow:none}
+#planet-share-sheet #ps-note:focus,#planet-share-sheet .ps-copy-field:focus {border-color:#8eafdd;background:#f7f9fe;box-shadow:inset 0 0 0 1px #e0e9f7}
+#planet-share-sheet .ps-guide-symbol {display:grid;place-items:center;width:60px;height:60px;margin:20px auto 12px;background:#e8f5ee;border-radius:20px;color:#2b8b5a}
+#planet-share-sheet .ps-guide-symbol svg {width:34px;height:34px}
+#planet-share-sheet .ps-guide-title {margin:0 0 10px;text-align:center;font:650 18px/1.5 var(--type-label,var(--font))}
+#planet-share-sheet .ps-guide-copy {margin:12px 0;color:#66758a;font-size:13px;line-height:1.8}
+#planet-share-sheet .ps-demo-heading {display:flex;align-items:center;gap:7px;margin-bottom:12px;font-size:12px;color:#7b889b}
+#planet-share-sheet .ps-demo-badge {padding:3px 7px;border-radius:6px;background:#e7edf8;color:#53739f;font:650 11px/1.3 var(--type-label,var(--font))}
+#planet-share-sheet .ps-wechat-tabs {display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+#planet-share-sheet .ps-wechat-tabs button {display:flex;align-items:center;justify-content:center;gap:8px;min-height:49px;padding:8px;border:1px solid #e2e8f0;border-radius:13px;background:#f1f4f9;color:#758196;font:650 13px/1.4 var(--type-label,var(--font))}
+#planet-share-sheet .ps-wechat-tabs button[aria-pressed=true] {color:#32845c;background:#e9f5ef;border-color:#b8ddc9;box-shadow:inset 0 0 0 1px #d8eee2}
+#planet-share-sheet .ps-wechat-preview {padding:15px;border:1px solid #e8edf4;border-radius:17px;background:#edf1f6}
+#planet-share-sheet .ps-wechat-preview .ps-work {background:#fff;border-color:#e9edf3;box-shadow:0 4px 10px #1f3b6010}
+#planet-share-sheet .ps-wechat-preview[data-target=timeline] .ps-work {width:min(100%,250px);margin:auto;align-items:flex-start}
+#planet-share-sheet .ps-preview-caption {display:block;margin-top:9px;font-size:10px;text-align:center;color:#8290a4}
+#planet-share-sheet .ps-demo-options {margin-top:10px;border-top:1px solid #e7ecf3;color:#74829a;font-size:12px}
+#planet-share-sheet .ps-demo-options summary {min-height:44px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none}
+#planet-share-sheet .ps-demo-options summary::after {content:"⌄";font-size:16px;line-height:1}
+#planet-share-sheet .ps-demo-options[open] summary::after {transform:rotate(180deg)}
+#planet-share-sheet .ps-demo-options fieldset {display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;border:0}
+#planet-share-sheet .ps-demo-options label {position:relative;flex:1;display:grid;place-items:center;min-height:44px;padding:0;border-radius:11px;background:#eef2f8;border:1px solid #e0e7f1}
+#planet-share-sheet .ps-demo-options input {position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+#planet-share-sheet .ps-demo-options label:has(:checked) {background:#e6eefb;border-color:#9ab9e3;color:#3267a6}
+#planet-share-sheet .ps-demo-options label:has(:focus-visible) {outline:2px solid #6d99ce;outline-offset:2px}
+#planet-share-sheet .ps-real-share {display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;color:#8995a7}
+#planet-share-sheet .ps-real-share button {min-height:44px;padding:6px 8px;border:0;background:transparent;color:#4771a9;font:600 12px/1.5 var(--type-text,var(--font))}
+#planet-share-sheet .ps-sent {display:grid;justify-items:center;text-align:center;padding-top:10px}
+#planet-share-sheet .ps-sent-mark {display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#e7f1fd;color:#3274c7;margin-bottom:9px}
+#planet-share-sheet .ps-sent h3 {font:680 20px/1.5 var(--type-label,var(--font));margin:0}
+#planet-share-sheet .ps-sent>p {font-size:13px;color:#77849a;margin:7px 0 18px}
+#planet-share-sheet .ps-sent .ps-work {width:100%;box-sizing:border-box;text-align:left}
+#planet-share-sheet .ps-sent .ps-local-note {margin-bottom:0}
+#planet-share-sheet button {touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#planet-share-sheet button:active {filter:brightness(.96);transform:scale(.98)}
+#planet-share-sheet button:focus-visible {outline:2px solid #6d99ce;outline-offset:2px}
+.pr-share-trigger {display:grid;place-items:center;width:44px;height:44px;min-height:44px;padding:0;background:#f2f6fd;border:1px solid #e2eaf7;border-radius:50%;color:#3769a7}
+@media (max-width:360px) {
+  #planet-share-sheet .ps-content {padding-inline:14px}
+  #planet-share-sheet .ps-footer,#planet-share-sheet .ps-search-wrap {padding-inline:14px}
+  #planet-share-sheet .ps-recent,#planet-share-sheet .ps-channels {gap:5px}
+  #planet-share-sheet .ps-work {gap:9px;padding:10px}
+  #planet-share-sheet .ps-work-cover {width:56px;height:56px}
+}
+@media (max-height:500px) {
+  #planet-share-sheet .ps-head {min-height:55px;padding-top:9px}
+  #planet-share-sheet .ps-footer {padding-block:8px max(8px,env(safe-area-inset-bottom,0px))}
+  #planet-share-sheet .ps-guide-symbol {margin-top:14px}
+  #planet-share-sheet[data-pane=confirm] .ps-recipient {margin:0 0 10px;gap:9px}
+  #planet-share-sheet[data-pane=confirm] .ps-recipient .avatar {width:34px;height:34px;border-radius:11px;font-size:15px}
+  #planet-share-sheet[data-pane=confirm] .ps-recipient>div {display:flex;align-items:center;gap:7px}
+  #planet-share-sheet[data-pane=confirm] .ps-recipient strong {font-size:15px}
+  #planet-share-sheet[data-pane=confirm] .ps-work {padding:8px;gap:9px}
+  #planet-share-sheet[data-pane=confirm] .ps-work-cover {width:48px;height:48px}
+  #planet-share-sheet[data-pane=confirm] .ps-note-label {margin-top:10px;margin-bottom:5px}
+  #planet-share-sheet[data-pane=confirm] #ps-note {min-height:68px;padding-block:8px}
+  #planet-share-sheet[data-pane=confirm] .ps-local-note {margin-block:6px 2px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #planet-share-sheet[open] {animation:ps-enter 220ms cubic-bezier(.2,.8,.25,1)}
+  #planet-share-sheet[open]::backdrop {animation:ps-dim 220ms ease-out}
+  #planet-share-sheet.ps-closing {animation:ps-exit 160ms ease-in forwards;pointer-events:none}
+  #planet-share-sheet.ps-closing::backdrop {animation:ps-undim 160ms ease-in forwards}
+  #planet-share-sheet button {transition:background-color 120ms ease,transform 120ms ease}
+  @keyframes ps-enter {from {opacity:.5;translate:0 20px}to {opacity:1;translate:0 0}}
+  @keyframes ps-exit {to {opacity:0;translate:0 14px}}
+  @keyframes ps-dim {from {opacity:0}to {opacity:1}}
+  @keyframes ps-undim {to {opacity:0}}
+}
+@media (prefers-reduced-motion:reduce) {
+  #planet-share-sheet,#planet-share-sheet::backdrop,#planet-share-sheet button {animation:none!important;transition:none!important}
+  #planet-share-sheet button:active {transform:none}
+}
+@media (forced-colors:active) {
+  #planet-share-sheet :is(button,input,textarea,.ps-work) {border:1px solid ButtonText}
+  #planet-share-sheet button:focus-visible {outline:2px solid Highlight}
+}

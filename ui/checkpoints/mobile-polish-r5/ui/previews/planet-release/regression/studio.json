@@ -1,0 +1,14 @@
+{
+  "suite": "studio",
+  "script": "verify_studio.py",
+  "html_sha256": "bfecead8024f62e660f80aae244589fb063b3756e1362bce70afbc8dfda23d4b",
+  "status": "passed",
+  "checked_at": "2026-11-23T06:57:09.277880+00:00",
+  "seconds": 5.8,
+  "exit_code": 0,
+  "checks": [
+    "purpose filtering, cancellation, work-specific drafts and daily trial deduplication",
+    "sample-only publication, custom cover, feedback ownership across releases and own-author exclusion",
+    "authorized export reopened, both versions and guidance verified, consent withdrawal and legacy data reload"
+  ]
+}

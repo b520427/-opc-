@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>02 · 当前 UI 可编辑版本 · 2026-11-26</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 48px; background: #e9edf1; color: #1d2734; font-family: "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+    #export-board { width: 1748px; }
+    header { width: 1748px; padding: 36px; margin-bottom: 36px; background: #fff; border-radius: 12px; }
+    header small { font-size: 13px; letter-spacing: 2px; color: #697785; }
+    h1 { font-size: 32px; line-height: 1.5; margin: 12px 0; }
+    header p { font-size: 15px; line-height: 1.8; margin: 6px 0; max-width: 1400px; }
+    #screens { display: grid; grid-template-columns: repeat(4, 413px); gap: 32px; align-items: start; }
+    article { background: #fff; padding: 10px; border-radius: 12px; }
+    article h2 { font-size: 16px; line-height: 24px; margin: 10px 10px 4px; }
+    article p { font-size: 12px; color: #687481; line-height: 20px; margin: 0 10px 12px; min-height: 40px; }
+    .screen { width: 393px; height: 852px; position: relative; overflow: hidden; transform: translateZ(0); background: white; }
+    #status { position: fixed; right: 16px; top: 16px; padding: 10px 16px; background: #16344b; color: white; z-index: 9999; font-size: 14px; border-radius: 8px; }
+    #renderer { position: fixed; left: -500px; top: 0; width: 393px; height: 852px; border: 0; }
+  </style>
+</head>
+<body>
+  <div id="status" data-h2d-ignore>正在准备当前源码页面…</div>
+  <div id="export-board">
+    <header>
+      <small>OPC / 灵感星球 · CURRENT UI</small>
+      <h1>02 · 当前 UI 可编辑版本</h1>
+      <p>2026-11-26 源码构建 · 移动端 393 × 852 · 20 个页面与关键状态。保留当前视觉，不在本次导入中改版。</p>
+      <p>网页文字、形状和 SVG 按层导入；吉祥物、封面与头像保留图片。此页是静态状态集，尚未连线为可点击 Figma 原型。</p>
+      <p>字体来源：正文 Noto Sans SC；品牌标题 Smiley Sans；代码 IBM Plex Mono。组件库联动与字体映射需后续核验。</p>
+    </header>
+    <div id="screens"></div>
+  </div>
+  <iframe id="renderer" title="当前源码隔离渲染器" data-h2d-ignore></iframe>
+  <script src="/import.js"></script>
+</body>
+</html>

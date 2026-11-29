@@ -1,0 +1,99 @@
+{
+  "status": "passed",
+  "checked_at": "2026-11-23T06:56:48.682295+00:00",
+  "checks": [
+    "Trusted touch crossed all five slots. The moving marker followed fractional positions; navigation changed only on release.",
+    "Dragging across the center does not open the chooser. A tap opens it, choosing a work opens the editor, and Back restores the tab.",
+    "Trusted touch cancellation returns the marker to the selected tab without changing the route.",
+    "A second keyboard selection interrupts the moving spring at its current pixel position and lands on the new tab.",
+    "Arrow keys visit all five focus positions, wrap at either edge, and Home/End select the first/last tab.",
+    "Reduced motion lands in the chosen slot immediately with an unstretched marker.",
+    "Keyboard entry focuses the detail heading. Escape restores the exact directory card and its previous scroll position.",
+    "The filter dialog traps Tab/Shift+Tab, supports radio arrows, and Escape discards changes and returns focus to its opener."
+  ],
+  "page_errors": [],
+  "touch_positions": [
+    0.67,
+    1.31,
+    2.08,
+    3.05,
+    3.78
+  ],
+  "center_input": [
+    {
+      "type": "pointerdown",
+      "target": "tab",
+      "ms": 563,
+      "id": 2
+    },
+    {
+      "type": "pointerup",
+      "target": "DIV",
+      "ms": 1509,
+      "id": 2
+    },
+    {
+      "type": "touchend",
+      "target": "tab",
+      "ms": 1509,
+      "id": null
+    },
+    {
+      "type": "pointerdown",
+      "target": "tab",
+      "ms": 1848,
+      "id": 3
+    },
+    {
+      "type": "pointerup",
+      "target": "DIV",
+      "ms": 1918,
+      "id": 3
+    },
+    {
+      "type": "touchend",
+      "target": "tab",
+      "ms": 1918,
+      "id": null
+    },
+    {
+      "type": "pointerdown",
+      "target": "compose-menu",
+      "ms": 2422,
+      "id": 4
+    },
+    {
+      "type": "pointerup",
+      "target": "compose-menu",
+      "ms": 2535,
+      "id": 4
+    },
+    {
+      "type": "click",
+      "target": "compose-menu",
+      "ms": 2550,
+      "id": -1
+    },
+    {
+      "type": "touchend",
+      "target": "compose-menu",
+      "ms": 2535,
+      "id": null
+    }
+  ],
+  "trusted_touch_events": {
+    "pointerdown": 6,
+    "pointermove": 7,
+    "pointerup": 5,
+    "pointercancel": 1
+  },
+  "interrupted_slot": {
+    "before": 2.748081516575169,
+    "after": 2.748081516575169
+  },
+  "restored_card": {
+    "work": "grid",
+    "before_scroll": 522,
+    "after_scroll": 522
+  }
+}

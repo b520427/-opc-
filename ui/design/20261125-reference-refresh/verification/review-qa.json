@@ -1,0 +1,78 @@
+{
+  "scope": "Design review HTML only; no product changes or business regression",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "topics": [
+        "搜索与输入",
+        "分类与筛选",
+        "首页与内容",
+        "论坛与文章",
+        "作品详情",
+        "资料与表单",
+        "消息与分享",
+        "IP 与导航"
+      ],
+      "page_errors": [],
+      "failed_resources": [],
+      "horizontal_overflow": false,
+      "zoom_escape_keyboard": "passed"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "topics": [
+        "搜索与输入",
+        "分类与筛选",
+        "首页与内容",
+        "论坛与文章",
+        "作品详情",
+        "资料与表单",
+        "消息与分享",
+        "IP 与导航"
+      ],
+      "page_errors": [],
+      "failed_resources": [],
+      "horizontal_overflow": false,
+      "zoom_escape_keyboard": "passed"
+    },
+    {
+      "width": 393,
+      "height": 852,
+      "topics": [
+        "搜索与输入",
+        "分类与筛选",
+        "首页与内容",
+        "论坛与文章",
+        "作品详情",
+        "资料与表单",
+        "消息与分享",
+        "IP 与导航"
+      ],
+      "page_errors": [],
+      "failed_resources": [],
+      "horizontal_overflow": false,
+      "zoom_escape_keyboard": "passed"
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "topics": [
+        "搜索与输入",
+        "分类与筛选",
+        "首页与内容",
+        "论坛与文章",
+        "作品详情",
+        "资料与表单",
+        "消息与分享",
+        "IP 与导航"
+      ],
+      "page_errors": [],
+      "failed_resources": [],
+      "horizontal_overflow": false,
+      "zoom_escape_keyboard": "passed"
+    }
+  ],
+  "errors": []
+}

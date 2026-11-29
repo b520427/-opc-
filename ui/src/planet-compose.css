@@ -1,0 +1,111 @@
+.planet-app.compose-open main { overflow-y:hidden }
+
+#planet-compose-sheet {
+  box-sizing:border-box;
+  width:min(100%,480px);
+  max-width:100%;
+  inset:auto 0 0;
+  height:fit-content;
+  max-height:calc(100vh - max(12px,env(safe-area-inset-top,0px)));
+  max-height:calc(100dvh - max(12px,env(safe-area-inset-top,0px)));
+  margin:auto auto 0;
+  padding:0 max(14px,env(safe-area-inset-right,0px)) max(30px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));
+  overflow:auto;
+  overscroll-behavior:contain;
+  color:#183562;
+  background:linear-gradient(155deg,#fdfdff,#f5f7ff 58%,#f9faff);
+  border:1px solid #f9fbff;
+  border-bottom:0;
+  border-radius:24px 24px 0 0;
+  box-shadow:0 -7px 25px #34456f17;
+}
+#planet-compose-sheet::backdrop { background:rgb(35 48 76 / 37%); opacity:1 }
+.planet-compose-head {
+  position:relative;
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 44px;
+  align-items:center;
+  min-height:59px;
+  padding-top:7px;
+  touch-action:none;
+}
+.planet-compose-head::before {
+  content:"";
+  position:absolute;
+  top:7px;
+  left:50%;
+  width:32px;
+  height:4px;
+  border-radius:4px;
+  background:#d5dcef;
+  transform:translateX(-50%);
+}
+#planet-compose-title {
+  grid-column:2;
+  margin:0;
+  text-align:center;
+  font-size:19px;
+  font-weight:730;
+  line-height:1.35;
+  outline:none;
+}
+.planet-compose-cancel {
+  grid-column:3;
+  display:grid;
+  place-items:center;
+  justify-self:end;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:transparent;
+  color:#2867c8;
+}
+.planet-compose-cancel svg {
+  box-sizing:content-box;
+  width:15px;
+  height:15px;
+  padding:5px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 2px 5px #8fa7dd55,inset 0 0 0 1px #eef2fd;
+}
+.planet-compose-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+.planet-compose-choices button {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-width:0;
+  min-height:clamp(74px,21vw,92px);
+  gap:3px;
+  padding:5px;
+  color:#23447c;
+  background:linear-gradient(125deg,#f4f7ff,#eaf0fd 72%,#edf2ff);
+  border:1px solid #fff;
+  border-radius:16px;
+  box-shadow:0 3px 8px #8ba9df40,inset 0 0 4px 1px #ffffffcf;
+}
+.planet-compose-choices .planet-compose-art {
+  flex:0 1 auto;
+  width:clamp(48px,17vw,74px);
+  height:clamp(53px,18vw,80px);
+  min-width:0;
+  margin-inline-end:2px;
+  object-fit:contain;
+}
+.planet-compose-choices strong { font-size:clamp(13px,3.85vw,16px); line-height:1.4; font-weight:680; white-space:nowrap }
+.planet-compose-choices .jz-ic { flex:none; width:10px; color:#7d9dcc; stroke-width:2 }
+@media (max-height:430px) {
+  #planet-compose-sheet { padding-bottom:max(12px,env(safe-area-inset-bottom,0px)) }
+  .planet-compose-head { min-height:48px; padding-top:4px }
+  .planet-compose-head::before { top:4px }
+  .planet-compose-choices button { min-height:62px }
+  .planet-compose-choices .planet-compose-art { max-height:52px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  #planet-compose-sheet { transform:translateY(var(--compose-drag-y,0px)); transition:transform .19s cubic-bezier(.18,.7,.25,1) }
+  #planet-compose-sheet.compose-dragging { transition:none }
+  #planet-compose-sheet[open] { animation:planet-compose-enter .18s cubic-bezier(.2,.8,.25,1) }
+  #planet-compose-sheet[open]::backdrop { animation:planet-compose-dim .15s ease-out }
+  @keyframes planet-compose-enter { from { translate:0 16px; opacity:.4 } }
+  @keyframes planet-compose-dim { from { opacity:0 } }
+}

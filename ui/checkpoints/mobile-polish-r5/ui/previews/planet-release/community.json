@@ -1,0 +1,41 @@
+{
+  "verifiedAt": "2026-11-23T06:56:48.503545+00:00",
+  "runs": [
+    {
+      "width": 390,
+      "height": 844,
+      "passed": true,
+      "pageErrors": [],
+      "screens": [
+        "mine",
+        "forum",
+        "thread",
+        "forum-activity",
+        "forum-messages",
+        "newpost",
+        "photo",
+        "publish",
+        "edit-work",
+        "mine-liked",
+        "mine-saved",
+        "mine-recent"
+      ]
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "passed": true,
+      "pageErrors": [],
+      "screens": []
+    }
+  ],
+  "checks": [
+    "forum categories / activity / local DMs",
+    "draft image open / delete / preservation",
+    "article submit / like / reply",
+    "original image proportions",
+    "publish / edit / cover upload",
+    "per-work likes, bookmarks and chronological trial history",
+    "no horizontal overflow"
+  ]
+}

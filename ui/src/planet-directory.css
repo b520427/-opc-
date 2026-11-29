@@ -1,0 +1,213 @@
+#jz-pocket-062.planet-app[data-page="discover"] main {
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.planet-directory {
+  --dir-ink: #172f5d;
+  --dir-quiet: #53678a;
+  --dir-border: #ffffffd9;
+  --dir-selection: linear-gradient(145deg, #39bbfa, #287be9);
+  min-height: 100%;
+  padding: max(9px, env(safe-area-inset-top)) clamp(12px, 3.5cqw, 18px) 20px;
+  color: var(--dir-ink);
+  background:
+    radial-gradient(ellipse 62% 170px at 76% 0, #a8d7ff99, transparent 100%),
+    radial-gradient(ellipse 70% 158px at 18% 14px, #daeaff, transparent 100%);
+}
+
+.planet-directory .dir-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 0;
+}
+
+.planet-directory .planet-search {
+  z-index: 1;
+  margin: 0;
+  min-height: 44px;
+  height: 44px;
+  min-width: 0;
+  color: var(--dir-quiet);
+  box-shadow: 0 4px 15px #7294c918;
+}
+
+.planet-directory .dir-types,
+.planet-directory .dir-sort {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--dir-border);
+  border-radius: 999px;
+  background: #ffffffbf;
+}
+
+.planet-directory .dir-types {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin-block: 15px 7px;
+}
+
+.planet-directory .dir-types::-webkit-scrollbar { display: none; }
+
+.planet-directory .dir-pill,
+.planet-directory .dir-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 39px;
+  flex-shrink: 0;
+  padding: 0 clamp(8px, 2.5cqw, 13px);
+  border-radius: 999px;
+  color: var(--dir-quiet);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.planet-directory .dir-pill[aria-pressed=true] {
+  color: #fff;
+  background: var(--dir-selection);
+  box-shadow: inset 0 1px 2px #ffffff75, 0 2px 5px #388aea42;
+}
+
+.planet-directory .dir-sort-row,
+.planet-directory .dir-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.planet-directory .dir-filter {
+  min-height: 40px;
+  border: 1px solid var(--dir-border);
+  background: #ffffffcb;
+}
+
+.planet-directory .dir-meta {
+  min-height: 35px;
+  padding: 0;
+  margin: 0 1px 6px;
+  flex-wrap: wrap;
+  color: var(--dir-quiet);
+  font-size: 12px;
+}
+
+.planet-directory .dir-meta > span { margin-inline-start: auto; }
+.planet-directory .dir-period { display: flex; gap: 4px; }
+.planet-directory .dir-period-button {
+  min-height: 34px;
+  padding: 0 5px;
+  color: var(--dir-quiet);
+  font-size: 12px;
+}
+.planet-directory .dir-period-button[aria-pressed=true] {
+  color: #155caa;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+.planet-directory .dir-summary {
+  margin: 0 2px 10px;
+  overflow-wrap: anywhere;
+  color: var(--dir-quiet);
+  font-size: 13px;
+}
+
+.planet-directory .dir-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(9px, 2.8cqw, 14px);
+}
+
+.planet-directory .dir-card {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: start;
+  border: 1px solid var(--dir-border);
+  border-radius: clamp(12px, 3.7cqw, 17px);
+  background: #fffefef2;
+  box-shadow: 0 3px 14px #5e7db510;
+}
+
+.planet-directory .dir-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.53;
+  overflow: hidden;
+  background: #e2eeff;
+}
+
+.planet-directory .dir-cover > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.planet-directory .dir-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+  padding: clamp(8px, 2.4cqw, 12px);
+}
+
+.planet-directory .piece-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+  color: var(--dir-ink);
+  font-size: clamp(15px, 4.3cqw, 20px);
+  line-height: 1.35;
+  letter-spacing: 0;
+  font-weight: 740;
+}
+
+.planet-directory .dir-credit,
+.planet-directory .dir-stat {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--dir-quiet);
+  font-size: 12px;
+}
+.planet-directory .dir-credit { margin-block-start: auto; }
+.planet-directory .dir-author {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.planet-directory .dir-stat {
+  flex-shrink: 0;
+  gap: 2px;
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.planet-directory .dir-empty {
+  margin-block: 8px;
+  padding: 36px 14px;
+  border-radius: 18px;
+  background: #ffffffbf;
+}
+.planet-directory .dir-empty h2 { font-size: 18px; }

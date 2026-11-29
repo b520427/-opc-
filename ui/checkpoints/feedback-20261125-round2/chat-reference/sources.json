@@ -1,0 +1,17 @@
+{
+  "微信": {
+    "页面": "https://apps.apple.com/cn/app/微信/id414478124",
+    "原图": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/15/76/a7/1576a71e-6ec8-92af-6ec6-a715e78a0ca3/021c1617-8529-4b9e-8951-cbb57d3ef5ab_2_U7fa4_U804a_ios_1242_U00d72208.png/392x696bb.png",
+    "取舍": "依据腾讯发布的群聊示意图，采用居中标题、安静底色、左右气泡、与聊天记录分隔的底栏。"
+  },
+  "微博": {
+    "页面": "https://kefu.weibo.com/faqdetail?id=21617",
+    "原图": "https://cs.s.weibo.com/knowledge/atts/bb62d03ac7947c18aacfd30397829de1.png",
+    "取舍": "据客服图提取分隔行和次要时间的信息密度；未加入具体产品的关注和投诉入口。"
+  },
+  "抖音": {
+    "页面": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/open-capacity/operation/operating-workbench",
+    "原图": "https://p9-arcosite.byteimg.com/tos-cn-i-goo7wpa0wc/5f1f67e49bce480e8bf34a3c983dc5ce~tplv-goo7wpa0wc-quality:q75.image",
+    "取舍": "昵称与认证图形紧邻，校园角色仍使用本站小盾。"
+  }
+}

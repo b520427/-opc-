@@ -1,0 +1,28 @@
+{
+  "batch": "compose-icons-v1",
+  "selected": 2,
+  "reason": "第二稿缩到 36 和 44 像素时，山形照片框与纸页笔尖的轮廓仍容易区分；保留小龙探头和纸面白色，单独提取透明资源。",
+  "candidates": [
+    {
+      "candidate": 1,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "ded4196142b98eaf5d407270df5a1008b7315e50a1ff676466d8dd83f6b3a5a0"
+    },
+    {
+      "candidate": 2,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "9567caed5dad4778f2e07ada3f9b96821ebb54c269fd692cfcc1a8b8768400df"
+    },
+    {
+      "candidate": 3,
+      "width": 2160,
+      "height": 3840,
+      "mode": "RGB",
+      "sha256": "61ecc580e43f5488bdb23f3dd37be99fe5830d496f75b9041ac059cffe8bb199"
+    }
+  ]
+}
