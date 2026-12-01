@@ -74,25 +74,139 @@
 #jz-pocket-062.planet-app .ux-empty-actions .secondary {background:#fff;border:1px solid #dfe6ee;color:#2169b9}
 
 /* The directory uses the same browsing vocabulary, not another pill system. */
-#jz-pocket-062.planet-app .planet-directory {background:none;color:#202e3e;--dir-quiet:#52647a;--dir-ink:#202e3e}
-#jz-pocket-062.planet-app[data-page=discover] main {background:#f6f8fb}
-#jz-pocket-062.planet-app .planet-directory .planet-search {border:1px solid #dfe6ee;border-radius:12px;background:#fff;box-shadow:none}
-#jz-pocket-062.planet-app .planet-directory .planet-notification::before {background:#fff;border-color:#dfe6ee;box-shadow:none}
-#jz-pocket-062.planet-app .planet-directory .dir-types {border:0;border-bottom:1px solid #dfe6ee;border-radius:0;background:none;gap:14px;margin-block:8px 2px;padding:0 26px 0 0;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%)}
-#jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill {position:relative;padding:0 2px;border-radius:0;min-width:44px;min-height:44px;font-size:14px;font-weight:400}
+#jz-pocket-062.planet-app[data-page=discover] main {background:#f5f8fc}
+#jz-pocket-062.planet-app .planet-directory {
+  padding:max(10px,env(safe-area-inset-top)) 16px 22px;
+  color:#152946;
+  --dir-quiet:#586d87;
+  --dir-ink:#152946;
+  background-color:#f5f8fc;
+  background-image:var(--planet-bg-aura);
+  background-repeat:no-repeat;
+  background-position:top center;
+  background-size:100% 210px;
+}
+#jz-pocket-062.planet-app .planet-directory .planet-search {
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  box-shadow:0 4px 14px rgba(32,74,132,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter:blur(10px);
+}
+#jz-pocket-062.planet-app .planet-directory .planet-notification::before {
+  background:rgba(255,255,255,.92);
+  border-color:rgba(255,255,255,.9);
+  box-shadow:0 4px 14px rgba(32,74,132,.07);
+}
+#jz-pocket-062.planet-app .planet-directory .dir-types {
+  border:0;
+  border-bottom:1px solid rgba(196,213,234,.55);
+  border-radius:0;
+  background:none;
+  gap:16px;
+  margin-block:8px 4px;
+  padding:0 26px 0 2px;
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);
+}
+#jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill {
+  position:relative;
+  padding:0 2px;
+  border-radius:0;
+  min-width:44px;
+  min-height:42px;
+  font-size:14.5px;
+  font-weight:500;
+  color:#586d87;
+}
 #jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill svg {display:none}
-#jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill[aria-pressed=true] {background:none;color:#2169b9;box-shadow:none;font-weight:600}
-#jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill[aria-pressed=true]::after {content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:currentColor}
-#jz-pocket-062.planet-app .planet-directory .dir-sort {border:0;background:none;padding:0;gap:4px}
-#jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill {min-height:44px;font-size:13px;font-weight:400;border-radius:8px}
+#jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill[aria-pressed=true] {background:none;color:#152946;box-shadow:none;font-weight:700}
+#jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill[aria-pressed=true]::after {content:'';position:absolute;bottom:0;left:50%;width:20px;height:3px;transform:translateX(-50%);border-radius:999px;background:#1e73e8}
+#jz-pocket-062.planet-app .planet-directory .dir-sort-row {margin-top:4px}
+#jz-pocket-062.planet-app .planet-directory .dir-sort {
+  border:1px solid rgba(203,218,236,.5);
+  background:rgba(255,255,255,.78);
+  padding:2px;
+  gap:2px;
+  border-radius:11px;
+}
+#jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill {
+  min-height:36px;
+  padding:0 11px;
+  font-size:13px;
+  font-weight:500;
+  border-radius:8px;
+  color:#586d87;
+}
 #jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill svg {display:none}
-#jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill[aria-pressed=true] {color:#2169b9;background:#eaf1f9;box-shadow:none;font-weight:600}
-#jz-pocket-062.planet-app .planet-directory .dir-filter {min-height:44px;padding:0 10px;border:0;background:none;border-radius:8px;font-size:13px;font-weight:500;color:#41556e;gap:5px}
-#jz-pocket-062.planet-app .planet-directory .dir-filter.is-active {color:#2169b9;background:#eaf1f9;font-weight:600}
-#jz-pocket-062.planet-app .planet-directory .dir-meta {margin:0 1px 4px}
-#jz-pocket-062.planet-app .planet-directory .dir-period-button {min-height:44px}
-#jz-pocket-062.planet-app .planet-directory .dir-card {box-shadow:none;border-color:#e3e9f1;border-radius:14px}
-#jz-pocket-062.planet-app .planet-directory .piece-title {font-size:16px;font-weight:600;line-height:1.45}
+#jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill[aria-pressed=true] {
+  color:#1a67d2;
+  background:#eaf3ff;
+  box-shadow:0 1px 3px rgba(30,115,232,.12);
+  font-weight:650;
+}
+#jz-pocket-062.planet-app .planet-directory .dir-filter {
+  min-height:40px;
+  padding:0 12px;
+  border:1px solid rgba(203,218,236,.6);
+  background:rgba(255,255,255,.84);
+  border-radius:11px;
+  font-size:13px;
+  font-weight:550;
+  color:#3b516b;
+  gap:5px;
+}
+#jz-pocket-062.planet-app .planet-directory .dir-filter.is-active {color:#1a67d2;background:#eaf3ff;border-color:#bdd8fb;font-weight:650}
+#jz-pocket-062.planet-app .planet-directory .dir-meta {min-height:30px;margin:2px 2px 8px;font-size:12px;color:#6c7f98}
+#jz-pocket-062.planet-app .planet-directory .dir-period {gap:8px}
+#jz-pocket-062.planet-app .planet-directory .dir-period-button {min-height:32px;padding:0 4px;font-size:12px;color:#6c7f98}
+#jz-pocket-062.planet-app .planet-directory .dir-period-button[aria-pressed=true] {color:#1a67d2;text-decoration:none;font-weight:650}
+#jz-pocket-062.planet-app .planet-directory .dir-grid {gap:11px}
+#jz-pocket-062.planet-app .planet-directory .dir-card {
+  background:#fff;
+  border:1px solid rgba(203,218,236,.52);
+  border-radius:16px;
+  box-shadow:0 2px 10px rgba(24,58,106,.045),0 1px 2px rgba(24,58,106,.025);
+}
+#jz-pocket-062.planet-app .planet-directory .dir-cover {position:relative;aspect-ratio:1.5;background:#e6f0fb}
+#jz-pocket-062.planet-app .planet-directory .dir-type-tag {
+  position:absolute;
+  top:8px;
+  left:8px;
+  padding:2.5px 8px;
+  border-radius:999px;
+  background:rgba(21,41,70,.56);
+  color:#fff;
+  font-size:10.5px;
+  font-weight:600;
+  letter-spacing:.01em;
+  backdrop-filter:blur(8px);
+  pointer-events:none;
+}
+#jz-pocket-062.planet-app .planet-directory .dir-card-body {gap:4px;padding:10px 11px 11px}
+#jz-pocket-062.planet-app .planet-directory .piece-title {font-size:15px;font-weight:680;line-height:1.38;color:#152946}
+#jz-pocket-062.planet-app .planet-directory .dir-short {
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:1;
+  overflow:hidden;
+  color:#60748e;
+  font-size:12px;
+  line-height:1.45;
+  margin-bottom:4px;
+}
+#jz-pocket-062.planet-app .planet-directory .dir-credit {gap:5px;color:#5a708c;font-size:11.5px}
+#jz-pocket-062.planet-app .planet-directory .dir-stat {color:#3668a8;font-weight:600}
+#jz-pocket-062.planet-app .planet-directory .dir-empty {
+  margin-block:12px;
+  padding:32px 18px 28px;
+  border:1px solid rgba(203,218,236,.52);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(24,58,106,.04);
+}
+#jz-pocket-062.planet-app .planet-directory .dir-empty-art {display:block;width:132px;height:152px;margin:0 auto 10px}
+#jz-pocket-062.planet-app .planet-directory .dir-empty-art img {width:100%;height:100%;object-fit:contain}
 #jz-pocket-062.planet-app :is(.pr-search,.planet-directory) button {cursor:pointer;transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease}
 #jz-pocket-062.planet-app :is(.pr-search,.planet-directory) button:active {background-color:#edf3fa}
 @media (hover:hover) {

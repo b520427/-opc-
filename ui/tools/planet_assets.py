@@ -11,7 +11,9 @@ from PIL import Image, ImageOps
 ASSET_NAMES = ("hero", "discussion", "campus-ai", "image-studio", "focus-timer", "loader", "scribe", "reader","folder","lookup")
 ASSET_DIR = Path(__file__).resolve().parents[1] / "assets" / "planet" / "generated"
 COMPOSE_ASSETS = {"compose-work":"work.webp", "compose-article":"article.webp"}
-POSES = ("guide","wave","listen","cheer","login-welcome")
+POSES = ("guide","wave","listen","cheer","login-welcome","empty-works","mine-companion","empty-search")
+BACKGROUNDS = ("mine-banner","page-aura")
+ICONS3D = ("mentors","cert","inbox","liked","saved","recent","what","who","gain")
 AVATARS = tuple(f"avatar-{index}" for index in range(1, 7))
 
 
@@ -22,6 +24,8 @@ def load_embedded_assets(directory):
     paths = {name: directory / f"{name}.webp" for name in ASSET_NAMES}
     paths.update({name: directory.parent / "compose" / file for name,file in COMPOSE_ASSETS.items()})
     paths.update({'pose-'+pose: directory.parent / 'poses' / (pose+'.webp') for pose in POSES})
+    paths.update({'bg-'+name: directory.parent / 'backgrounds' / (name+'.webp') for name in BACKGROUNDS})
+    paths.update({'icon3d-'+name: directory.parent / 'icons3d' / (name+'.webp') for name in ICONS3D})
     paths.update({name: directory.parent / 'avatars' / f'{name}.webp' for name in AVATARS})
     for name, path in paths.items():
         try:

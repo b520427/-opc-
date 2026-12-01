@@ -1,5 +1,14 @@
 /* Reference-driven homepage. Interactive content stays in the existing app router. */
 const planetAssets = JSON.parse(document.getElementById('planet-assets-data')?.textContent || '{}');
+if (typeof root !== 'undefined' && root) {
+  if (typeof planetAssets['bg-page-aura'] === 'string') root.style.setProperty('--planet-bg-aura', `url("${planetAssets['bg-page-aura']}")`);
+  if (typeof planetAssets['bg-mine-banner'] === 'string') root.style.setProperty('--planet-bg-mine', `url("${planetAssets['bg-mine-banner']}")`);
+}
+function planetIcon3d(name, size=34, cls='') {
+  const source = typeof planetAssets['icon3d-' + name] === 'string' ? planetAssets['icon3d-' + name] : '';
+  if (!source) return '';
+  return `<img class="planet-icon3d${cls ? ' ' + e(cls) : ''}" src="${e(source)}" width="${size}" height="${size}" alt="" aria-hidden="true" decoding="async">`;
+}
 function planetAsset(key, label='', cls='', priority=false) {
   const source = typeof planetAssets[key] === 'string' ? planetAssets[key] : '';
   if (!source) return `<span class="planet-art planet-art-empty ${e(cls)}" role="img" aria-label="${e(label ? label+'，素材待补' : '素材待补')}"><small>素材待补</small></span>`;

@@ -68,15 +68,34 @@ detail = function readingDetail(p) {
   const author = getA(p.author);
   const stats = usage(p, 7);
   const comments = [...(mineReviews[p.id] ? [mineReviews[p.id]] : []), ...(reviews[p.id] || [])];
+  const usersText = stats.users >= 10000 ? `${Number((stats.users / 10000).toFixed(1))}万` : stats.users.toLocaleString('zh-CN');
+  const ratingVal = mean(p);
+  const hasRating = ratingVal && ratingVal !== '暂无评分';
+  const deliveryLabel = p.delivery === 'android' ? '安卓应用' : p.url ? '网页直达' : '在线样例';
+  const secondStat = stats.repeat > 0
+    ? readingMetric('book', '跨日复用', stats.repeat, '人')
+    : `<div class="pr-stat"><dt>当前版本</dt><dd>v${e(versionOf(p))}</dd></div>`;
+  const thirdStat = hasRating
+    ? readingMetric('star', '作品评分', ratingVal.replace(' 分', ''), '分')
+    : `<div class="pr-stat"><dt>体验方式</dt><dd>${e(deliveryLabel)}</dd></div>`;
+  const ioPreview = (p.sample || p.expected) ? `<div class="ux-io-preview">
+    ${p.sample ? `<div class="ux-io-row"><span class="ux-io-tag">输入示例</span><p>${e(p.sample)}</p></div>` : ''}
+    ${p.expected ? `<div class="ux-io-row is-out"><span class="ux-io-tag">输出效果</span><p>${e(p.expected)}</p></div>` : ''}
+  </div>` : '';
   return `<div class="pr-page pr-detail">
     ${readingHeader('作品详情', `<button type="button" id="pr-share-work" class="pr-share-trigger" data-work-share="${e(p.id)}" aria-label="分享作品" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5.5 19.5 12 13 18.5V14c-4.4 0-7.3 1.8-9 4 0-6.1 3.7-9 9-9z"/></svg></button>`)}
     <div class="pr-detail-hero"><div class="pr-detail-cover">${cover(p, true)}</div>${readingMascot('reader')}
-      <section class="detailtitle pr-card"><small class="pr-meta">${e(p.type)}<span>·</span><time>${e(p.date.replaceAll('-', '.'))}</time></small>
+      <section class="detailtitle pr-card"><small class="pr-meta"><span class="ux-type-badge">${e(p.type)}</span><time>${e(p.date.replaceAll('-', '.'))}</time></small>
         <h2>${e(p.title)}</h2><p>${e(p.short)}</p>
         <div class="pr-author">${planetAvatar(p.author, 25)}<strong>${e(author.name)}</strong>${badge(p.author)}<span>${e(p.college)}</span></div>
       </section></div>
-    <dl class="stats pr-stats pr-card">${readingMetric('users', '近 7 天试用', stats.users, '人')}${readingMetric('book', '跨日复用', stats.repeat, '人')}${readingMetric('star', '评分', mean(p).replace(' 分',''))}</dl>
-    <section class="pr-card"><header><h3>作品介绍</h3></header><p class="pr-copy">${e(p.desc)}</p></section>
+    <dl class="stats pr-stats pr-card"><div class="pr-stat"><dt>近 7 天试用</dt><dd>${e(usersText)}<small>人</small></dd></div>${secondStat}${thirdStat}</dl>
+    <section class="ux-trio" aria-label="快速了解作品">
+      <div class="ux-trio-item">${planetIcon3d('what', 30)}<strong>是什么</strong><span>${e(p.type)} · v${e(versionOf(p))}</span></div>
+      <div class="ux-trio-item">${planetIcon3d('who', 30)}<strong>适用场景</strong><span>${e(p.task || p.college)}</span></div>
+      <div class="ux-trio-item">${planetIcon3d('gain', 30)}<strong>怎么用</strong><span>${e(deliveryLabel)}</span></div>
+    </section>
+    <section class="pr-card"><header><h3>作品介绍</h3></header><p class="pr-copy">${e(p.desc)}</p>${ioPreview}</section>
     <div class="detail-tools pr-actions">${saveButton(p)}${likeButton(p.id)}${copyButton('brief', '复制简介', p.id)}${btn('quote', '引用到论坛', 'forum', p.id, 'secondary')}
       ${p.author === 'me' ? btn('edit-work', '编辑作品', 'edit', p.id, 'secondary') : ''}</div>
     <nav class="pr-card pr-jumps" aria-label="作品内容">${readingJump('pr-dossier','试用档案','file')}${readingJump('pr-releases','版本记录','book')}${readingJump('pr-feedback','试用反馈','chat')}${readingJump('pr-comments','评分与评论','star')}</nav>

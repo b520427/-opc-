@@ -83,9 +83,11 @@ forumView = function planetCommunity(route) {
   for (const link of content.querySelectorAll('.social-card .quoted')) {
     const work = getP(link.dataset.id);
     if (work) {
-      link.querySelector('svg')?.remove();
-      link.insertAdjacentHTML('afterbegin', `<span class="com-ref-art">${cover(work)}</span>`);
+      link.innerHTML = `<span class="com-ref-art">${cover(work)}</span><span class="com-ref-copy"><strong class="grow">${e(work.title)}</strong><small>${e(work.type)} · ${e(work.short)}</small></span>${ic('chevron', 16)}`;
     }
+  }
+  for (const tag of content.querySelectorAll('.social-by .topic-tag')) {
+    tag.dataset.kind = tag.textContent.trim();
   }
   if (route.page === 'forum') {
     const mast = content.querySelector('.section-mast');
@@ -98,10 +100,6 @@ forumView = function planetCommunity(route) {
     compose.setAttribute('aria-label', '发文章');
     compose.setAttribute('title', '发文章');
     compose.innerHTML = ic('ink', 20);
-    const tabIcons = {community:'forum', messages:'tray', activity:'bell'};
-    tabs.querySelectorAll('button').forEach(button => {
-      button.insertAdjacentHTML('afterbegin', ic(tabIcons[button.dataset.id], 16));
-    });
     if(forumTab==='community'){
       const first=content.querySelector('.timeline-post');
       if(first){
@@ -128,20 +126,24 @@ forumView = function planetCommunity(route) {
 };
 
 mine = function planetMine() {
+  const certStatus = authStates.student || authStates.school || authStates.company ? '审核中' : '去认证';
   const shortcuts = [
-    ['mentors', '导师候选夹', 'folder', `${candidates.size} 件`],
-    ['certs', '身份认证', 'seal', ''],
-    ['inbox', '我的私信', 'tray', `${Object.keys(threads).length} 个会话`]
+    ['mentors', '导师候选夹', 'mentors', `${candidates.size} 件`],
+    ['certs', '身份认证', 'cert', certStatus],
+    ['inbox', '我的私信', 'inbox', `${Object.keys(threads).length} 会话`]
   ];
   const shelf = communityFragment(profileShelf());
-  const symbols = {works:'folder', articles:'file', drafts:'edit', liked:'heart', saved:'bookmark', recent:'clock'};
+  const historyIcons = {liked:'liked', saved:'saved', recent:'recent'};
   for (const tab of shelf.content.querySelectorAll('[data-act="desk-mode"]')) {
-    tab.insertAdjacentHTML('afterbegin', ic(symbols[tab.dataset.id], 15));
+    const id = tab.dataset.id;
+    if (historyIcons[id]) tab.insertAdjacentHTML('afterbegin', planetIcon3d(historyIcons[id], 22, 'com-hist-ic'));
   }
   const empty = shelf.content.querySelector('.empty');
   if (empty) {
-    const shelfIcon=empty.querySelector('svg');
-    if(shelfIcon)shelfIcon.setAttribute('aria-hidden','true');
+    const shelfIcon = empty.querySelector('svg');
+    if (shelfIcon) shelfIcon.remove();
+    const artKey = ['liked','saved','recent'].includes(deskMode) ? 'pose-empty-search' : 'pose-empty-works';
+    empty.insertAdjacentHTML('afterbegin', `<div class="com-mine-empty-art" aria-hidden="true">${planetAsset(artKey, '', '', true)}</div>`);
   }
   return `<div class="com-page com-mine" data-shelf="${e(deskMode)}">
     <header class="com-mine-head"><h1 class="visually">个人中心</h1></header>
@@ -150,11 +152,11 @@ mine = function planetMine() {
       ${avatar('me')}<div class="com-identity"><h2>${e(me.name)} ${badge('me')}</h2>
         <p>${e(me.school)}</p>${me.bio ? `<p class="com-bio">${e(me.bio)}</p>` : ''}
         ${btn('profile','编辑资料','edit','','secondary')}</div>
-      ${communityMascot('folder', 'com-profile-dragon')}
+      ${communityMascot('pose-mine-companion', 'com-profile-dragon')}
     </section>
     <div class="com-shortcuts profile-shortcuts">${shortcuts.map(([action,label,icon,count]) => `
       <button type="button" data-act="${action}" aria-label="${e(count ? `${label}，${count}` : label)}">
-        ${ic(icon,21)}<span>${label}</span></button>`).join('')}</div>
+        <span class="com-sc-art" aria-hidden="true">${planetIcon3d(icon, 36)}</span><strong>${label}</strong><small>${e(count)}</small></button>`).join('')}</div>
     ${shelf.innerHTML}
   </div>`;
 };

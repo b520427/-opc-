@@ -752,3 +752,477 @@
   .planet-app .com-publish .filterrow {grid-template-columns:1fr}
   .content-history-tab {font-size:11px}
 }
+
+/* Batch 2 cohesive flagship surfaces: atmospheric top aura, native-transparent 3D icons & editorial rhythm. */
+#jz-pocket-062.planet-app .com-page.com-mine,
+#jz-pocket-062.planet-app .com-page.com-forum {
+  --com-text:#152946;
+  --com-note:#5a708c;
+  --com-line:rgba(203,218,236,.55);
+  --com-card:#fff;
+  --com-blue:linear-gradient(135deg,#2d9bf8,#1c6fe3);
+  background-color:#f5f8fc;
+  background-image:var(--planet-bg-aura);
+  background-repeat:no-repeat;
+  background-position:top center;
+  background-size:100% 220px;
+}
+
+/* Mine page */
+#jz-pocket-062.planet-app .com-mine {
+  padding:max(12px,env(safe-area-inset-top)) 16px 24px;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile {
+  min-height:136px;
+  padding:18px 124px 18px 16px;
+  gap:13px;
+  border:1px solid rgba(255,255,255,.94);
+  border-radius:22px;
+  background-color:#e8f3ff;
+  background-image:var(--planet-bg-mine);
+  background-size:cover;
+  background-position:right center;
+  box-shadow:0 6px 22px rgba(28,69,128,.08),0 1px 3px rgba(28,69,128,.04);
+}
+#jz-pocket-062.planet-app .com-mine .com-profile::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-2;
+  background:linear-gradient(96deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.52) 52%,rgba(255,255,255,.04) 100%);
+  pointer-events:none;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile > .avatar {
+  width:56px;
+  height:56px;
+  border:2.5px solid #fff;
+  background:linear-gradient(135deg,#2d9bf8,#1c6fe3);
+  box-shadow:0 4px 12px rgba(28,111,227,.24);
+  font-size:22px;
+  font-weight:700;
+}
+#jz-pocket-062.planet-app .com-mine .com-identity h2 {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:20px;
+  font-weight:740;
+  color:#152946;
+  line-height:1.25;
+}
+#jz-pocket-062.planet-app .com-mine .com-identity p {
+  margin-top:3px;
+  color:#4f6684;
+  font-size:12.5px;
+  line-height:1.45;
+}
+#jz-pocket-062.planet-app .com-mine .com-identity .secondary {
+  min-height:34px;
+  margin-top:10px;
+  padding:4px 12px;
+  gap:5px;
+  border:1px solid rgba(190,214,244,.88);
+  border-radius:999px;
+  background:rgba(255,255,255,.86);
+  color:#1b66cf;
+  font-size:12px;
+  font-weight:620;
+  backdrop-filter:blur(8px);
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-settings {
+  top:10px;
+  right:10px;
+  width:40px;
+  height:40px;
+  min-width:40px;
+  min-height:40px;
+  border:1px solid rgba(255,255,255,.92);
+  background:rgba(255,255,255,.82);
+  color:#2b5380;
+  backdrop-filter:blur(8px);
+  box-shadow:0 3px 10px rgba(28,69,128,.08);
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-dragon {
+  top:auto;
+  bottom:-6px;
+  right:16px;
+  left:auto;
+  width:96px;
+  height:104px;
+  z-index:0;
+  filter:drop-shadow(0 6px 10px rgba(28,69,128,.12));
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  padding:12px 8px 11px;
+  margin-top:12px;
+  border:1px solid rgba(203,218,236,.55);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(24,58,106,.04),0 1px 2px rgba(24,58,106,.025);
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts button {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:3px;
+  min-height:78px;
+  padding:6px 4px;
+  border-radius:14px;
+  background:transparent;
+  color:#152946;
+  transition:background-color 160ms ease,transform 160ms ease;
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts button:active {
+  background:#f1f7ff;
+  transform:scale(.97);
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts .com-sc-art {
+  display:grid;
+  place-items:center;
+  width:42px;
+  height:42px;
+  margin-bottom:2px;
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts .planet-icon3d {
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  filter:drop-shadow(0 3px 6px rgba(28,69,128,.12));
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts strong {
+  font-size:13px;
+  font-weight:640;
+  color:#152946;
+  line-height:1.3;
+}
+#jz-pocket-062.planet-app .com-mine .com-shortcuts small {
+  font-size:11px;
+  font-weight:500;
+  color:#6c809a;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf {
+  margin-top:12px;
+  padding:16px 14px 18px;
+  border:1px solid rgba(203,218,236,.55);
+  border-radius:20px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(24,58,106,.04),0 1px 2px rgba(24,58,106,.025);
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf > h2 {
+  font-size:17px;
+  font-weight:700;
+  color:#152946;
+  letter-spacing:-.01em;
+}
+#jz-pocket-062.planet-app .com-mine .desk-tabs {
+  margin-top:6px;
+  margin-bottom:10px;
+  border-bottom:1px solid #eaf0f8;
+}
+#jz-pocket-062.planet-app .com-mine .desk-tabs .tab {
+  min-height:44px;
+  font-size:14.5px;
+  color:#5b708b;
+}
+#jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active {
+  color:#152946;
+  font-weight:700;
+}
+#jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active::after {
+  width:22px;
+  left:calc(50% - 11px);
+  height:3px;
+  border-radius:999px;
+  background:#1e73e8;
+}
+#jz-pocket-062.planet-app .com-mine .content-history {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  padding:0 0 12px;
+  border-bottom:1px solid #eef3f9;
+}
+#jz-pocket-062.planet-app .com-mine .content-history-tab {
+  gap:6px;
+  min-height:44px;
+  padding:6px 8px;
+  border:1px solid #eaf1fa;
+  border-radius:12px;
+  background:#f7faff;
+  color:#435a76;
+  font-size:12.5px;
+  font-weight:580;
+  font-variant-numeric:tabular-nums;
+}
+#jz-pocket-062.planet-app .com-mine .content-history-tab .com-hist-ic {
+  width:22px;
+  height:22px;
+  object-fit:contain;
+  flex:none;
+}
+#jz-pocket-062.planet-app .com-mine .content-history-tab.active {
+  color:#1a67d2;
+  background:#eaf3ff;
+  border-color:#bdd8fb;
+  font-weight:650;
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf .empty {
+  min-height:210px;
+  padding:22px 12px 12px;
+  gap:8px;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-empty-art {
+  width:118px;
+  height:142px;
+  margin:0 auto 2px;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-empty-art img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 8px 14px rgba(28,69,128,.1));
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf .empty h3 {
+  font-size:16px;
+  font-weight:680;
+  color:#152946;
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf .empty .secondary {
+  min-height:44px;
+  margin-top:4px;
+  padding:0 22px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,#2d9bf8,#1c6fe3);
+  color:#fff;
+  font-size:14px;
+  font-weight:640;
+  box-shadow:0 5px 14px rgba(28,111,227,.25);
+}
+
+/* Forum page */
+#jz-pocket-062.planet-app .com-forum {
+  padding:max(8px,env(safe-area-inset-top)) 0 24px;
+}
+#jz-pocket-062.planet-app .com-forum[data-section] .com-forum-toolbar {
+  min-height:54px;
+  margin-inline:16px;
+  padding:0;
+  align-items:center;
+  background:transparent;
+  border-bottom:1px solid rgba(196,213,234,.52);
+}
+#jz-pocket-062.planet-app .com-forum[data-section] .com-forum-toolbar .forum-tabs {
+  flex:1;
+  justify-content:flex-start;
+  gap:24px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+}
+#jz-pocket-062.planet-app .com-forum[data-section] .com-forum-toolbar .forum-tabs .tab {
+  position:relative;
+  flex:0 0 auto;
+  min-width:auto;
+  min-height:48px;
+  padding:0 2px;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+  color:#5d728d;
+  font-size:16px;
+  font-weight:520;
+}
+#jz-pocket-062.planet-app .com-forum .com-forum-toolbar .forum-tabs .tab.active {
+  color:#152946;
+  background:none;
+  box-shadow:none;
+  font-weight:740;
+}
+#jz-pocket-062.planet-app .com-forum .com-forum-toolbar .forum-tabs .tab.active::after {
+  display:block;
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:22px;
+  height:3px;
+  transform:translateX(-50%);
+  border-radius:999px;
+  background:#1e73e8;
+}
+#jz-pocket-062.planet-app .com-forum .com-forum-toolbar .com-forum-compose {
+  width:40px;
+  height:40px;
+  min-width:40px;
+  min-height:40px;
+  padding:0;
+  border:1px solid rgba(190,216,248,.85);
+  border-radius:999px;
+  background:rgba(255,255,255,.88);
+  color:#1a67d2;
+  box-shadow:0 3px 10px rgba(28,69,128,.08);
+}
+#jz-pocket-062.planet-app .com-forum[data-section=community] .topic-filter {
+  display:flex;
+  gap:8px;
+  margin:12px 16px 12px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:none;
+}
+#jz-pocket-062.planet-app .com-forum[data-section=community] .topic-filter button {
+  flex:none;
+  min-height:36px;
+  padding:0 13px;
+  border:1px solid rgba(203,218,236,.6);
+  border-radius:999px;
+  background:rgba(255,255,255,.8);
+  color:#4e6480;
+  font-size:12.5px;
+  font-weight:560;
+  text-decoration:none;
+}
+#jz-pocket-062.planet-app .com-forum[data-section=community] .topic-filter button.active {
+  color:#1a67d2;
+  background:#eaf3ff;
+  border-color:#bdd8fb;
+  font-weight:660;
+  text-decoration:none;
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline {
+  display:grid;
+  gap:12px;
+  padding:0 16px;
+  background:transparent;
+  border:0;
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .timeline-post {
+  display:grid;
+  grid-template-columns:38px minmax(0,1fr);
+  gap:0 11px;
+  padding:15px 15px 4px;
+  border:1px solid rgba(203,218,236,.52);
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 2px 10px rgba(24,58,106,.04),0 1px 2px rgba(24,58,106,.025);
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .timeline-post + .timeline-post {
+  border-top:1px solid rgba(203,218,236,.52);
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .timeline-post > .avatar {
+  width:38px;
+  height:38px;
+  font-size:15px;
+  border:1.5px solid rgba(255,255,255,.9);
+  box-shadow:0 2px 6px rgba(24,58,106,.08);
+}
+#jz-pocket-062.planet-app .com-forum .social-by .topic-tag {
+  padding:2.5px 8px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:620;
+  background:#edf4ff;
+  color:#2463b8;
+}
+#jz-pocket-062.planet-app .com-forum .social-by .topic-tag[data-kind="比赛组队"] {
+  background:#eaf8f3;
+  color:#157a62;
+}
+#jz-pocket-062.planet-app .com-forum .social-by .topic-tag[data-kind="经验分享"] {
+  background:#fff4e5;
+  color:#b06210;
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .post-link {
+  padding:5px 0 2px;
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .post-link strong {
+  font-size:16px;
+  font-weight:700;
+  line-height:1.42;
+  color:#152946;
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .post-link span {
+  margin-top:4px;
+  color:#485e7a;
+  font-size:13.5px;
+  line-height:1.56;
+}
+#jz-pocket-062.planet-app .com-forum .timeline-post .quoted,
+#jz-pocket-062.planet-app .com-thread .social-card .quoted {
+  display:flex;
+  align-items:center;
+  width:100%;
+  min-height:54px;
+  margin:8px 0 2px;
+  padding:7px 10px 7px 7px;
+  gap:10px;
+  border:1px solid #e3edf9;
+  border-radius:13px;
+  background:#f6faff;
+  color:#1b5bb2;
+  text-align:start;
+}
+#jz-pocket-062.planet-app .com-forum .quoted .com-ref-art,
+#jz-pocket-062.planet-app .com-thread .quoted .com-ref-art {
+  width:40px;
+  height:40px;
+  flex:none;
+  border-radius:9px;
+  overflow:hidden;
+  background:#e2eefc;
+}
+#jz-pocket-062.planet-app .com-forum .quoted .com-ref-copy,
+#jz-pocket-062.planet-app .com-thread .quoted .com-ref-copy {
+  display:grid;
+  gap:2px;
+  flex:1;
+  min-width:0;
+}
+#jz-pocket-062.planet-app .com-forum .quoted .grow,
+#jz-pocket-062.planet-app .com-thread .quoted .grow {
+  font-size:13px;
+  font-weight:660;
+  color:#152946;
+  line-height:1.3;
+}
+#jz-pocket-062.planet-app .com-forum .quoted .grow::before,
+#jz-pocket-062.planet-app .com-thread .quoted .grow::before {
+  content:none;
+}
+#jz-pocket-062.planet-app .com-forum .quoted .com-ref-copy small,
+#jz-pocket-062.planet-app .com-thread .quoted .com-ref-copy small {
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:11.5px;
+  color:#60758f;
+}
+#jz-pocket-062.planet-app .com-forum .quoted > svg,
+#jz-pocket-062.planet-app .com-thread .quoted > svg {
+  flex:none;
+  color:#7c93b0;
+}
+#jz-pocket-062.planet-app .com-forum .com-timeline .social-tools {
+  margin-top:8px;
+  border-top:1px solid #f0f4fa;
+  gap:6px;
+}
+#jz-pocket-062.planet-app .com-forum .social-column:not(:has(.com-timeline)) {
+  padding:12px 16px 0;
+}
+@container (max-width:355px) {
+  #jz-pocket-062.planet-app .com-mine .com-profile {padding:14px 96px 14px 12px}
+  #jz-pocket-062.planet-app .com-mine .com-profile-dragon {width:86px;height:94px;right:6px}
+  #jz-pocket-062.planet-app .com-mine .content-history-tab {gap:4px;padding:6px 4px;font-size:11.5px}
+  #jz-pocket-062.planet-app .com-mine .content-history-tab .com-hist-ic {width:18px;height:18px}
+}

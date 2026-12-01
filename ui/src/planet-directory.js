@@ -81,8 +81,9 @@ function directoryCard(work, index) {
   }
   return `<button type="button" class="piece dir-card" data-act="open" data-id="${e(work.id)}"
       aria-label="查看作品：${e(work.title)}，${e(author.name)}，${e(statLabel)}">
-    <span class="dir-cover">${cover(work, index < 2)}</span>
+    <span class="dir-cover">${cover(work, index < 2)}<span class="dir-type-tag">${e(work.type)}</span></span>
     <span class="dir-card-body"><strong class="piece-title">${e(work.title)}</strong>
+      <span class="dir-short">${e(work.short)}</span>
       <span class="dir-credit">${planetAvatar(work.author, 18)}<span class="dir-author" title="${e(work.college)} · ${e(author.name)}">${e(author.name)}</span>
       <span class="dir-stat" title="${e(statLabel)}">${statIcon}${e(stat)}</span></span>
     </span></button>`;
@@ -123,10 +124,10 @@ discover = function planetDirectory() {
     <div class="dir-sort-row"><div class="dir-sort" role="group" aria-label="作品排序">${sortButtons}</div>
       <button type="button" class="dir-filter${conditions.length ? ' is-active' : ''}" data-act="filters" aria-haspopup="dialog">${ic('filter', 15)}<span>筛选${conditions.length ? ` · ${conditions.length}` : ''}</span></button>
     </div>
-    <div class="dir-meta results-line">${periods}<span>${rank !== 'new' ? '示例试用数据 · ' : ''}${rows.length} 件作品</span></div>
+    <div class="dir-meta results-line">${periods}<span>共 ${rows.length} 件作品</span></div>
     ${summary ? `<p class="dir-summary">${e(summary)}</p>` : ''}
     ${rows.length ? `<div class="plaza-grid dir-grid">${rows.map(directoryCard).join('')}</div>` :
-        `<div class="empty dir-empty"><span class="dir-empty-art">${planetAsset('lookup','','',true)}</span><h2>没有匹配的作品</h2><p>试试其他关键词，或清除当前筛选。</p>
+        `<div class="empty dir-empty"><span class="dir-empty-art">${planetAsset('pose-empty-search','','',true)}</span><h2>没有匹配的作品</h2><p>试试其他关键词，或清除当前筛选。</p>
           ${btn('reset', '清除搜索和筛选', '', '', 'secondary')}</div>`}
   </section>`;
 };
