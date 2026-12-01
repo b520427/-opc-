@@ -37,9 +37,9 @@ function getA(id){if(id==='me')return me;const a=people[id]||people.lin;return {
 function avatar(id){const a=getA(id);return `<span class="avatar" style="--av-bg:${a.color}" aria-hidden="true">${e(a.initial)}</span>`}
 function verifiedMark(id,showLabel=false,roleOverride=''){
   const role=roleOverride||(id==='me'?(me.role||''):getA(id).role);
-  if(!role)return '';
-  const tier=role==='高校'?'school':role==='企业'?'company':'student';
-  const label=role==='高校'?'高校认证':role==='企业'?'机构认证':'校园认证';
+  if(role!=='高校'&&role!=='企业')return '';
+  const tier=role==='高校'?'school':'company';
+  const label=role==='高校'?'高校认证':'企业认证';
   const svg=`<svg class="v-badge-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="v-badge-fill" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path class="v-badge-tick" d="M9.9 15.75 6.55 12.5a1.15 1.15 0 0 1 1.6-1.65l1.78 1.73 5.88-5.76a1.15 1.15 0 0 1 1.62 1.64l-6.67 7.28a1.15 1.15 0 0 1-1.66.01z"/></svg>`;
   return showLabel
     ? `<span class="v-badge v-badge-pill v-tier-${tier}" role="img" aria-label="${e(label)}" title="${e(label)}">${svg}<span>${e(label)}</span></span>`

@@ -378,9 +378,50 @@ const planetProfileEditor = (() => {
 })();
 const certSymbols={student:'idcard',school:'campus',company:'office'};
 const certMeta={
-  student:{icon:'cert-student',role:'学生',badgeLabel:'校园创作者蓝标',desc:'面向在校本/硕/博同学，点亮校园个人蓝标，评论与作品优先展示',orgLabel:'学校名称',orgPh:'例如：河北地质大学',unitLabel:'所在学院',unitPh:'例如：信息工程学院'},
-  school:{icon:'cert-school',role:'高校',badgeLabel:'高校官方蓝标',desc:'面向高校教师、指导导师、实验室与官方学生社团，提供权威学术认证标识',orgLabel:'高校 / 实验室名称',orgPh:'例如：河北地质大学 · 地学实验中心',unitLabel:'所属院系 / 部门',unitPh:'例如：地球科学学院'},
-  company:{icon:'cert-company',role:'企业',badgeLabel:'机构伙伴蓝标',desc:'面向校园合作企业、工作室与创新团队，展示官方机构认证与直连私信标识',orgLabel:'企业 / 团队名称',orgPh:'例如：拾光校园产品工作室',unitLabel:'所属部门 / 业务线',unitPh:'例如：校园产品研发组'}
+  student:{
+    isBlue:false,
+    icon:'cert-student',
+    role:'',
+    title:'学生身份认证',
+    desc:'核验在校学籍信息，通过后即可发布与管理个人作品',
+    orgLabel:'学校名称',
+    orgPh:'例如：河北地质大学',
+    unitLabel:'所在学院',
+    unitPh:'例如：信息工程学院',
+    extraLabel:'年级 / 专业',
+    extraPh:'例如：2024级 · 计算机科学与技术',
+    submitText:'提交学生身份认证'
+  },
+  school:{
+    isBlue:true,
+    icon:'cert-school',
+    role:'高校',
+    title:'高校认证',
+    badgeLabel:'高校认证',
+    desc:'高校教师、指导导师、实验室与官方组织',
+    orgLabel:'高校 / 实验室名称',
+    orgPh:'例如：河北地质大学 · 地学实验中心',
+    unitLabel:'所属院系 / 部门',
+    unitPh:'例如：地球科学学院',
+    extraLabel:'认证展示头衔',
+    extraPh:'例如：指导教师 · 地球科学学院',
+    submitText:'提交官方蓝标申请'
+  },
+  company:{
+    isBlue:true,
+    icon:'cert-company',
+    role:'企业',
+    title:'企业认证',
+    badgeLabel:'企业认证',
+    desc:'面向校园合作企业、工作室与创新团队',
+    orgLabel:'企业 / 团队名称',
+    orgPh:'例如：拾光校园产品工作室',
+    unitLabel:'所属部门 / 业务线',
+    unitPh:'例如：校园产品研发组',
+    extraLabel:'认证展示头衔',
+    extraPh:'例如：校园产品研发负责人',
+    submitText:'提交官方蓝标申请'
+  }
 };
 Object.assign(glyph,{
   idcard:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.8" cy="10.8" r="1.7"/><path d="M6.2 15.5a3 3 0 0 1 5.2 0M14 10h4M14 13.5h3"/>',
@@ -388,97 +429,124 @@ Object.assign(glyph,{
   office:'<path d="M3 20.5h18M5 20.5V7.5L13 4v16.5m0-10h6v10M8 9.5v.8M10.5 8.5v.8M8 13v.8M10.5 12v.8M16 13.5v.8M16 16.5v.8"/>'
 });
 certs = function planetCertList() {
-  const activeCertKey = Object.keys(certKinds).find(k => authStates[k]);
-  const previewRole = activeCertKey ? certMeta[activeCertKey].role : '学生';
-  const statusText = activeCertKey ? '审核中' : '未认证';
-  const perks = [
-    ['专属蓝标徽章', '全站昵称旁高亮展示'],
-    ['作品优先推荐', '广场与热议加权曝光'],
-    ['导师直连私信', '高信任度 1v1 交流'],
-    ['官方身份背书', '防止仿冒与团队核验']
-  ];
+  const studentPending = Boolean(authStates.student);
+  const officialKey = authStates.school ? 'school' : authStates.company ? 'company' : '';
+  const officialRole = officialKey ? certMeta[officialKey].role : '高校';
+  const officialChannels = ['school', 'company'];
   return `<div class="ac-page ac-cert-page">
     ${accountHead('身份认证')}
-    <section class="ac-cert-hero">
-      <div class="ac-cert-hero-copy">
-        <span class="ac-cert-eyebrow">INSPIRATION PLANET VERIFIED</span>
-        <h2>官方蓝标认证</h2>
-        <p>点亮校园创作者专属身份标识，让你的作品、评论与私信更具官方公信力。</p>
+    <header class="ac-cert-intro">
+      <h2>身份认证中心</h2>
+      <p>在校学生完成基础身份核验即可发布作品；高校与合作企业可申请官方蓝标认证。</p>
+    </header>
+
+    <section class="ac-cert-group" aria-label="在校学生基础身份认证">
+      <div class="ac-cert-group-head">
+        <h3>基础创作身份</h3>
+        <span>发作品必备 · 无蓝标</span>
       </div>
-      <div class="ac-cert-hero-art" aria-hidden="true">${planetIcon3d('cert-badge-3d', 86)}</div>
+      <button class="ac-cert-student-card${studentPending?' is-pending':''}" type="button" data-act="cert" data-id="student">
+        <div class="ac-cert-student-main">
+          <span class="ac-cert-student-ic" aria-hidden="true">${ic('idcard',22)}</span>
+          <div class="ac-cert-student-copy">
+            <strong>学生身份认证</strong>
+            <p>${e(studentPending ? authStates.student : '核验学校与学院信息，通过后即可发布与管理个人作品')}</p>
+          </div>
+          <span class="ac-cert-action-pill${studentPending?' is-pending':' is-ink'}">${studentPending?'待审核':'去认证'}</span>
+        </div>
+        <div class="ac-cert-student-meta">
+          <span>解锁作品发布与组队</span>
+          <i aria-hidden="true"></i>
+          <span>不展示官方蓝标</span>
+        </div>
+      </button>
     </section>
-    <section class="ac-cert-preview-card" aria-label="个人蓝标展示预览">
-      <div class="ac-cert-preview-top"><span>我的蓝标展示预览</span><em class="ac-cert-pill${activeCertKey?' is-pending':''}">${statusText}</em></div>
-      <div class="ac-cert-preview-user">
-        ${avatar('me')}
-        <div class="ac-cert-preview-info">
-          <div class="ac-cert-preview-name"><strong>${e(me.name)}</strong>${verifiedMark('me', false, previewRole)}<span class="ac-cert-role-chip">${e(activeCertKey?certMeta[activeCertKey].badgeLabel:'校园创作者蓝标')}</span></div>
-          <p>${e(activeCertKey ? authStates[activeCertKey] : `${me.school} · 点亮后在帖子、评论和私信全站可见`)}</p>
+
+    <section class="ac-cert-group" aria-label="高校与企业官方蓝标认证">
+      <div class="ac-cert-group-head">
+        <h3>官方蓝标认证</h3>
+        <span>仅限高校与机构</span>
+      </div>
+      <div class="ac-cert-official-card">
+        <div class="ac-cert-specimen">
+          <div class="ac-cert-specimen-copy">
+            <div class="ac-cert-specimen-row">
+              <span class="ac-cert-specimen-avatar" aria-hidden="true">${e(officialKey ? me.initial : '校')}</span>
+              <div class="ac-cert-specimen-text">
+                <div class="ac-cert-specimen-name">
+                  <strong>${e(officialKey ? me.name : '高校 / 合作机构')}</strong>
+                  ${verifiedMark('me', false, officialRole)}
+                  <em class="ac-cert-specimen-tag${officialKey?' is-pending':''}">${officialKey?'审核中':'蓝标示意'}</em>
+                </div>
+                <p>${e(officialKey ? authStates[officialKey] : '通过审核后，官方蓝标将在主页、帖子、评论与私信全站展示')}</p>
+              </div>
+            </div>
+          </div>
+          <span class="ac-cert-specimen-gem" aria-hidden="true">${planetIcon3d('cert-badge-3d', 40)}</span>
+        </div>
+        <div class="ac-cert-official-list">
+          ${officialChannels.map(id=>{
+            const m = certMeta[id];
+            const pending = Boolean(authStates[id]);
+            return `<button class="ac-cert-official-row${pending?' is-pending':''}" type="button" data-act="cert" data-id="${e(id)}">
+              <span class="ac-cert-official-art" aria-hidden="true">${planetIcon3d(m.icon, 36)}</span>
+              <div class="ac-cert-official-copy">
+                <div class="ac-cert-official-head"><strong>${e(m.title)}</strong>${verifiedMark('me', false, m.role)}</div>
+                <small>${e(pending ? authStates[id] : m.desc)}</small>
+              </div>
+              <span class="ac-cert-row-cta${pending?' is-pending':''}">${pending?'待审核':'去申请'}</span>
+              <span class="ac-cert-row-chevron" aria-hidden="true">${ic('chevron',15)}</span>
+            </button>`;
+          }).join('')}
         </div>
       </div>
     </section>
-    <section class="ac-cert-perks" aria-label="认证专属权益">
-      ${perks.map(([title, desc])=>`<div class="ac-cert-perk"><span class="ac-cert-perk-dot" aria-hidden="true">${ic('check',13)}</span><div><strong>${title}</strong><small>${desc}</small></div></div>`).join('')}
-    </section>
-    <div class="ac-cert-section-title"><h3>选择认证身份</h3><span>3 类官方通道</span></div>
-    <div class="ac-menu ac-cert-channels">
-      ${Object.entries(certKinds).map(([id,label])=>{
-        const m = certMeta[id];
-        const pending = Boolean(authStates[id]);
-        return `<button class="sheetrow ac-cert-channel${pending?' is-pending':''}" type="button" data-act="cert" data-id="${e(id)}">
-          <span class="ac-cert-channel-art" aria-hidden="true">${planetIcon3d(m.icon, 44)}</span>
-          <span class="ac-cert-channel-copy">
-            <span class="ac-cert-channel-head"><strong>${e(label)}</strong>${verifiedMark('me', false, m.role)}</span>
-            <small>${e(pending ? authStates[id] : m.desc)}</small>
-          </span>
-          <span class="ac-cert-channel-state${pending?' is-pending':''}">${pending?'待审核':'去申请'}</span>
-          ${ic('chevron',15)}
-        </button>`;
-      }).join('')}
-    </div>
+
+    <p class="ac-cert-footnote">认证信息仅用于核验真实身份，本机预览不上传或留存任何证件照片。</p>
   </div>`;
 };
 cert = function planetCert(id) {
-  const label=certKinds[id]||'身份认证', submitted=authStates[id], m=certMeta[id]||certMeta.student;
+  const m=certMeta[id]||certMeta.student;
+  const label=m.title||certKinds[id]||'身份认证', submitted=authStates[id], isBlue=Boolean(m.isBlue);
   if(submitted)return `<div class="ac-page ac-cert-page">
     ${accountHead(label)}
     <section class="ac-state ac-cert-submitted">
-      <div class="ac-cert-submitted-art" aria-hidden="true">${planetIcon3d('cert-badge-3d', 88)}</div>
-      <span class="ac-cert-pill is-pending">审核中</span>
+      <div class="ac-cert-submitted-art${isBlue?'':' is-student'}" aria-hidden="true">${isBlue ? planetIcon3d('cert-badge-3d', 64) : ic('idcard',30)}</div>
+      <span class="ac-cert-status-badge is-pending">审核中</span>
       <h2>待审核</h2>
       <p class="ac-cert-submitted-org">${e(submitted)}</p>
-      <div class="ac-cert-steps" aria-label="审核进度">
+      <div class="ac-cert-steps${isBlue?'':' is-two'}" aria-label="审核进度">
         <span class="done"><b>1</b>提交信息</span>
-        <span class="active"><b>2</b>人工复核</span>
-        <span><b>3</b>点亮蓝标</span>
+        <span class="active"><b>2</b>${isBlue?'人工复核':'核验身份'}</span>
+        ${isBlue?'<span><b>3</b>点亮蓝标</span>':''}
       </div>
-      <small>当前为本机申请预览，不会上传证件或发送至外部审核系统。</small>
+      <small>${isBlue ? '审核通过后将自动点亮官方蓝标；当前为本机预览，不上传外部系统。' : '核验通过后即可发布与管理个人作品（不含官方蓝标）；当前为本机预览。'}</small>
       ${btn('back','返回认证中心','','','secondary')}
     </section>
   </div>`;
   return `<div class="ac-page ac-cert-page">
     ${accountHead(label)}
-    <div class="ac-cert-steps" aria-label="申请流程">
-      <span class="active"><b>1</b>填写信息</span>
-      <span><b>2</b>效果预览</span>
-      <span><b>3</b>审核发标</span>
+    <div class="ac-cert-steps${isBlue?'':' is-two'}" aria-label="申请流程">
+      <span class="active"><b>1</b>${isBlue?'填写机构信息':'填写在校信息'}</span>
+      <span><b>2</b>${isBlue?'人工复核':'解锁发作品'}</span>
+      ${isBlue?'<span><b>3</b>点亮蓝标</span>':''}
     </div>
     <section class="ac-cert-type-banner">
-      <span class="ac-cert-channel-art" aria-hidden="true">${planetIcon3d(m.icon, 52)}</span>
-      <div>
-        <div class="ac-cert-preview-name"><h2>${e(label)}</h2>${verifiedMark('me', false, m.role)}</div>
+      <span class="${isBlue?'ac-cert-official-art':'ac-cert-student-ic'}" aria-hidden="true">${isBlue ? planetIcon3d(m.icon, 38) : ic('idcard',22)}</span>
+      <div class="ac-cert-type-copy">
+        <div class="ac-cert-official-head"><h2>${e(label)}</h2>${isBlue ? verifiedMark('me', false, m.role) : '<span class="ac-cert-plain-tag">基础身份</span>'}</div>
         <p>${e(m.desc)}</p>
       </div>
     </section>
     <form class="stack ac-form ac-cert-form" data-form="cert">
-      <div class="ac-panel">
+      <div class="ac-cert-form-card">
         <label class="field">${e(m.orgLabel)}<input name="org" required maxlength="48" placeholder="${e(m.orgPh)}"></label>
         <label class="field">${e(m.unitLabel)}<input name="unit" required maxlength="48" placeholder="${e(m.unitPh)}"></label>
-        <label class="field">认证展示头衔 <small class="ac-field-opt">选填</small><input name="badgeTitle" maxlength="32" placeholder="例如：2024级本科生 · AI 创作社长"></label>
-        <p class="ac-notice">${verifiedMark('me', false, m.role)}<span>本地预览申请 · 不收集身份证或学生证照片，提交后即可查看待审核状态。</span></p>
+        <label class="field"><span class="ac-field-label">${e(m.extraLabel)}<small class="ac-field-opt">选填</small></span><input name="badgeTitle" maxlength="32" placeholder="${e(m.extraPh)}"></label>
+        <p class="ac-cert-form-note">${isBlue ? '本机预览申请 · 不收集证件照片，提交后可查看蓝标待审核状态。' : '仅核验在校信息以开放作品发布权限，不展示蓝标，也不收集学生证照片。'}</p>
       </div>
       <p class="formerror" role="alert"></p>
-      <button class="primary" type="submit">提交蓝标认证预览${ic('chevron',16)}</button>
+      <button class="ac-cert-submit${isBlue?' is-blue':' is-ink'}" type="submit">${e(m.submitText)}${ic('chevron',16)}</button>
     </form>
   </div>`;
 };
