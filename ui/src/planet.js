@@ -121,9 +121,163 @@ function planetFeatured() {
   requestAnimationFrame(planetFitFeed);
   return `<section class="r6-feed" aria-label="推荐校园作品">${planetHomePicks.map((item,i)=>`<div class="r6-feed-slot" style="--cover-ratio:${[1.06,.79,1.20,.99][i]}">${planetFeedCard(item,i)}</div>`).join('')}</section>`;
 }
+const planetDiscussionTicker = (() => {
+  const interval = 3000;
+  const slideDuration = 420;
+  const avatarPool = ['avatar-1', 'avatar-2', 'avatar-3', 'avatar-4', 'avatar-5', 'avatar-6'];
+  const authorAvatarMap = {
+    tang: 'avatar-1',
+    lin: 'avatar-2',
+    he: 'avatar-3',
+    nan: 'avatar-4',
+    club: 'avatar-5',
+    teacher: 'avatar-6',
+    lab: 'avatar-6',
+    me: 'avatar-2'
+  };
+  let index = 0, host = null, timer = null, cleanupTimer = null;
+  let controller = null, observer = null, inView = true;
+
+  function flameIcon() {
+    return `<svg class="planet-hot-flame" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="planet-flame-outer" x1="6" y1="2.5" x2="18.5" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff4d26"/><stop offset="52%" stop-color="#ff7f24"/><stop offset="100%" stop-color="#ffa932"/></linearGradient><linearGradient id="planet-flame-inner" x1="12" y1="11" x2="12" y2="20.5" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fff4a8"/><stop offset="100%" stop-color="#ffca38"/></linearGradient></defs><path class="planet-flame-body" d="M13.1 2.4c.5 3.1-1.3 5.1-2.5 6.4-.8.9-1.4 1.6-1.5 2.7-.9-.8-1.4-2.1-1.2-3.4-2.4 1.8-3.9 4.5-3.9 7.3 0 4.4 3.5 7.4 8 7.4 4.7 0 8-3.2 8-7.7 0-3.4-1.7-6.3-4.1-8.5-1.1-1.1-2.1-2.4-2.8-4.2Z" fill="url(#planet-flame-outer)"/><path class="planet-flame-core" d="M12.3 11.4c1.9 1.6 3.2 3.4 3.2 5.4 0 2.1-1.6 3.6-3.7 3.6-2 0-3.5-1.4-3.5-3.4 0-1.6.9-3 2.1-4.1.2.9.6 1.5 1.1 1.8-.2-1.2.1-2.3.8-3.3Z" fill="url(#planet-flame-inner)"/><circle class="planet-flame-spark s1" cx="12.6" cy="4.2" r="0.85" fill="#ff9a2e"/><circle class="planet-flame-spark s2" cx="15.2" cy="5.8" r="0.72" fill="#ffd95a"/><circle class="planet-flame-spark s3" cx="9.6" cy="6.2" r="0.65" fill="#ff7426"/></svg>`;
+  }
+  function chevronIcon() {
+    return `<svg class="planet-discussion-chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+  }
+  function avatarsFor(post, slotIndex) {
+    const chosen = [];
+    const pushKey = key => {
+      if (key && !chosen.includes(key) && chosen.length < 3) chosen.push(key);
+    };
+    pushKey(authorAvatarMap[post.author]);
+    for (const reply of (post.reply || [])) pushKey(authorAvatarMap[reply.author]);
+    const start = [0, 3, 5][slotIndex % 3];
+    for (let offset = 0; offset < avatarPool.length && chosen.length < 3; offset += 1) {
+      pushKey(avatarPool[(start + offset) % avatarPool.length]);
+    }
+    return chosen;
+  }
+  function sourceLabel(post) {
+    const author = getA(post.author);
+    if (/社|工作室|协会/.test(author.name)) return author.name;
+    return author.school || author.name || '校园论坛';
+  }
+  function renderAvatar(key) {
+    const source = typeof planetAssets[key] === 'string' ? planetAssets[key] : '';
+    if (!source) return `<span class="planet-discussion-avatar planet-discussion-avatar-fallback" aria-hidden="true"></span>`;
+    return `<span class="planet-discussion-avatar" aria-hidden="true"><img src="${e(source)}" alt="" width="34" height="34" decoding="async"></span>`;
+  }
+  function entries() {
+    if (!posts.length) {
+      return [{id:'', title:'去论坛发起校园讨论。', source:'校园论坛', replies:0, avatars:avatarPool.slice(0,3)}];
+    }
+    return posts.map((post, slotIndex) => ({
+      id: post.id,
+      title: post.title,
+      source: sourceLabel(post),
+      replies: (post.reply || []).length,
+      avatars: avatarsFor(post, slotIndex)
+    }));
+  }
+  function view() {
+    const items = entries();
+    index = items.length ? index % items.length : 0;
+    const active = items[index];
+    return `<section class="planet-discussion" aria-label="校园讨论" data-index="${index}" data-count="${items.length}" data-active-id="${e(active.id)}">
+      <h2>${flameIcon()}<span>正在热议</span></h2>
+      <button type="button" class="planet-discussion-more" data-act="home-discussion" data-id="${e(active.id)}"><span>去看看</span>${chevronIcon()}</button>
+      <div class="planet-discussion-viewport">${items.map((item, i) => `<button type="button" class="planet-discussion-item" data-act="home-discussion" data-id="${e(item.id)}" data-state="${i===index?'active':'idle'}" ${i===index?'':'aria-hidden="true" inert'}><span class="planet-discussion-avatars" aria-hidden="true">${item.avatars.map(renderAvatar).join('')}</span><span class="planet-discussion-copy"><strong class="planet-discussion-title">${e(item.title)}</strong><span class="planet-discussion-meta">来自 ${e(item.source)} · ${item.replies}条回复</span></span></button>`).join('')}</div>
+    </section>`;
+  }
+  function stopTimers() {
+    clearTimeout(timer); timer = null;
+    clearTimeout(cleanupTimer); cleanupTimer = null;
+  }
+  function step() {
+    if (!host) return;
+    const nodes = [...host.querySelectorAll('.planet-discussion-item')];
+    if (nodes.length < 2) return;
+    const prevIndex = index % nodes.length;
+    const nextIndex = (prevIndex + 1) % nodes.length;
+    const prevNode = nodes[prevIndex];
+    const nextNode = nodes[nextIndex];
+    index = nextIndex;
+    const nextId = nextNode.dataset.id || '';
+    host.dataset.index = String(index);
+    host.dataset.activeId = nextId;
+    const more = host.querySelector('.planet-discussion-more');
+    if (more) more.dataset.id = nextId;
+    nodes.forEach(node => {
+      if (node !== prevNode && node !== nextNode) {
+        node.dataset.state = 'idle';
+        node.inert = true;
+        node.setAttribute('aria-hidden', 'true');
+      }
+    });
+    prevNode.inert = true;
+    prevNode.setAttribute('aria-hidden', 'true');
+    nextNode.inert = false;
+    nextNode.removeAttribute('aria-hidden');
+    if (motionPref.matches) {
+      prevNode.dataset.state = 'idle';
+      nextNode.dataset.state = 'active';
+    } else {
+      nextNode.dataset.state = 'prep';
+      nextNode.getBoundingClientRect();
+      prevNode.dataset.state = 'leave';
+      nextNode.dataset.state = 'active';
+      clearTimeout(cleanupTimer);
+      cleanupTimer = setTimeout(() => {
+        if (prevNode.isConnected && prevNode.dataset.state === 'leave') {
+          prevNode.dataset.state = 'idle';
+        }
+      }, slideDuration + 50);
+    }
+    refresh();
+  }
+  function refresh() {
+    clearTimeout(timer); timer = null;
+    if (!host) return;
+    const count = host.querySelectorAll('.planet-discussion-item').length;
+    const blocked = root.querySelector('dialog[open],.app[inert]');
+    const running = count > 1 && !motionPref.matches && inView && !document.hidden && !blocked && host.isConnected;
+    host.dataset.running = String(running);
+    if (running) {
+      timer = setTimeout(() => {
+        if (document.hidden || root.querySelector('dialog[open],.app[inert]')) { refresh(); return; }
+        step();
+      }, interval);
+    }
+  }
+  function unmount() {
+    stopTimers(); controller?.abort(); observer?.disconnect();
+    host = null; controller = null; observer = null; inView = true;
+  }
+  function mount() {
+    unmount();
+    host = body.querySelector('.planet-discussion');
+    if (!host) return;
+    controller = new AbortController();
+    const {signal} = controller;
+    document.addEventListener('visibilitychange', refresh, {signal});
+    root.addEventListener('focusin', refresh, {signal});
+    root.addEventListener('close', refresh, {signal, capture:true});
+    window.addEventListener('pagehide', stopTimers, {signal});
+    window.addEventListener('pageshow', refresh, {signal});
+    motionPref.addEventListener('change', refresh, {signal});
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(entriesList => {
+        inView = (entriesList[0]?.intersectionRatio || 0) >= .35;
+        refresh();
+      }, {root: body, threshold: .35});
+      observer.observe(host);
+    }
+    refresh();
+  }
+  return {view, mount, unmount};
+})();
 function planetDiscussion() {
-  const members=[...new Set(posts.flatMap(post=>[post.author,...post.reply.map(reply=>reply.author)]))];
-  return `<section class="planet-discussion" aria-label="校园讨论"><h2><span class="planet-bubble" aria-hidden="true">${planetIcon('chat',16)}</span>正在热议</h2><div class="planet-discussion-people"><span class="planet-avatar-stack" style="display:inline-flex;align-items:center;flex:none">${members.slice(0,3).map(id=>planetAvatar(id,20)).join('')}</span><span>${members.length} 位同学参与了讨论</span></div><p>${e(posts[0]?.title || '去论坛发起校园讨论。')}</p><button type="button" data-act="home-discussion" data-id="${e(posts[0]?.id || '')}">去看看${planetIcon('arrow',15)}</button></section>`;
+  return planetDiscussionTicker.view();
 }
 function planetAlternativeFeed() {
   const rows=rankedWorks(homeCollection(),homeMode==='new'?'new':homeRank,homeDays);

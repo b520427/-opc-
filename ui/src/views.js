@@ -261,6 +261,7 @@ body.addEventListener('focusin',()=>{if(browserReady&&!browserRestoring)remember
 function render(){
   planetLoader.cancel();
   planetAnnouncements.unmount();
+  planetDiscussionTicker.unmount();
   if(!localSession.signedIn){if(root.dataset.page!=='login')dismissConfirmation();renderLogin();return;} 
   const afterParentUpdate=applyParentUpdate();
   const r=curr(),p=getP(r.id),k=routeKey(),changed=body.dataset.viewKey!==k;
@@ -277,7 +278,7 @@ function render(){
   body.dataset.depth=String(depth);body.innerHTML=h;body.dataset.viewKey=k;root.dataset.page=r.page;actionBar.hidden=r.page!=='detail';actionBar.innerHTML=r.page==='detail'?actionStrip(p):'';
   planetRouteShell.sync();
   if(changed){body.scrollTop=scrollPositions.get(k)||0;const draft=formDrafts.get(k),f=body.querySelector('form');if(draft&&f&&f.dataset.form!=='forum-post')for(const [name,val] of Object.entries(draft)){const n=f.elements.namedItem(name);if(n&&n.type!=='file'){if(n.type==='checkbox')n.checked=val==='on';else n.value=val}}}
-  upgradeChoices();pruneCopyJobs();showcaseNav();planetInteraction.after(segment);planetSectionRail.mount(railPosition);planetAnnouncements.mount();
+  upgradeChoices();pruneCopyJobs();showcaseNav();planetInteraction.after(segment);planetSectionRail.mount(railPosition);planetAnnouncements.mount();planetDiscussionTicker.mount();
   if(r.page==='chat'){
     const transcript=body.querySelector('.ac-talk-scroll');
     if(transcript){
