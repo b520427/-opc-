@@ -1,7 +1,7 @@
 /* Homepage navigation is the first row, not a second toolbar below the banner. */
-.planet-home .planet-header{padding-top:8px;gap:6px;align-items:center}
-.planet-home .planet-header .planet-tabs{flex:1;min-width:0;margin:0;gap:8px}
-.planet-home .planet-header .planet-notification{flex:0 0 44px}
+.planet-home .planet-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;padding-top:8px}
+.planet-home .planet-header .planet-tabs{grid-column:2;justify-self:center;justify-content:center;width:auto;min-width:0;margin:0;gap:0}
+.planet-home .planet-header .planet-notification{grid-column:3;justify-self:end;flex:0 0 44px}
 .planet-home .planet-home-results{margin-top:13px;min-width:0}
 
 /* The only moving surface is the picture-and-text announcement strip. */
@@ -25,8 +25,7 @@
 .planet-home .planet-announcements+.planet-discussion{margin-top:12px}
 @container (max-width:355px){
  .planet-home .planet-header{gap:4px}
- .planet-home .planet-header .planet-tabs{gap:4px}
- .planet-home .planet-header .planet-tab{font-size:15px}
+ .planet-home .planet-header .planet-tab{font-size:15.5px}
  .planet-announcement-slide .planet-hero-copy{padding-left:11px;padding-bottom:24px}
  .planet-announcement-slide .planet-hero-copy>p{font-size:12px}
 }
