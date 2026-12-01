@@ -29,31 +29,32 @@ function messageClock(date) {
 }
 function messageIdentity(id) {
   if (id !== 'me' && !Object.prototype.hasOwnProperty.call(people,id)) return '';
-  const role = getA(id).role;
-  if (!role) return '';
-  const label = `${role}认证`;
-  return `<span class="ac-idmark" role="img" aria-label="${e(label)}" title="${e(label)}"><svg width="16" height="17" viewBox="0 0 20 21" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1 18 4.1v5.2c0 4.7-2.9 7.9-8 10.7-5.1-2.8-8-6-8-10.7V4.1z"/><path d="m5.9 10.2 2.7 2.5 5.4-5.4" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+  return verifiedMark(id, false);
 }
 function accountMessageRows(entries, now) {
   return entries.map(([id, rows]) => {
-    const msg = rows.at(-1), unread = !joinedReads.has(id) && !msg.mine;
+    const who = getA(id), msg = rows.at(-1), unread = !joinedReads.has(id) && !msg.mine;
     const date = messageDate(msg.time), day = date && messageDay(date, now);
-    const time = date ? messageTime(date, day === '今天' ? messageClock(date) : day) : '<span>时间未记录</span>';
-    return `<button type="button" class="ac-conversation listrow" data-act="dm" data-id="${e(id)}">
-      <span class="ac-list-avatar">${avatar(id)}${unread?'<span class="dot" role="img" aria-label="未读"></span>':''}</span>
-      <span class="ac-row-content"><span class="ac-row-top"><span class="ac-peer-name"><strong>${e(getA(id).name)}</strong>${messageIdentity(id)}</span><span class="ac-when">${time}</span></span>
-      <span class="ac-excerpt">${msg.mine?'我：':''}${e(chatMessagePreview(msg))}</span></span></button>`;
+    const time = date ? messageTime(date, day === '今天' ? messageClock(date) : day) : '<span>刚刚</span>';
+    return `<button type="button" class="ac-conversation listrow${unread?' is-unread':''}" data-act="dm" data-id="${e(id)}">
+      <span class="ac-list-avatar">${avatar(id)}<span class="ac-online-ring" aria-hidden="true"></span>${unread?'<span class="dot" role="img" aria-label="未读">1</span>':''}</span>
+      <span class="ac-row-content">
+        <span class="ac-row-top"><span class="ac-peer-name"><strong>${e(who.name)}</strong>${messageIdentity(id)}<span class="ac-peer-school">${e(who.school)}</span></span><span class="ac-when">${time}</span></span>
+        <span class="ac-excerpt">${msg.mine?'<span class="ac-excerpt-me">我：</span>':''}${e(chatMessagePreview(msg))}</span>
+      </span>
+    </button>`;
   }).join('');
 }
 inbox = function planetInbox(standalone=true) {
   const entries = Object.entries(threads).filter(([, rows]) => Array.isArray(rows) && rows.length);
   entries.sort((a,b) => (messageDate(b[1].at(-1).time)?.getTime() || 0) - (messageDate(a[1].at(-1).time)?.getTime() || 0));
   const unread = entries.filter(([id,rows]) => !joinedReads.has(id) && !rows.at(-1).mine).length;
-  const list = entries.length ? `<div class="message-list ac-conversations" role="group" aria-label="私信会话">${accountMessageRows(entries, new Date())}</div>`
-    : `<div class="ac-mail-rest">${accountArt('reader')}<strong>还没有私信</strong><span>从作品页点「私信作者」即可开始对话。</span></div>`;
+  const metaBar = entries.length ? `<div class="ac-inbox-meta"><span class="ac-inbox-summary"><strong>最近会话</strong><em>${entries.length}</em></span><div class="ac-inbox-actions"><span class="ac-unread-total${unread?' has-unread':''}">${unread?`${unread} 条未读`:'全部已读'}</span>${unread?'<button type="button" class="ac-mark-read-btn" data-chat-mark-read="all">一键已读</button>':''}</div></div>` : '';
+  const list = entries.length ? `${standalone?'':metaBar}<div class="message-list ac-conversations" role="group" aria-label="私信会话">${accountMessageRows(entries, new Date())}</div>`
+    : `<div class="ac-mail-rest">${accountArt('reader')}<strong>还没有私信</strong><span>从作品页点「私信作者」即可发起 1v1 交流。</span></div>`;
   if (!standalone) return list;
-  return `<div class="ac-page ac-inbox"><header class="ac-inbox-head">${ib('back','返回','back','','mainback')}<h1>私信</h1></header>
-    ${entries.length?`<div class="ac-inbox-meta"><span>最近会话</span><span class="ac-unread-total">${unread?`${unread} 个未读会话`:`${entries.length} 个会话`}</span></div>`:''}${list}</div>`;
+  return `<div class="ac-page ac-inbox"><header class="ac-inbox-head">${ib('back','返回','back','','mainback')}<h1>消息私信</h1>${unread?'<button type="button" class="ac-head-pill" data-chat-mark-read="all">全部已读</button>':'<span></span>'}</header>
+    ${metaBar}${list}</div>`;
 };
 function messageTranscript(rows, id, now) {
   let previousDay;
@@ -61,18 +62,54 @@ function messageTranscript(rows, id, now) {
     const date = messageDate(msg.time), dayKey = date ? date.toDateString() : null;
     const separator = dayKey === previousDay ? '' : `<div class="ac-day"><span>${date ? e(messageDay(date,now)) : '历史消息 · 时间未记录'}</span></div>`;
     previousDay = dayKey;
-    return `${separator}<div class="ac-turn ${msg.mine?'out':''}" data-message-id="${e(msg.id||'')}">${avatar(msg.mine?'me':id)}<div class="ac-turn-body">${chatMessageContent(msg,id)}${date?messageTime(date,messageClock(date)):''}</div></div>`;
+    const timeEl = date ? messageTime(date, messageClock(date)) : '';
+    const metaLine = (timeEl || msg.mine) ? `<div class="ac-turn-meta">${timeEl}${msg.mine?'<span class="ac-read-tag">已发送</span>':''}</div>` : '';
+    return `${separator}<div class="ac-turn ${msg.mine?'out':''}" data-message-id="${e(msg.id||'')}">${avatar(msg.mine?'me':id)}<div class="ac-turn-body">${chatMessageContent(msg,id)}${metaLine}</div></div>`;
   }).join('');
 }
 chat = function planetChat(id) {
   const who = getA(id), rows = threads[id] || [], identity = messageIdentity(id);
   const draft = formDrafts.get(routeKey())?.text || '';
-  return `<div class="ac-page ac-chat"><header class="ac-chat-head">${ib('back','返回','back','','mainback')}<div class="ac-peer"><div class="ac-peer-name"><h1>${e(who.name)}</h1>${identity}</div><p>${e(who.school)}${identity?` · ${e(who.role)}认证`:''}</p></div></header>
-    <div class="ac-talk-scroll" tabindex="0" aria-label="对话记录"><div class="bubbles">${messageTranscript(rows,id,new Date())}</div></div>
-    <footer class="ac-chat-foot"><form class="ac-compose" data-form="message"><button class="ac-compose-tool ac-attach" type="button" data-msg-action="tools" aria-label="更多发送方式" aria-expanded="false" aria-controls="ac-compose-tools">${ic('plus',23)}</button><div class="ac-entry"><textarea aria-label="私信内容" aria-describedby="ac-local-note" name="text" rows="1" maxlength="500" placeholder="发消息…" required enterkeyhint="enter">${e(draft)}</textarea><button class="ac-compose-tool ac-emoji-toggle" type="button" data-msg-action="emoji" aria-label="表情" aria-expanded="false" aria-controls="ac-compose-emoji">${chatSmileIcon()}</button></div><button class="ac-send" type="submit" ${draft.trim()?'':'disabled'}>发送</button></form>
+  const quickChips = ['👋 你好，想请教一下作品细节', '🚀 方便约个时间一起试用吗？', '✨ 很喜欢你的分享，保持联系！'];
+  return `<div class="ac-page ac-chat">
+    <header class="ac-chat-head">
+      ${ib('back','返回','back','','mainback')}
+      <div class="ac-chat-peer-wrap">
+        <span class="ac-chat-peer-av">${avatar(id)}<span class="ac-online-ring" aria-hidden="true"></span></span>
+        <div class="ac-peer">
+          <div class="ac-peer-name"><h1>${e(who.name)}</h1>${identity}</div>
+          <p><span class="ac-live-dot" aria-hidden="true"></span>在线 · ${e(who.school)}${identity?` · ${e(who.role)}认证`:''}</p>
+        </div>
+      </div>
+      <button type="button" class="ac-chat-work-btn" data-msg-action="works" aria-label="发送作品卡片">${ic('layers',15)}<span>发作品</span></button>
+    </header>
+    <div class="ac-talk-scroll" tabindex="0" aria-label="对话记录">
+      <div class="bubbles">
+        <div class="ac-chat-intro">${identity||ic('seal',15)}<span>${e(who.name)} · ${e(who.school)}${who.role?`（${e(who.role)}官方认证）`:''} · 支持发送图片与作品卡片</span></div>
+        ${messageTranscript(rows,id,new Date())}
+      </div>
+    </div>
+    <footer class="ac-chat-foot">
+      <div class="ac-quick-replies" role="group" aria-label="快捷回复">${quickChips.map(text=>`<button type="button" class="ac-quick-chip" data-chat-quick="${e(text)}">${e(text)}</button>`).join('')}</div>
+      <form class="ac-compose" data-form="message"><button class="ac-compose-tool ac-attach" type="button" data-msg-action="tools" aria-label="更多发送方式" aria-expanded="false" aria-controls="ac-compose-tools">${ic('plus',21)}</button><div class="ac-entry"><textarea aria-label="私信内容" aria-describedby="ac-local-note" name="text" rows="1" maxlength="500" placeholder="发消息…" required enterkeyhint="enter">${e(draft)}</textarea><button class="ac-compose-tool ac-emoji-toggle" type="button" data-msg-action="emoji" aria-label="表情" aria-expanded="false" aria-controls="ac-compose-emoji">${chatSmileIcon()}</button></div><button class="ac-send" type="submit" ${draft.trim()?'':'disabled'}>发送</button></form>
     ${chatComposerPanels()}
     <p class="ac-chat-note" id="ac-local-note">演示会话 · 内容仅在本机保存</p><p class="formerror" role="alert"></p></footer></div>`;
 };
+body.addEventListener('click', event => {
+  const markBtn = event.target.closest('[data-chat-mark-read]');
+  if (markBtn) {
+    for (const id of Object.keys(threads)) joinedReads.add(id);
+    saveWorkspace(); render(); confirmation('已将全部私信标为已读'); return;
+  }
+  const quickBtn = event.target.closest('[data-chat-quick]');
+  if (quickBtn) {
+    const editor = body.querySelector(messageField);
+    if (!editor) return;
+    editor.value = quickBtn.dataset.chatQuick || '';
+    updateMessageComposer(editor);
+    editor.focus();
+  }
+});
 const messageField = '.ac-compose textarea';
 function keepComposingTurnVisible() {
   const editor = document.activeElement;
@@ -340,22 +377,110 @@ const planetProfileEditor = (() => {
   return {open,sync,dirty};
 })();
 const certSymbols={student:'idcard',school:'campus',company:'office'};
+const certMeta={
+  student:{icon:'cert-student',role:'学生',badgeLabel:'校园创作者蓝标',desc:'面向在校本/硕/博同学，点亮校园个人蓝标，评论与作品优先展示',orgLabel:'学校名称',orgPh:'例如：河北地质大学',unitLabel:'所在学院',unitPh:'例如：信息工程学院'},
+  school:{icon:'cert-school',role:'高校',badgeLabel:'高校官方蓝标',desc:'面向高校教师、指导导师、实验室与官方学生社团，提供权威学术认证标识',orgLabel:'高校 / 实验室名称',orgPh:'例如：河北地质大学 · 地学实验中心',unitLabel:'所属院系 / 部门',unitPh:'例如：地球科学学院'},
+  company:{icon:'cert-company',role:'企业',badgeLabel:'机构伙伴蓝标',desc:'面向校园合作企业、工作室与创新团队，展示官方机构认证与直连私信标识',orgLabel:'企业 / 团队名称',orgPh:'例如：拾光校园产品工作室',unitLabel:'所属部门 / 业务线',unitPh:'例如：校园产品研发组'}
+};
 Object.assign(glyph,{
   idcard:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.8" cy="10.8" r="1.7"/><path d="M6.2 15.5a3 3 0 0 1 5.2 0M14 10h4M14 13.5h3"/>',
   campus:'<path d="M3 20.5h18M4.5 20.5v-8.5h4.5m6 0h4.5v8.5M7 10.5 12 5l5 5.5M9 20.5v-10h6v10M11 20.5v-3h2v3M12 5V3l3.5 1L12 5"/>',
   office:'<path d="M3 20.5h18M5 20.5V7.5L13 4v16.5m0-10h6v10M8 9.5v.8M10.5 8.5v.8M8 13v.8M10.5 12v.8M16 13.5v.8M16 16.5v.8"/>'
 });
 certs = function planetCertList() {
-  return `<div class="ac-page">${accountHead('身份认证')}${accountSummary('选择身份类型','', 'scribe')}
-  <div class="ac-menu">${Object.entries(certKinds).map(([id,label])=>`<button class="sheetrow" type="button" data-act="cert" data-id="${e(id)}">${ic(certSymbols[id],26)}<strong>${e(label)}</strong><span>${authStates[id]?'待审核':'未申请'}</span>${ic('chevron',15)}</button>`).join('')}</div></div>`;
+  const activeCertKey = Object.keys(certKinds).find(k => authStates[k]);
+  const previewRole = activeCertKey ? certMeta[activeCertKey].role : '学生';
+  const statusText = activeCertKey ? '审核中' : '未认证';
+  const perks = [
+    ['专属蓝标徽章', '全站昵称旁高亮展示'],
+    ['作品优先推荐', '广场与热议加权曝光'],
+    ['导师直连私信', '高信任度 1v1 交流'],
+    ['官方身份背书', '防止仿冒与团队核验']
+  ];
+  return `<div class="ac-page ac-cert-page">
+    ${accountHead('身份认证')}
+    <section class="ac-cert-hero">
+      <div class="ac-cert-hero-copy">
+        <span class="ac-cert-eyebrow">INSPIRATION PLANET VERIFIED</span>
+        <h2>官方蓝标认证</h2>
+        <p>点亮校园创作者专属身份标识，让你的作品、评论与私信更具官方公信力。</p>
+      </div>
+      <div class="ac-cert-hero-art" aria-hidden="true">${planetIcon3d('cert-badge-3d', 86)}</div>
+    </section>
+    <section class="ac-cert-preview-card" aria-label="个人蓝标展示预览">
+      <div class="ac-cert-preview-top"><span>我的蓝标展示预览</span><em class="ac-cert-pill${activeCertKey?' is-pending':''}">${statusText}</em></div>
+      <div class="ac-cert-preview-user">
+        ${avatar('me')}
+        <div class="ac-cert-preview-info">
+          <div class="ac-cert-preview-name"><strong>${e(me.name)}</strong>${verifiedMark('me', false, previewRole)}<span class="ac-cert-role-chip">${e(activeCertKey?certMeta[activeCertKey].badgeLabel:'校园创作者蓝标')}</span></div>
+          <p>${e(activeCertKey ? authStates[activeCertKey] : `${me.school} · 点亮后在帖子、评论和私信全站可见`)}</p>
+        </div>
+      </div>
+    </section>
+    <section class="ac-cert-perks" aria-label="认证专属权益">
+      ${perks.map(([title, desc])=>`<div class="ac-cert-perk"><span class="ac-cert-perk-dot" aria-hidden="true">${ic('check',13)}</span><div><strong>${title}</strong><small>${desc}</small></div></div>`).join('')}
+    </section>
+    <div class="ac-cert-section-title"><h3>选择认证身份</h3><span>3 类官方通道</span></div>
+    <div class="ac-menu ac-cert-channels">
+      ${Object.entries(certKinds).map(([id,label])=>{
+        const m = certMeta[id];
+        const pending = Boolean(authStates[id]);
+        return `<button class="sheetrow ac-cert-channel${pending?' is-pending':''}" type="button" data-act="cert" data-id="${e(id)}">
+          <span class="ac-cert-channel-art" aria-hidden="true">${planetIcon3d(m.icon, 44)}</span>
+          <span class="ac-cert-channel-copy">
+            <span class="ac-cert-channel-head"><strong>${e(label)}</strong>${verifiedMark('me', false, m.role)}</span>
+            <small>${e(pending ? authStates[id] : m.desc)}</small>
+          </span>
+          <span class="ac-cert-channel-state${pending?' is-pending':''}">${pending?'待审核':'去申请'}</span>
+          ${ic('chevron',15)}
+        </button>`;
+      }).join('')}
+    </div>
+  </div>`;
 };
 cert = function planetCert(id) {
-  const label=certKinds[id]||'身份认证', submitted=authStates[id];
-  if(submitted)return `<div class="ac-page">${accountHead(label)}<section class="ac-state">${accountArt('scribe')}<h2>${ic('folder',26)}待审核</h2><p>${e(submitted)}</p><small>本机申请预览，尚未提交学校审核。</small></section></div>`;
-  return `<div class="ac-page">${accountHead(label)}${accountSummary('填写机构信息','','scribe')}<form class="stack ac-form" data-form="cert">
-    <div class="ac-panel"><label class="field">${id==='company'?'企业名称':'学校名称'}<input name="org" required maxlength="48" placeholder="${id==='company'?'填写企业名称':'填写学校名称'}"></label>
-    <label class="field">${id==='student'?'所在学院':'所属部门'}<input name="unit" required maxlength="48" placeholder="${id==='student'?'填写学院名称':'填写所属部门'}"></label>
-    <p class="ac-notice">${ic('seal',15)} 仅预览申请，不收证件、不提交审核。</p></div><p class="formerror" role="alert"></p><button class="primary" type="submit">预览申请${ic('chevron',16)}</button></form></div>`;
+  const label=certKinds[id]||'身份认证', submitted=authStates[id], m=certMeta[id]||certMeta.student;
+  if(submitted)return `<div class="ac-page ac-cert-page">
+    ${accountHead(label)}
+    <section class="ac-state ac-cert-submitted">
+      <div class="ac-cert-submitted-art" aria-hidden="true">${planetIcon3d('cert-badge-3d', 88)}</div>
+      <span class="ac-cert-pill is-pending">审核中</span>
+      <h2>待审核</h2>
+      <p class="ac-cert-submitted-org">${e(submitted)}</p>
+      <div class="ac-cert-steps" aria-label="审核进度">
+        <span class="done"><b>1</b>提交信息</span>
+        <span class="active"><b>2</b>人工复核</span>
+        <span><b>3</b>点亮蓝标</span>
+      </div>
+      <small>当前为本机申请预览，不会上传证件或发送至外部审核系统。</small>
+      ${btn('back','返回认证中心','','','secondary')}
+    </section>
+  </div>`;
+  return `<div class="ac-page ac-cert-page">
+    ${accountHead(label)}
+    <div class="ac-cert-steps" aria-label="申请流程">
+      <span class="active"><b>1</b>填写信息</span>
+      <span><b>2</b>效果预览</span>
+      <span><b>3</b>审核发标</span>
+    </div>
+    <section class="ac-cert-type-banner">
+      <span class="ac-cert-channel-art" aria-hidden="true">${planetIcon3d(m.icon, 52)}</span>
+      <div>
+        <div class="ac-cert-preview-name"><h2>${e(label)}</h2>${verifiedMark('me', false, m.role)}</div>
+        <p>${e(m.desc)}</p>
+      </div>
+    </section>
+    <form class="stack ac-form ac-cert-form" data-form="cert">
+      <div class="ac-panel">
+        <label class="field">${e(m.orgLabel)}<input name="org" required maxlength="48" placeholder="${e(m.orgPh)}"></label>
+        <label class="field">${e(m.unitLabel)}<input name="unit" required maxlength="48" placeholder="${e(m.unitPh)}"></label>
+        <label class="field">认证展示头衔 <small class="ac-field-opt">选填</small><input name="badgeTitle" maxlength="32" placeholder="例如：2024级本科生 · AI 创作社长"></label>
+        <p class="ac-notice">${verifiedMark('me', false, m.role)}<span>本地预览申请 · 不收集身份证或学生证照片，提交后即可查看待审核状态。</span></p>
+      </div>
+      <p class="formerror" role="alert"></p>
+      <button class="primary" type="submit">提交蓝标认证预览${ic('chevron',16)}</button>
+    </form>
+  </div>`;
 };
 function accountRow(action,label,symbol,end=''){
   return `<button type="button" class="ac-row sheetrow" data-act="${e(action)}">${ic(symbol,20)}<strong>${e(label)}</strong><small>${e(end)}</small>${ic('chevron',15)}</button>`;

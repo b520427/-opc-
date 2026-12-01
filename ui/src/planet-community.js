@@ -99,7 +99,7 @@ forumView = function planetCommunity(route) {
     compose.classList.add('com-forum-compose');
     compose.setAttribute('aria-label', '发文章');
     compose.setAttribute('title', '发文章');
-    compose.innerHTML = ic('ink', 20);
+    compose.innerHTML = `${ic('ink', 16)}<span>发帖</span>`;
     if(forumTab==='community'){
       const first=content.querySelector('.timeline-post');
       if(first){
@@ -119,7 +119,17 @@ forumView = function planetCommunity(route) {
     const replies = content.querySelector('.reply-section');
     const composer = document.createElement('div');
     composer.className = 'com-thread-reply';
-    composer.append(replies.querySelector('form'), replies.querySelector('.formerror'));
+    const banner = replies.querySelector('.reply-target-banner');
+    if (banner) composer.append(banner);
+    const row = document.createElement('div');
+    row.className = 'com-thread-reply-row';
+    row.append(replies.querySelector('form'));
+    const liked = postLikes.has(article.id), saved = postSaves.has(article.id);
+    const quick = document.createElement('div');
+    quick.className = 'com-thread-quick';
+    quick.innerHTML = `<button type="button" class="thread-quick-btn social-act-like${liked?' selected':''}" data-act="forum-like" data-id="${e(article.id)}" aria-label="点赞，当前 ${postLikeCount(article)}" aria-pressed="${liked}">${ic('heart',19)}<span>${postLikeCount(article)}</span></button><button type="button" class="thread-quick-btn social-act-save${saved?' selected':''}" data-act="forum-save" data-id="${e(article.id)}" aria-label="收藏，当前 ${postSaveCount(article)}" aria-pressed="${saved}">${ic('bookmark',19)}<span>${postSaveCount(article)}</span></button>`;
+    row.append(quick);
+    composer.append(row, replies.querySelector('.formerror'));
     content.querySelector('.social-column').append(composer);
   }
   return `<div class="com-page com-thread">${page.innerHTML}</div>`;

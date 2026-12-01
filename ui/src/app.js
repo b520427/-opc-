@@ -35,10 +35,21 @@ const people=JSON.parse(document.getElementById('jz-authors').textContent);
 const me={id:'me',name:'小满',initial:'满',role:'',school:'信息工程学院',bio:'',color:'#d2e1ff'};
 function getA(id){if(id==='me')return me;const a=people[id]||people.lin;return {id,name:a[0],initial:a[0].slice(0,1),role:a[1],school:a[2],color:a[3]}}
 function avatar(id){const a=getA(id);return `<span class="avatar" style="--av-bg:${a.color}" aria-hidden="true">${e(a.initial)}</span>`}
-function badge(id){const a=getA(id);return a.role?`<span class="badge">${ic('seal',14)}${e(a.role)}认证</span>`:''}
+function verifiedMark(id,showLabel=false,roleOverride=''){
+  const role=roleOverride||(id==='me'?(me.role||''):getA(id).role);
+  if(!role)return '';
+  const tier=role==='高校'?'school':role==='企业'?'company':'student';
+  const label=role==='高校'?'高校认证':role==='企业'?'机构认证':'校园认证';
+  const svg=`<svg class="v-badge-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="v-badge-fill" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34z"/><path class="v-badge-tick" d="M9.9 15.75 6.55 12.5a1.15 1.15 0 0 1 1.6-1.65l1.78 1.73 5.88-5.76a1.15 1.15 0 0 1 1.62 1.64l-6.67 7.28a1.15 1.15 0 0 1-1.66.01z"/></svg>`;
+  return showLabel
+    ? `<span class="v-badge v-badge-pill v-tier-${tier}" role="img" aria-label="${e(label)}" title="${e(label)}">${svg}<span>${e(label)}</span></span>`
+    : `<span class="v-badge v-badge-icon v-tier-${tier}" role="img" aria-label="${e(label)}" title="${e(label)}">${svg}</span>`;
+}
+function badge(id){return verifiedMark(id,true)}
 const works=JSON.parse(document.getElementById('jz-catalog').textContent);
 const getP=id=>works.find(w=>w.id===id);
-const reviews={field:[{id:'nan',n:5,text:'这版没有再把空栏补成砂岩，拿来核对实习记录很顺手。'}],poster:[{id:'lin',n:5,text:'招新海报的标题换起来很快。'}]},mineReviews={},authStates={},threads={teacher:[{mine:false,text:'想约你聊聊地学作品的下一轮试用。'}],lab:[{mine:false,text:'你们的校园作品展什么时候开放体验？'}]},joinedReads=new Set();
+const _now=Date.now();
+const reviews={field:[{id:'nan',n:5,text:'这版没有再把空栏补成砂岩，拿来核对实习记录很顺手。'}],poster:[{id:'lin',n:5,text:'招新海报的标题换起来很快。'}]},mineReviews={},authStates={},threads={teacher:[{id:'seed-t1',mine:false,time:_now-42*60*1000,text:'想约你聊聊地学作品的下一轮试用。'}],lab:[{id:'seed-l1',mine:false,time:_now-185*60*1000,text:'你们的校园作品展什么时候开放体验？'}]},joinedReads=new Set();
 const pages=['home','discover','forum','mine'],navnames=['首页','广场','论坛','个人中心'];
 let active=0,routes=pages.map(page=>[{page,id:''}]),homeMode='hot',visibleHome=5,query='',chosenCo='',chosenType='',rank='hot',askText='',rating=0,seq=0;
 const curr=()=>routes[active][routes[active].length-1];
@@ -61,7 +72,26 @@ function mean(p){const m=mineReviews[p.id];return !m&&!p.count?'暂无评分':((
 function reviewPage(p){return `${top('评价作品')}<div class="tile"><h2>${e(p.title)}</h2></div><form data-form="review" class="stack"><fieldset style="border:0;padding:0"><legend>你的评分</legend><div class="rating" role="group" aria-label="选择评分">${[1,2,3,4,5].map(n=>`<button type="button" data-act="rate" data-id="${n}" aria-label="${n} 分" aria-pressed="${rating===n}"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="${n<=rating?'currentColor':'none'}"><path d="${glyph.star}"/></svg></button>`).join('')}</div></fieldset><label class="field">评论<textarea name="text" maxlength="500">${e(mineReviews[p.id]?.text||'')}</textarea></label><p class="formerror" role="alert"></p><button type="submit" class="primary">发布评价</button></form>`}
 
 let feedMode='全部',postSeq=3;
-const posts=[{id:'p1',author:'tang',kind:'观点评价',title:'招新海报上，二维码应该留多大？',text:'昨晚把两版海报贴在食堂门口，远一点就扫不到小的那张。你们印 A3 时会留多大？',ref:'poster',reply:[{author:'lin',text:'我们留了四厘米，还会拿到走廊尽头试扫。'}]}, {id:'p2',author:'lin',kind:'比赛组队',title:'挑战杯组队｜想找一位爱做田野访谈的同学',text:'地图和记录表已经能跑了。周三去实习课旁听，想找一位同学一起做访谈、记下大家用不顺的地方。',ref:'field',reply:[]},{id:'p3',author:'club',kind:'观点评价',title:'同一个主题的读书卡，怎么合并才不丢出处？',text:'试了按题名合并，反倒把不同版次的摘录并在了一起。有人愿意互换一份样例看看吗？',ref:'index',reply:[]}];
+const posts=[
+  {id:'p1',author:'tang',kind:'观点评价',title:'招新海报上，二维码应该留多大？',text:'昨晚把两版海报贴在食堂门口，远一点就扫不到小的那张。你们印 A3 时会留多大？',ref:'poster',time:_now-78*60*1000,likes:28,saves:11,reply:[
+    {id:'r1',author:'lin',text:'我们留了四厘米，还会拿到走廊尽头试扫，顺便给二维码留一圈白边识别快很多。',time:_now-52*60*1000,likes:12,replies:[
+      {id:'r1-1',author:'tang',replyTo:'lin',text:'太实用了！刚加了 6mm 静区白边，在两米外秒扫出来。',time:_now-36*60*1000,likes:5},
+      {id:'r1-2',author:'he',replyTo:'lin',text:'A3 海报建议至少 4.5cm × 4.5cm，食堂反光重最好选哑光铜版纸。',time:_now-21*60*1000,likes:3}
+    ]},
+    {id:'r2',author:'teacher',text:'如果二维码链接带了很长的参数，码点太密会降识别率，建议先转短链再出图。',time:_now-29*60*1000,likes:9,replies:[
+      {id:'r2-1',author:'tang',replyTo:'teacher',text:'收到赵老师！马上去缩短链接重新生成一版。',time:_now-14*60*1000,likes:4}
+    ]}
+  ]},
+  {id:'p2',author:'lin',kind:'比赛组队',title:'挑战杯组队｜想找一位爱做田野访谈的同学',text:'地图和记录表已经能跑了。周三去实习课旁听，想找一位同学一起做访谈、记下大家用不顺的地方。',ref:'field',time:_now-215*60*1000,likes:19,saves:8,reply:[
+    {id:'r3',author:'nan',text:'管理学院大三，之前做过两次用户访谈和问卷整理，周三下午有空可以一起去旁听！',time:_now-140*60*1000,likes:7,replies:[
+      {id:'r3-1',author:'lin',replyTo:'nan',text:'太好了！晚上把这周的访谈提纲发你一起看～',time:_now-95*60*1000,likes:4}
+    ]},
+    {id:'r4',author:'club',text:'支持！后面整理访谈记录时可以试试接入我们的卡片归档模板。',time:_now-88*60*1000,likes:5,replies:[]}
+  ]},
+  {id:'p3',author:'club',kind:'经验分享',title:'同一个主题的读书卡，怎么合并才不丢出处？',text:'试了按题名合并，反倒把不同版次的摘录并在了一起。有人愿意互换一份样例看看吗？',ref:'index',time:_now-19*3600*1000,likes:14,saves:16,reply:[
+    {id:'r5',author:'he',text:'给每张摘录加一个「版次 + 页码」联合键，合并时只归并主题标签、保留独立来源数组最稳。',time:_now-14*3600*1000,likes:8,replies:[]}
+  ]}
+];
 const getPost=id=>posts.find(p=>p.id===id);
 function refButton(id){const p=getP(id);return p?`<button class="quoted" type="button" data-act="open" data-id="${e(p.id)}" aria-label="查看引用作品：${e(p.title)}">${ic('link',17)}<span class="grow">${e(p.title)}</span>${ic('chevron',14)}</button>`:''}
 function sheet(a,l,id='',right=''){return `<button type="button" class="sheetrow" data-act="${e(a)}" data-id="${e(id)}"><span>${e(l)}</span><span class="row meta">${e(right)}${ic('chevron',15)}</span></button>`}

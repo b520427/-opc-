@@ -2,16 +2,20 @@ const localSession = {signedIn:true, salt:'', verifier:''};
 const preferences = {message:true, reply:true, news:false};
 const preferenceNames = {message:'私信问询', reply:'评论与回复', news:'作品动态'};
 const articleKinds = ['观点评价','比赛组队','经验分享'];
-const articleDrafts = new Map(), postLikes = new Set(), opinions = [];
-let forumTab = 'community', photoJob = 0, passwordJob = false;
+const articleDrafts = new Map(), postLikes = new Set(), postSaves = new Set(), commentLikes = new Set(), followedAuthors = new Set(), expandedReplies = new Set(), opinions = [];
+let forumTab = 'community', photoJob = 0, passwordJob = false, replySort = 'hot', replyTarget = null, replySeq = 20;
 Object.assign(glyph, {
   settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
   photo:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.4"/><path d="m20.5 15.5-4.3-4.3a1.5 1.5 0 0 0-2.1 0l-5.6 5.6"/>',
-  ink:'<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1 1-4L16.5 4.5Z"/><path d="m14.5 6.5 3 3"/>'
+  ink:'<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L9 18l-4 1 1-4L16.5 4.5Z"/><path d="m14.5 6.5 3 3"/>',
+  bookmark:'<path d="M6.5 4.5h11a1.5 1.5 0 0 1 1.5 1.5v14l-7-4.4-7 4.4V6a1.5 1.5 0 0 1 1.5-1.5Z"/>',
+  share:'<path d="M15 5l5 5-5 5"/><path d="M20 10H10.5a6 6 0 0 0-6 6v3"/>',
+  hash:'<path d="M9.5 4 7.5 20M16.5 4l-2 16M4 9h16M3.5 15h16"/>',
+  check:'<path d="m5.5 12.5 4.2 4.2 8.8-9.2"/>'
 });
 
 function socialSnapshot() {
-  return {social:{session:localSession, preferences, drafts:[...articleDrafts], postLikes:[...postLikes], opinions}};
+  return {social:{session:localSession, preferences, drafts:[...articleDrafts], postLikes:[...postLikes], postSaves:[...postSaves], commentLikes:[...commentLikes], followedAuthors:[...followedAuthors], opinions}};
 }
 function restoreSocial(snapshot) {
   const s=snapshot.social;
@@ -28,6 +32,9 @@ function restoreSocial(snapshot) {
       articleDrafts.set(item[0],{...item[1],photos:validPhotos(item[1].photos)});
   }
   for (const id of Array.isArray(s.postLikes)?s.postLikes:[]) if (typeof id==='string') postLikes.add(id);
+  for (const id of Array.isArray(s.postSaves)?s.postSaves:[]) if (typeof id==='string') postSaves.add(id);
+  for (const id of Array.isArray(s.commentLikes)?s.commentLikes:[]) if (typeof id==='string') commentLikes.add(id);
+  for (const id of Array.isArray(s.followedAuthors)?s.followedAuthors:[]) if (typeof id==='string') followedAuthors.add(id);
   if (Array.isArray(s.opinions)) opinions.push(...s.opinions.filter(x=>x && typeof x.text==='string').slice(0,20));
 }
 function validPhotos(values) { return Array.isArray(values)?values.map(validCover).filter(Boolean).slice(0,3):[]; }
@@ -35,6 +42,39 @@ function shortTime(stamp) {
   if (!Number.isFinite(stamp)) return '';
   const d=new Date(stamp);
   return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+}
+function relativeTime(stamp) {
+  if (!Number.isFinite(stamp)) return '刚刚';
+  const diff=Math.max(0,Date.now()-stamp);
+  const mins=Math.floor(diff/60000);
+  if (mins<1) return '刚刚';
+  if (mins<60) return `${mins}分钟前`;
+  const hours=Math.floor(mins/60);
+  if (hours<24) return `${hours}小时前`;
+  const days=Math.floor(hours/24);
+  if (days===1) return '昨天';
+  if (days<7) return `${days}天前`;
+  return shortTime(stamp);
+}
+function ensureReplyIds(p) {
+  if (!p || !Array.isArray(p.reply)) return;
+  p.reply.forEach((item,idx)=>{
+    if (!item.id) item.id=`${p.id}-r${idx+1}`;
+    if (!Array.isArray(item.replies)) item.replies=[];
+    item.replies.forEach((sub,sidx)=>{
+      if (!sub.id) sub.id=`${item.id}-s${sidx+1}`;
+    });
+  });
+}
+function postCommentCount(p) {
+  if (!p || !Array.isArray(p.reply)) return 0;
+  return p.reply.reduce((sum,item)=>sum+1+(Array.isArray(item.replies)?item.replies.length:0),0);
+}
+function postLikeCount(p) { return (Number(p?.likes)||0)+(postLikes.has(p?.id)?1:0); }
+function postSaveCount(p) { return (Number(p?.saves)||0)+(postSaves.has(p?.id)?1:0); }
+function commentLikeCount(item) { return (Number(item?.likes)||0)+(commentLikes.has(item?.id)?1:0); }
+function forumUnreadDmCount() {
+  return Object.entries(threads).filter(([id,rows])=>Array.isArray(rows)&&rows.length&&!joinedReads.has(id)&&!rows.at(-1).mine).length;
 }
 function articleDraft(ref=curr().id) {
   return articleDrafts.get(ref)||{title:'',text:'',kind:articleKinds[0],ref:getP(ref)?ref:'',photos:[]};
@@ -44,6 +84,10 @@ function captureArticle(form) {
   for (const k of ['title','text','kind','ref']) draft[k]=String(fields.get(k)||'');
   draft.updated=Date.now();
   articleDrafts.set(curr().id,draft);
+  const titleCount=form.querySelector('[data-article-count="title"]');
+  if (titleCount) titleCount.textContent=`${Array.from(draft.title).length}/64`;
+  const textCount=form.querySelector('[data-article-count="text"]');
+  if (textCount) textCount.textContent=`${Array.from(draft.text).length}/2000`;
   scheduleCreationSave();
 }
 function photoStrip(photos,id,edit=false) {
@@ -52,17 +96,42 @@ function photoStrip(photos,id,edit=false) {
 }
 function composeArticle(ref) {
   const d=articleDraft(ref);
-  return `${top('发文章')}<form class="stack article-editor" data-form="forum-post">
-    <label class="field">标题<input name="title" required maxlength="64" placeholder="给这次分享起个标题" value="${e(d.title)}"></label>
-    <label class="field">正文<textarea name="text" required maxlength="2000" rows="6" placeholder="试了什么？哪个细节值得和同学聊聊？">${e(d.text)}</textarea></label>
-    <div class="media-editor"><div class="media-line"><strong>配图</strong><small>${d.photos.length} / 3</small></div>${photoStrip(d.photos,'',true)}
-    ${d.photos.length<3?`<label class="add-photo">${ic('photo',19)} 添加图片<input type="file" name="articleImages" multiple accept="image/jpeg,image/png,image/webp"></label>`:''}</div>
-    <label class="field">讨论类型<select name="kind">${selectOpts(articleKinds,d.kind)}</select></label>
-    <label class="field">关联作品<select name="ref"><option value="">不关联作品</option>${works.map(p=>`<option value="${e(p.id)}" ${d.ref===p.id?'selected':''}>${e(p.title)}</option>`).join('')}</select></label>
-    <div class="editor-foot"><small>${draftSaveStatus()}</small><button type="submit" class="primary">${ic('send',16)}发布文章</button></div><p class="formerror" role="alert"></p></form>`;
+  const linkedWork=d.ref?getP(d.ref):null;
+  const titleLen=Array.from(d.title||'').length, textLen=Array.from(d.text||'').length;
+  return `${top('发文章',`<span class="compose-draft-pill">${draftSaveStatus()}</span>`)}<form class="stack article-editor" data-form="forum-post">
+    <section class="compose-canvas">
+      <label class="field compose-title-field"><span class="visually">标题</span><input name="title" required maxlength="64" placeholder="加个吸引同学的标题…" value="${e(d.title)}"><span class="compose-counter" data-article-count="title">${titleLen}/64</span></label>
+      <label class="field compose-body-field"><span class="visually">正文</span><textarea name="text" required maxlength="2000" rows="6" placeholder="试了什么作品？哪个细节、踩坑或灵感值得和大家聊聊？">${e(d.text)}</textarea><span class="compose-counter" data-article-count="text">${textLen}/2000</span></label>
+      <div class="media-editor">
+        <div class="media-line"><strong>${ic('photo',16)}添加配图</strong><small>${d.photos.length} / 3</small></div>
+        <div class="compose-media-grid">
+          ${d.photos.map((src,i)=>`<div class="compose-media-item"><button type="button" data-act="forum-draft-photo" data-id="${i}" aria-label="查看第 ${i+1} 张图片"><img src="${e(src)}" alt="文章配图 ${i+1}"></button>${ib('forum-remove-photo',`移除第 ${i+1} 张图片`,'close',String(i),'remove-photo')}</div>`).join('')}
+          ${d.photos.length<3?`<label class="add-photo">${ic('plus',22)}<span>添加图片</span><input type="file" name="articleImages" multiple accept="image/jpeg,image/png,image/webp"></label>`:''}
+        </div>
+      </div>
+    </section>
+    <section class="compose-meta-card">
+      <div class="compose-quick-topics" role="group" aria-label="快速选择讨论话题">
+        <span class="compose-quick-label">${ic('hash',14)}话题</span>
+        ${articleKinds.map(k=>`<button type="button" class="compose-topic-chip${d.kind===k?' active':''}" data-act="forum-draft-kind" data-id="${e(k)}" aria-pressed="${d.kind===k}"># ${e(k)}</button>`).join('')}
+      </div>
+      <div class="compose-select-rows">
+        <label class="field">讨论类型<select name="kind">${selectOpts(articleKinds,d.kind)}</select></label>
+        <label class="field">关联作品<select name="ref"><option value="">不关联作品</option>${works.map(p=>`<option value="${e(p.id)}" ${d.ref===p.id?'selected':''}>${e(p.title)}</option>`).join('')}</select></label>
+      </div>
+      ${linkedWork?`<div class="compose-linked-preview"><span class="com-ref-art">${cover(linkedWork)}</span><span class="com-ref-copy"><strong>${e(linkedWork.title)}</strong><small>${e(linkedWork.type)} · ${e(linkedWork.short)}</small></span><span class="compose-linked-tag">已关联</span></div>`:''}
+    </section>
+    <p class="formerror" role="alert"></p>
+    <div class="editor-foot"><div class="editor-foot-meta"><span class="editor-dot" aria-hidden="true"></span><small>${draftSaveStatus()}</small></div><button type="submit" class="primary">${ic('send',16)}发布文章</button></div></form>`;
 }
 body.addEventListener('input',ev=>{
   if (ev.target.form?.dataset.form==='forum-post' && ev.target.type!=='file') captureArticle(ev.target.form);
+});
+body.addEventListener('change',ev=>{
+  if (ev.target.form?.dataset.form==='forum-post' && (ev.target.name==='ref' || ev.target.name==='kind')) {
+    captureArticle(ev.target.form);
+    if (ev.target.name==='ref') render();
+  }
 });
 body.addEventListener('change',async ev=>{
   const input=ev.target;
@@ -85,14 +154,96 @@ body.addEventListener('change',async ev=>{
   finally {job.finish();input.disabled=false;input.value='';submit.disabled=false;}
 });
 function postCard(p,full=false) {
-  const author=getA(p.author), when=shortTime(p.time), photos=validPhotos(p.photos), count=p.reply.length, liked=postLikes.has(p.id);
-  return `<article class="social-card${full?'':' timeline-post'}" aria-label="${e(p.title)}">${avatar(p.author)}
-    <header class="social-by"><strong>${e(author.name)}</strong><small>${when?`<time datetime="${new Date(p.time).toISOString()}">${e(when)}</time>`:e(author.school)}</small><span class="topic-tag">${e(p.kind)}</span></header>
+  ensureReplyIds(p);
+  const author=getA(p.author), when=relativeTime(p.time), photos=validPhotos(p.photos);
+  const commentCount=postCommentCount(p), likeCount=postLikeCount(p), saveCount=postSaveCount(p);
+  const liked=postLikes.has(p.id), saved=postSaves.has(p.id), followed=followedAuthors.has(p.author);
+  const vmark=verifiedMark(p.author,false);
+  return `<article class="social-card${full?' thread-article':' timeline-post'}" aria-label="${e(p.title)}">${avatar(p.author)}
+    <header class="social-by">
+      <div class="social-author-block">
+        <div class="social-name-row"><strong>${e(author.name)}</strong>${vmark}</div>
+        <small>${e(author.school)} · ${p.time?`<time datetime="${new Date(p.time).toISOString()}">${e(when)}</time>`:'刚刚'}</small>
+      </div>
+      ${full && p.author!=='me'
+        ? `<button type="button" class="follow-pill${followed?' following':''}" data-act="forum-follow" data-id="${e(p.author)}" aria-pressed="${followed}">${followed?`${ic('check',13)}已关注`:`+ 关注`}</button>`
+        : `<span class="topic-tag" data-kind="${e(p.kind)}">${e(p.kind)}</span>`}
+    </header>
+    ${full?`<div class="thread-topic-row"><span class="topic-tag" data-kind="${e(p.kind)}"># ${e(p.kind)}</span></div>`:''}
     ${full?`<h2>${e(p.title)}</h2><p class="social-text">${e(p.text)}</p>`:`<button type="button" class="post-link" data-act="forum-thread" data-id="${e(p.id)}"><strong>${e(p.title)}</strong><span>${e(p.text)}</span></button>`}
-    ${photoStrip(photos,p.id)}${refButton(p.ref)}<footer class="social-tools">
-    <button type="button" class="ghost" data-act="${full?'forum-focus-reply':'forum-write-reply'}" data-id="${e(p.id)}" aria-label="${count?`${count} 条回复，`:''}写回复">${ic('chat',16)}<span>${count||'回复'}</span></button>
-    <button type="button" class="ghost${liked?' selected':''}" data-act="forum-like" data-id="${e(p.id)}" aria-label="点赞" aria-pressed="${liked}">${ic('heart',16)}<span>${liked?'已赞':'点赞'}</span></button>
-    ${p.author!=='me'?btn('dm','私信','tray',p.author,'ghost'):''}</footer></article>`;
+    ${photoStrip(photos,p.id)}${refButton(p.ref)}
+    ${full?`<div class="thread-stats-bar"><span><strong>${likeCount}</strong> 赞</span><span><strong>${saveCount}</strong> 收藏</span><span><strong>${commentCount}</strong> 条评论</span></div>`:''}
+    <footer class="social-tools">
+    <button type="button" class="ghost social-act-comment" data-act="${full?'forum-focus-reply':'forum-write-reply'}" data-id="${e(p.id)}" aria-label="${commentCount} 条评论">${ic('chat',17)}<span>${commentCount}</span></button>
+    <button type="button" class="ghost social-act-like${liked?' selected':''}" data-act="forum-like" data-id="${e(p.id)}" aria-label="点赞，当前 ${likeCount}" aria-pressed="${liked}">${ic('heart',17)}<span>${likeCount}</span></button>
+    <button type="button" class="ghost social-act-save${saved?' selected':''}" data-act="forum-save" data-id="${e(p.id)}" aria-label="收藏，当前 ${saveCount}" aria-pressed="${saved}">${ic('bookmark',17)}<span>${saveCount}</span></button>
+    <button type="button" class="ghost social-act-share" data-act="forum-share" data-id="${e(p.id)}" aria-label="分享帖子">${ic('share',17)}<span>分享</span></button>
+    </footer></article>`;
+}
+function renderCommentThread(p) {
+  ensureReplyIds(p);
+  const total=postCommentCount(p);
+  const list=[...p.reply];
+  if (replySort==='hot') list.sort((a,b)=>(commentLikeCount(b)+(b.replies?.length||0)*2)-(commentLikeCount(a)+(a.replies?.length||0)*2));
+  else list.sort((a,b)=>(b.time||0)-(a.time||0));
+  const renderRow=item=>{
+    const a=getA(item.author), isOp=item.author===p.author, liked=commentLikes.has(item.id), likes=commentLikeCount(item);
+    const subs=Array.isArray(item.replies)?item.replies:[];
+    const isExpanded=expandedReplies.has(item.id);
+    const visibleSubs=isExpanded?subs:subs.slice(0,2);
+    const hiddenCount=subs.length-visibleSubs.length;
+    return `<article class="reply-row" data-reply-id="${e(item.id)}">
+      ${avatar(item.author)}
+      <div class="reply-main">
+        <div class="reply-head">
+          <div class="reply-author-line">
+            <strong>${e(a.name)}</strong>${verifiedMark(item.author,false)}${isOp?'<span class="op-tag">作者</span>':''}
+          </div>
+          <button type="button" class="reply-like-btn${liked?' selected':''}" data-act="forum-reply-like" data-id="${e(item.id)}" aria-label="点赞评论" aria-pressed="${liked}">${ic('heart',15)}<span>${likes||''}</span></button>
+        </div>
+        <p class="reply-body">${e(item.text)}</p>
+        <div class="reply-meta">
+          <span>${e(relativeTime(item.time))} · ${e(a.school)}</span>
+          <button type="button" class="reply-trigger" data-act="forum-reply-to" data-id="${e(`${p.id}|${item.id}|${item.author}`)}">回复</button>
+        </div>
+        ${subs.length?`<div class="sub-reply-list">
+          ${visibleSubs.map(sub=>{
+            const sa=getA(sub.author), sOp=sub.author===p.author, sLiked=commentLikes.has(sub.id), sLikes=commentLikeCount(sub);
+            const targetAuthor=sub.replyTo&&sub.replyTo!==item.author?getA(sub.replyTo):null;
+            return `<div class="sub-reply-item" data-reply-id="${e(sub.id)}">
+              ${avatar(sub.author)}
+              <div class="sub-reply-main">
+                <div class="sub-reply-head">
+                  <div class="reply-author-line"><strong>${e(sa.name)}</strong>${verifiedMark(sub.author,false)}${sOp?'<span class="op-tag">作者</span>':''}</div>
+                  <button type="button" class="reply-like-btn${sLiked?' selected':''}" data-act="forum-reply-like" data-id="${e(sub.id)}" aria-label="点赞回复" aria-pressed="${sLiked}">${ic('heart',14)}<span>${sLikes||''}</span></button>
+                </div>
+                <p class="sub-reply-body">${targetAuthor?`<span class="reply-at">回复 @${e(targetAuthor.name)}：</span>`:''}${e(sub.text)}</p>
+                <div class="reply-meta">
+                  <span>${e(relativeTime(sub.time))}</span>
+                  <button type="button" class="reply-trigger" data-act="forum-reply-to" data-id="${e(`${p.id}|${item.id}|${sub.author}`)}">回复</button>
+                </div>
+              </div>
+            </div>`;
+          }).join('')}
+          ${hiddenCount>0?`<button type="button" class="sub-reply-toggle" data-act="forum-reply-expand" data-id="${e(item.id)}">展开其余 ${hiddenCount} 条回复 ${ic('chevron',13)}</button>`:(subs.length>2?`<button type="button" class="sub-reply-toggle" data-act="forum-reply-expand" data-id="${e(item.id)}">收起回复</button>`:'')}
+        </div>`:''}
+      </div>
+    </article>`;
+  };
+  const activeTarget=replyTarget&&replyTarget.postId===p.id?replyTarget:null;
+  const placeholder=activeTarget?`回复 @${activeTarget.replyToName}…`:'说点什么吧，支持回复评论…';
+  return `<section class="reply-section">
+    <div class="reply-section-head">
+      <h2>全部评论 <small>${total}</small></h2>
+      <div class="reply-sort-pills" role="group" aria-label="评论排序">
+        <button type="button" class="${replySort==='hot'?'active':''}" data-act="forum-reply-sort" data-id="hot" aria-pressed="${replySort==='hot'}">最热</button>
+        <button type="button" class="${replySort==='new'?'active':''}" data-act="forum-reply-sort" data-id="new" aria-pressed="${replySort==='new'}">最新</button>
+      </div>
+    </div>
+    ${list.length?`<div class="reply-list">${list.map(renderRow).join('')}</div>`:'<div class="reply-empty-hint"><p>还没有评论，来发表第一条精彩观点吧～</p></div>'}
+    ${activeTarget?`<div class="reply-target-banner"><span>正在回复 <strong>@${e(activeTarget.replyToName)}</strong>：${e(activeTarget.preview)}</span><button type="button" data-act="forum-reply-cancel" aria-label="取消回复指定评论">${ic('close',14)}</button></div>`:''}
+    <form data-form="forum-reply" class="searchform"><input name="text" aria-label="回复内容" placeholder="${e(placeholder)}" required maxlength="500"><button type="submit">发送</button></form><p class="formerror" role="alert"></p>
+  </section>`;
 }
 function forumView(r) {
   if (r.page==='newpost') return composeArticle(r.id);
@@ -104,14 +255,36 @@ function forumView(r) {
   if (r.page==='thread') {
     const p=getPost(r.id);
     if (!p) return top('帖子已移除');
-    return `${top('帖子详情')}<div class="social-column">${postCard(p,true)}<section class="reply-section"><h2>回复 <small>${p.reply.length}</small></h2>${p.reply.map(x=>`<div class="reply-row">${avatar(x.author)}<div><strong>${e(getA(x.author).name)}</strong><p>${e(x.text)}</p></div></div>`).join('')}
-    <form data-form="forum-reply" class="searchform"><input name="text" aria-label="回复内容" placeholder="写下你的回复" required maxlength="500"><button type="submit">回复</button></form><p class="formerror" role="alert"></p></section></div>`;
+    return `${top('帖子详情',ib('forum-share','分享帖子','share',p.id,'thread-top-share'))}<div class="social-column">${postCard(p,true)}${renderCommentThread(p)}</div>`;
   }
-  const head=`<header class="section-mast"><h1>校园论坛</h1>${btn('forum-new','发文章','ink','','primary')}</header><div class="forum-tabs" aria-label="论坛栏目">${chips([['community','社区'],['messages','私信'],['activity','互动']],forumTab,'forum-tab','tab')}</div>`;
+  const dmUnread=forumUnreadDmCount();
+  const activityRows=posts.flatMap(p=>{
+    ensureReplyIds(p);
+    const items=[];
+    for (const x of p.reply) {
+      if (x.author!=='me'&&(p.author==='me'||x.text.includes('@'+me.name))) items.push({p,x,kind:'评论了你的帖子'});
+      for (const sub of (x.replies||[])) {
+        if (sub.author!=='me'&&(sub.replyTo==='me'||x.author==='me'||sub.text.includes('@'+me.name))) items.push({p,x:sub,kind:'回复了你的评论'});
+      }
+    }
+    return items;
+  });
+  const tabItem=(id,label,count=0)=>`<button type="button" class="tab${forumTab===id?' active':''}" data-act="forum-tab" data-id="${id}" aria-pressed="${forumTab===id}"><span>${label}</span>${count?`<em class="tab-badge">${count>99?'99+':count}</em>`:''}</button>`;
+  const head=`<header class="section-mast"><h1>校园论坛</h1>${btn('forum-new','发文章','ink','','primary')}</header><div class="forum-tabs" aria-label="论坛栏目">${tabItem('community','社区',0)}${tabItem('messages','私信',dmUnread)}${tabItem('activity','互动',activityRows.length)}</div>`;
   if (forumTab==='messages') return head+`<section class="social-column">${inbox(false)}</section>`;
   if (forumTab==='activity') {
-    const rows=posts.flatMap(p=>p.reply.filter(x=>x.author!=='me'&&(p.author==='me'||x.text.includes('@'+me.name))).map(x=>({p,x})));
-    return head+`<div class="social-column">${rows.length?rows.reverse().map(({p,x})=>sheet('forum-thread',getA(x.author).name+' 回复了你',p.id,x.text)).join(''):`<div class="activity-empty"><h2>还没有新的互动</h2><p>收到的回复和提及都会出现在这里。</p><button class="activity-discuss" type="button" data-act="forum-open-community">去看讨论${ic('chevron',14)}</button></div>`}</div>`;
+    return head+`<div class="social-column">${activityRows.length?`<div class="activity-feed">${activityRows.reverse().map(({p,x,kind})=>{
+      const who=getA(x.author);
+      return `<button type="button" class="activity-card" data-act="forum-thread" data-id="${e(p.id)}">
+        ${avatar(x.author)}
+        <div class="activity-card-body">
+          <div class="activity-card-top"><span class="social-name-row"><strong>${e(who.name)}</strong>${verifiedMark(x.author,false)}</span><time>${e(relativeTime(x.time))}</time></div>
+          <p class="activity-card-action">${e(kind)}</p>
+          <p class="activity-card-text">${e(x.text)}</p>
+          <span class="activity-card-quote">原帖：${e(p.title)}</span>
+        </div>
+      </button>`;
+    }).join('')}</div>`:`<div class="activity-empty"><h2>还没有新的互动</h2><p>当有同学评论你的帖子、回复你的留言或 @ 你时，都会第一时间汇总在这里。</p><button class="activity-discuss" type="button" data-act="forum-open-community">去社区逛逛${ic('chevron',14)}</button></div>`}</div>`;
   }
   return head+`<div class="social-column"><div class="topic-filter">${chips(['全部',...articleKinds].map(s=>[s,s]),feedMode,'forum-mode','category-pill')}</div>${posts.filter(p=>feedMode==='全部'||feedMode===p.kind).map(p=>postCard(p)).join('')||`<div class="activity-empty"><h2>这里还没有文章</h2>${btn('forum-new','发表第一篇','ink')}</div>`}</div>`;
 }
@@ -121,19 +294,126 @@ function forumAct(action,id,node) {
     case 'forum-tab':forumTab=id;render();break;
     case 'forum-mode':feedMode=id;render();body.querySelector('.topic-filter [aria-pressed="true"]')?.focus({preventScroll:true});break;
     case 'forum-new':go('newpost');break;
-    case 'forum-thread':if(getPost(id))go('thread',id);break;
+    case 'forum-thread':replyTarget=null;if(getPost(id))go('thread',id);break;
+    case 'forum-draft-kind':{
+      const form=body.querySelector('form[data-form="forum-post"]');
+      if (!form || !articleKinds.includes(id)) return;
+      const sel=form.elements.namedItem('kind');
+      if (sel) sel.value=id;
+      const draft=articleDraft();
+      draft.kind=id;draft.updated=Date.now();articleDrafts.set(curr().id,draft);
+      saveWorkspace();render();break;
+    }
     case 'forum-like':{
-      if(!getPost(id)||!node)return;
+      const p=getPost(id);
+      if(!p||!node)return;
       const liked=!postLikes.has(id);
       if(liked)postLikes.add(id);else postLikes.delete(id);
-      saveWorkspace();node.classList.toggle('selected',liked);node.setAttribute('aria-pressed',String(liked));
-      node.querySelector('span').textContent=liked?'已赞':'点赞';
-      if(liked&&!motionPref.matches)node.querySelector('svg').animate(
-        [{transform:'scale(.84)'},{transform:'scale(1.2)',offset:.52},{transform:'scale(1)'}],{duration:230,easing:'ease-out'});
+      saveWorkspace();
+      const count=postLikeCount(p);
+      for (const btnNode of body.querySelectorAll(`[data-act="forum-like"][data-id="${id}"]`)) {
+        btnNode.classList.toggle('selected',liked);
+        btnNode.setAttribute('aria-pressed',String(liked));
+        btnNode.setAttribute('aria-label',`点赞，当前 ${count}`);
+        const span=btnNode.querySelector('span');
+        if (span) span.textContent=String(count);
+      }
+      const stat=body.querySelector('.thread-stats-bar span:first-child strong');
+      if (stat) stat.textContent=String(count);
+      if(liked&&!motionPref.matches)node.querySelector('svg')?.animate(
+        [{transform:'scale(.82)'},{transform:'scale(1.24)',offset:.52},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});
       break;
     }
-    case 'forum-write-reply':if(getPost(id)){go('thread',id);body.querySelector('.com-thread-reply [name=text]')?.focus();}break;
-    case 'forum-focus-reply':body.querySelector('[name=text]')?.focus();break;
+    case 'forum-save':{
+      const p=getPost(id);
+      if(!p||!node)return;
+      const saved=!postSaves.has(id);
+      if(saved)postSaves.add(id);else postSaves.delete(id);
+      saveWorkspace();
+      const count=postSaveCount(p);
+      for (const btnNode of body.querySelectorAll(`[data-act="forum-save"][data-id="${id}"]`)) {
+        btnNode.classList.toggle('selected',saved);
+        btnNode.setAttribute('aria-pressed',String(saved));
+        btnNode.setAttribute('aria-label',`收藏，当前 ${count}`);
+        const span=btnNode.querySelector('span');
+        if (span) span.textContent=String(count);
+      }
+      const stat=body.querySelector('.thread-stats-bar span:nth-child(2) strong');
+      if (stat) stat.textContent=String(count);
+      if(saved&&!motionPref.matches)node.querySelector('svg')?.animate(
+        [{transform:'scale(.84)'},{transform:'scale(1.22)',offset:.52},{transform:'scale(1)'}],{duration:230,easing:'ease-out'});
+      confirmation(saved?'已收藏该帖子':'已取消收藏');
+      break;
+    }
+    case 'forum-share':{
+      const p=getPost(id);
+      const text=p?`${p.title} - 灵感星球社区`:'灵感星球社区讨论';
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(()=>{});
+      confirmation('已复制帖子分享文案');
+      break;
+    }
+    case 'forum-follow':{
+      if (!id || id==='me') return;
+      const followed=!followedAuthors.has(id);
+      if (followed) followedAuthors.add(id); else followedAuthors.delete(id);
+      saveWorkspace();render();
+      confirmation(followed?`已关注 ${getA(id).name}`:`已取消关注 ${getA(id).name}`);
+      break;
+    }
+    case 'forum-reply-sort':{
+      replySort=id==='new'?'new':'hot';
+      render();break;
+    }
+    case 'forum-reply-like':{
+      const p=getPost(curr().id);
+      if (!p || !node) return;
+      ensureReplyIds(p);
+      let target=null;
+      for (const r of p.reply) {
+        if (r.id===id) { target=r; break; }
+        const sub=(r.replies||[]).find(s=>s.id===id);
+        if (sub) { target=sub; break; }
+      }
+      if (!target) return;
+      const liked=!commentLikes.has(id);
+      if (liked) commentLikes.add(id); else commentLikes.delete(id);
+      saveWorkspace();
+      const count=commentLikeCount(target);
+      node.classList.toggle('selected',liked);
+      node.setAttribute('aria-pressed',String(liked));
+      const span=node.querySelector('span');
+      if (span) span.textContent=count?String(count):'';
+      if (liked && !motionPref.matches) node.querySelector('svg')?.animate(
+        [{transform:'scale(.8)'},{transform:'scale(1.26)',offset:.5},{transform:'scale(1)'}],{duration:220,easing:'ease-out'});
+      break;
+    }
+    case 'forum-reply-to':{
+      const [postId,parentId,replyToAuthor]=String(id||'').split('|');
+      const p=getPost(postId);
+      if (!p) return;
+      ensureReplyIds(p);
+      const parent=p.reply.find(x=>x.id===parentId);
+      if (!parent) return;
+      const sub=(parent.replies||[]).find(s=>s.author===replyToAuthor);
+      const sourceText=replyToAuthor===parent.author?parent.text:(sub?.text||parent.text);
+      replyTarget={postId,parentId,replyToAuthor,replyToName:getA(replyToAuthor).name,preview:sourceText.slice(0,22)+(sourceText.length>22?'…':'')};
+      render();
+      body.querySelector('.com-thread-reply [name=text]')?.focus();
+      break;
+    }
+    case 'forum-reply-cancel':{
+      replyTarget=null;
+      render();
+      body.querySelector('.com-thread-reply [name=text]')?.focus();
+      break;
+    }
+    case 'forum-reply-expand':{
+      if (expandedReplies.has(id)) expandedReplies.delete(id);
+      else expandedReplies.add(id);
+      render();break;
+    }
+    case 'forum-write-reply':replyTarget=null;if(getPost(id)){go('thread',id);body.querySelector('.com-thread-reply [name=text]')?.focus();}break;
+    case 'forum-focus-reply':replyTarget=null;render();body.querySelector('[name=text]')?.focus();break;
     case 'forum-photo':{const [key,num]=id.split('/');go('photo',JSON.stringify(['post',key,Number(num)]));break;}
     case 'forum-draft-photo':go('photo',JSON.stringify(['draft',curr().id,Number(id)]));break;
     case 'forum-remove-photo':{const d=articleDraft();d.photos.splice(Number(id),1);d.updated=Date.now();articleDrafts.set(curr().id,d);saveWorkspace();render();break;}
@@ -141,13 +421,30 @@ function forumAct(action,id,node) {
 }
 function forumSubmit(kind,v) {
   if (kind==='forum-reply') {
-    getPost(curr().id).reply.push({author:'me',text:v.text,time:Date.now()});render();
-    const reply=body.querySelector('.reply-row:last-of-type');
+    const p=getPost(curr().id);
+    if (!p) return;
+    ensureReplyIds(p);
+    const newId='reply-'+Date.now().toString(36)+'-'+(++replySeq);
+    if (replyTarget && replyTarget.postId===p.id) {
+      const parent=p.reply.find(x=>x.id===replyTarget.parentId);
+      if (parent) {
+        if (!Array.isArray(parent.replies)) parent.replies=[];
+        parent.replies.push({id:newId,author:'me',replyTo:replyTarget.replyToAuthor,text:v.text,time:Date.now(),likes:0});
+        expandedReplies.add(parent.id);
+      } else {
+        p.reply.push({id:newId,author:'me',text:v.text,time:Date.now(),likes:0,replies:[]});
+      }
+      replyTarget=null;
+    } else {
+      p.reply.push({id:newId,author:'me',text:v.text,time:Date.now(),likes:0,replies:[]});
+    }
+    saveWorkspace();render();
+    const reply=body.querySelector(`[data-reply-id="${newId}"]`)||body.querySelector('.reply-row:last-of-type');
     if(reply){reply.classList.add('reply-arrived');reply.tabIndex=-1;reply.focus({preventScroll:true});reply.scrollIntoView({block:'nearest'});}
     return;
   }
   const key=curr().id, d=articleDraft(key);
-  const p={id:'post-'+Date.now().toString(36)+'-'+(++postSeq),author:'me',kind:articleKinds.includes(v.kind)?v.kind:articleKinds[0],title:v.title,text:v.text,ref:getP(v.ref)?v.ref:'',photos:d.photos,time:Date.now(),reply:[]};
+  const p={id:'post-'+Date.now().toString(36)+'-'+(++postSeq),author:'me',kind:articleKinds.includes(v.kind)?v.kind:articleKinds[0],title:v.title,text:v.text,ref:getP(v.ref)?v.ref:'',photos:d.photos,time:Date.now(),likes:0,saves:0,reply:[]};
   posts.unshift(p);articleDrafts.delete(key);feedMode='全部';forumTab='community';
   routes[active][routes[active].length-1]={page:'thread',id:p.id};render();focusRouteHeading();
 }

@@ -13,7 +13,7 @@ ASSET_DIR = Path(__file__).resolve().parents[1] / "assets" / "planet" / "generat
 COMPOSE_ASSETS = {"compose-work":"work.webp", "compose-article":"article.webp"}
 POSES = ("guide","wave","listen","cheer","login-welcome","empty-works","mine-companion","empty-search")
 BACKGROUNDS = ("mine-banner","page-aura")
-ICONS3D = ("mentors","cert","inbox","liked","saved","recent","what","who","gain")
+ICONS3D = ("mentors","cert","inbox","liked","saved","recent","what","who","gain","cert-badge-3d","cert-student","cert-school","cert-company")
 AVATARS = tuple(f"avatar-{index}" for index in range(1, 7))
 
 
