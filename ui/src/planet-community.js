@@ -255,18 +255,6 @@ mine = function planetMine() {
     ['inbox', '我的私信', 'inbox', `${Object.keys(threads).length} 会话`]
   ];
   const shelf = communityFragment(profileShelf());
-  const historyIcons = {liked:'liked', saved:'saved', recent:'recent'};
-  for (const tab of shelf.content.querySelectorAll('[data-act="desk-mode"]')) {
-    const id = tab.dataset.id;
-    if (historyIcons[id]) tab.insertAdjacentHTML('afterbegin', planetIcon3d(historyIcons[id], 22, 'com-hist-ic'));
-  }
-  const empty = shelf.content.querySelector('.empty');
-  if (empty) {
-    const shelfIcon = empty.querySelector('svg');
-    if (shelfIcon) shelfIcon.remove();
-    const artKey = ['liked','saved','recent'].includes(deskMode) ? 'pose-empty-search' : 'pose-empty-works';
-    empty.insertAdjacentHTML('afterbegin', `<div class="com-mine-empty-art" aria-hidden="true">${planetAsset(artKey, '', '', true)}</div>`);
-  }
   return `<div class="com-page com-mine" data-shelf="${e(deskMode)}">
     <header class="com-mine-head"><h1 class="visually">个人中心</h1></header>
     <section class="com-profile profilecard">

@@ -14,7 +14,9 @@ const planetSectionRail = (() => {
       if(match){text.data=match[1]+' ';const count=document.createElement('span');count.className='shelf-total';count.textContent=match[2];b.append(count);}
     }
     const ink=document.createElement('i');ink.className='section-rail-ink';ink.setAttribute('aria-hidden','true');
-    rail.style.setProperty('--rail-x',`${100*(i+.5)/buttons.length}%`);rail.append(ink);
+    const rRect=rail.getBoundingClientRect(), bRect=buttons[i].getBoundingClientRect();
+    const centerX=rRect.width>0 ? (bRect.left-rRect.left+bRect.width/2) : 0;
+    rail.style.setProperty('--rail-x',rRect.width>0 ? `${centerX.toFixed(1)}px` : `${100*(i+.5)/buttons.length}%`);rail.append(ink);
     if(!motionPref.matches && prev?.kind===rail.className && prev.id!==buttons[i].dataset.id) {
       const dx=prev.x-(ink.getBoundingClientRect().left-rail.getBoundingClientRect().left);
       if(Math.abs(dx)>1)ink.animate?.([{transform:`translateX(${dx}px)`},{transform:'translateX(0)'}],

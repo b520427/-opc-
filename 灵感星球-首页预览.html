@@ -1765,102 +1765,107 @@ html,body{background:#e6edfb;color:var(--ink)}
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf {
   margin-top:12px;
-  padding:16px 14px 18px;
-  border:1px solid rgba(203,218,236,.55);
+  padding:0 0 14px;
+  border:1px solid rgba(18,31,51,.06);
   border-radius:20px;
   background:#fff;
-  box-shadow:0 2px 10px rgba(24,58,106,.04),0 1px 2px rgba(24,58,106,.025);
+  box-shadow:0 2px 12px rgba(15,31,56,.04),0 1px 2px rgba(15,31,56,.02);
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf > h2 {
-  font-size:17px;
+  margin:0;
+  padding:15px 16px 4px;
+  font-size:15.5px;
   font-weight:700;
-  color:#152946;
+  color:#13233b;
   letter-spacing:-.01em;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs {
-  margin-top:6px;
-  margin-bottom:10px;
-  border-bottom:1px solid #eaf0f8;
+  margin:0;
+  padding:0 8px;
+  border-bottom:1px solid #edf1f7;
+  background:#fff;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab {
   min-height:44px;
-  font-size:14.5px;
-  color:#5b708b;
+  padding:0 2px;
+  gap:3px;
+  font-size:13.5px;
+  font-weight:540;
+  color:#60738c;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active {
-  color:#152946;
+  color:#12233c;
   font-weight:700;
 }
+#jz-pocket-062.planet-app .com-mine .desk-tabs .tab .shelf-total {
+  font-size:11.5px;
+  font-weight:560;
+  color:#8a9bb2;
+  opacity:1;
+}
+#jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active .shelf-total {
+  color:#1e6ce6;
+  font-weight:680;
+}
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active::after {
-  width:22px;
-  left:calc(50% - 11px);
-  height:3px;
+  display:none;
+}
+#jz-pocket-062.planet-app .com-mine .desk-tabs .section-rail-ink {
+  width:18px;
+  margin-left:-9px;
+  height:2.5px;
+  bottom:0;
   border-radius:999px;
-  background:#1e73e8;
+  background:#1e6ce6;
 }
-#jz-pocket-062.planet-app .com-mine .content-history {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  padding:0 0 12px;
-  border-bottom:1px solid #eef3f9;
-}
-#jz-pocket-062.planet-app .com-mine .content-history-tab {
-  gap:6px;
-  min-height:44px;
-  padding:6px 8px;
-  border:1px solid #eaf1fa;
-  border-radius:12px;
-  background:#f7faff;
-  color:#435a76;
-  font-size:12.5px;
-  font-weight:580;
-  font-variant-numeric:tabular-nums;
-}
-#jz-pocket-062.planet-app .com-mine .content-history-tab .com-hist-ic {
-  width:22px;
-  height:22px;
-  object-fit:contain;
-  flex:none;
-}
-#jz-pocket-062.planet-app .com-mine .content-history-tab.active {
-  color:#1a67d2;
-  background:#eaf3ff;
-  border-color:#bdd8fb;
-  font-weight:650;
+#jz-pocket-062.planet-app .com-mine .profile-shelf :is(.profile-items,.content-articles,.content-drafts) {
+  padding:8px 14px 2px;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty {
-  min-height:210px;
-  padding:22px 12px 12px;
-  gap:8px;
+  min-height:0;
+  padding:28px 20px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:0;
 }
-#jz-pocket-062.planet-app .com-mine .com-mine-empty-art {
-  width:118px;
-  height:142px;
-  margin:0 auto 2px;
-}
-#jz-pocket-062.planet-app .com-mine .com-mine-empty-art img {
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  filter:drop-shadow(0 8px 14px rgba(28,69,128,.1));
+#jz-pocket-062.planet-app .com-mine .com-empty-badge {
+  width:48px;
+  height:48px;
+  margin-bottom:12px;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  background:#f3f6fb;
+  border:1px solid rgba(18,31,51,.06);
+  color:#5c7496;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty h3 {
-  font-size:16px;
+  margin:0;
+  font-size:15px;
   font-weight:680;
-  color:#152946;
+  color:#13233b;
+  line-height:1.4;
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf .empty p {
+  margin:5px 0 0;
+  max-width:260px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:#798ba4;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty .secondary {
-  min-height:44px;
-  margin-top:4px;
+  min-height:38px;
+  margin-top:16px;
   padding:0 22px;
   border:0;
-  border-radius:999px;
-  background:linear-gradient(135deg,#2d9bf8,#1c6fe3);
+  border-radius:11px;
+  background:#13233b;
   color:#fff;
-  font-size:14px;
-  font-weight:640;
-  box-shadow:0 5px 14px rgba(28,111,227,.25);
+  font-size:13.5px;
+  font-weight:620;
+  box-shadow:0 2px 8px rgba(19,35,59,.14);
 }
 
 /* Forum page */
@@ -7559,15 +7564,21 @@ function profileShelf(){
   const likes=[...liked].reverse().map(getP).filter(Boolean);
   const articles=posts.filter(post=>post.author==='me').sort((a,b)=>(b.time||0)-(a.time||0));
   const drafts=contentDraftEntries();
-  const shelves={works:[own,'作品','还没有发布作品'],articles:[articles,'文章','还没有发布文章'],drafts:[drafts,'草稿','没有未完成的草稿'],liked:[likes,'点赞','还没有点赞作品'],saved:[saved,'收藏','还没有收藏作品'],recent:[recent,'足迹','还没有试用记录']};
-  const [list,label,empty]=shelves[deskMode]||shelves.works;
-  const mainTabs=['works','articles','drafts'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
-  const historyTabs=['liked','saved','recent'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
+  const shelves={
+    works:[own,'作品','还没有发布作品','发布你的校园 AI 作品，让同学体验与交流'],
+    articles:[articles,'文章','还没有发布文章','分享使用体验、项目复盘或组队招新'],
+    drafts:[drafts,'草稿','没有未完成的草稿','写到一半的作品与文章会自动保存在这里'],
+    liked:[likes,'点赞','还没有点赞作品','在首页或广场发现喜欢的作品，随手点个赞'],
+    saved:[saved,'收藏','还没有收藏作品','收藏常用作品，方便随时回到这里打开'],
+    recent:[recent,'足迹','还没有试用记录','浏览或体验过的校园作品会按时间汇总在这里']
+  };
+  const [list,,empty,hint]=shelves[deskMode]||shelves.works;
+  const allTabs=['works','articles','drafts','liked','saved','recent'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
   let content;
-  if(deskMode==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty">${ic('file',26)}<h3>${empty}</h3><p>写到一半的作品和文章会保存在这里。</p></div>`;
-  else if(deskMode==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty">${ic('file',26)}<h3>${empty}</h3>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
-  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,deskMode==='works'?'管理':'查看',p.short)).join('')}</div>`:`<div class="empty">${ic(({works:'folder',liked:'heart',saved:'bookmark',recent:'clock'})[deskMode]||'folder',26)}<h3>${empty}</h3>${btn(deskMode==='works'?'publish':'profile-plaza',deskMode==='works'?'发布第一件作品':'去作品广场','arrow','','secondary')}</div>`;
-  return `<section class="section profile-shelf"><h2>我的内容</h2><div class="tabs desk-tabs" role="group" aria-label="我的内容分类">${chips(mainTabs,deskMode,'desk-mode','tab')}</div><div class="content-history" role="group" aria-label="我的浏览记录">${chips(historyTabs,deskMode,'desk-mode','content-history-tab')}</div>${['liked','saved','recent'].includes(deskMode)?`<h3 class="content-history-title">我的${label}</h3>`:''}${content}</section>`;
+  if(deskMode==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('file',22)}</span><h3>${empty}</h3><p>${hint}</p></div>`;
+  else if(deskMode==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('edit',22)}</span><h3>${empty}</h3><p>${hint}</p>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
+  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,deskMode==='works'?'管理':'查看',p.short)).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic(({works:'folder',liked:'heart',saved:'bookmark',recent:'clock'})[deskMode]||'folder',22)}</span><h3>${empty}</h3><p>${hint}</p>${btn(deskMode==='works'?'publish':'profile-plaza',deskMode==='works'?'发布第一件作品':'去作品广场','arrow','','secondary')}</div>`;
+  return `<section class="section profile-shelf"><h2>我的内容</h2><div class="tabs desk-tabs" role="group" aria-label="我的内容分类">${chips(allTabs,deskMode,'desk-mode','tab')}</div>${content}</section>`;
 }
 
 // Versioned trial evidence and the local mentor workspace.
@@ -9202,18 +9213,6 @@ mine = function planetMine() {
     ['inbox', '我的私信', 'inbox', `${Object.keys(threads).length} 会话`]
   ];
   const shelf = communityFragment(profileShelf());
-  const historyIcons = {liked:'liked', saved:'saved', recent:'recent'};
-  for (const tab of shelf.content.querySelectorAll('[data-act="desk-mode"]')) {
-    const id = tab.dataset.id;
-    if (historyIcons[id]) tab.insertAdjacentHTML('afterbegin', planetIcon3d(historyIcons[id], 22, 'com-hist-ic'));
-  }
-  const empty = shelf.content.querySelector('.empty');
-  if (empty) {
-    const shelfIcon = empty.querySelector('svg');
-    if (shelfIcon) shelfIcon.remove();
-    const artKey = ['liked','saved','recent'].includes(deskMode) ? 'pose-empty-search' : 'pose-empty-works';
-    empty.insertAdjacentHTML('afterbegin', `<div class="com-mine-empty-art" aria-hidden="true">${planetAsset(artKey, '', '', true)}</div>`);
-  }
   return `<div class="com-page com-mine" data-shelf="${e(deskMode)}">
     <header class="com-mine-head"><h1 class="visually">个人中心</h1></header>
     <section class="com-profile profilecard">
@@ -11550,7 +11549,9 @@ const planetSectionRail = (() => {
       if(match){text.data=match[1]+' ';const count=document.createElement('span');count.className='shelf-total';count.textContent=match[2];b.append(count);}
     }
     const ink=document.createElement('i');ink.className='section-rail-ink';ink.setAttribute('aria-hidden','true');
-    rail.style.setProperty('--rail-x',`${100*(i+.5)/buttons.length}%`);rail.append(ink);
+    const rRect=rail.getBoundingClientRect(), bRect=buttons[i].getBoundingClientRect();
+    const centerX=rRect.width>0 ? (bRect.left-rRect.left+bRect.width/2) : 0;
+    rail.style.setProperty('--rail-x',rRect.width>0 ? `${centerX.toFixed(1)}px` : `${100*(i+.5)/buttons.length}%`);rail.append(ink);
     if(!motionPref.matches && prev?.kind===rail.className && prev.id!==buttons[i].dataset.id) {
       const dx=prev.x-(ink.getBoundingClientRect().left-rail.getBoundingClientRect().left);
       if(Math.abs(dx)>1)ink.animate?.([{transform:`translateX(${dx}px)`},{transform:'translateX(0)'}],

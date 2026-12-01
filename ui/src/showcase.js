@@ -101,13 +101,19 @@ function profileShelf(){
   const likes=[...liked].reverse().map(getP).filter(Boolean);
   const articles=posts.filter(post=>post.author==='me').sort((a,b)=>(b.time||0)-(a.time||0));
   const drafts=contentDraftEntries();
-  const shelves={works:[own,'作品','还没有发布作品'],articles:[articles,'文章','还没有发布文章'],drafts:[drafts,'草稿','没有未完成的草稿'],liked:[likes,'点赞','还没有点赞作品'],saved:[saved,'收藏','还没有收藏作品'],recent:[recent,'足迹','还没有试用记录']};
-  const [list,label,empty]=shelves[deskMode]||shelves.works;
-  const mainTabs=['works','articles','drafts'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
-  const historyTabs=['liked','saved','recent'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
+  const shelves={
+    works:[own,'作品','还没有发布作品','发布你的校园 AI 作品，让同学体验与交流'],
+    articles:[articles,'文章','还没有发布文章','分享使用体验、项目复盘或组队招新'],
+    drafts:[drafts,'草稿','没有未完成的草稿','写到一半的作品与文章会自动保存在这里'],
+    liked:[likes,'点赞','还没有点赞作品','在首页或广场发现喜欢的作品，随手点个赞'],
+    saved:[saved,'收藏','还没有收藏作品','收藏常用作品，方便随时回到这里打开'],
+    recent:[recent,'足迹','还没有试用记录','浏览或体验过的校园作品会按时间汇总在这里']
+  };
+  const [list,,empty,hint]=shelves[deskMode]||shelves.works;
+  const allTabs=['works','articles','drafts','liked','saved','recent'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
   let content;
-  if(deskMode==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty">${ic('file',26)}<h3>${empty}</h3><p>写到一半的作品和文章会保存在这里。</p></div>`;
-  else if(deskMode==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty">${ic('file',26)}<h3>${empty}</h3>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
-  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,deskMode==='works'?'管理':'查看',p.short)).join('')}</div>`:`<div class="empty">${ic(({works:'folder',liked:'heart',saved:'bookmark',recent:'clock'})[deskMode]||'folder',26)}<h3>${empty}</h3>${btn(deskMode==='works'?'publish':'profile-plaza',deskMode==='works'?'发布第一件作品':'去作品广场','arrow','','secondary')}</div>`;
-  return `<section class="section profile-shelf"><h2>我的内容</h2><div class="tabs desk-tabs" role="group" aria-label="我的内容分类">${chips(mainTabs,deskMode,'desk-mode','tab')}</div><div class="content-history" role="group" aria-label="我的浏览记录">${chips(historyTabs,deskMode,'desk-mode','content-history-tab')}</div>${['liked','saved','recent'].includes(deskMode)?`<h3 class="content-history-title">我的${label}</h3>`:''}${content}</section>`;
+  if(deskMode==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('file',22)}</span><h3>${empty}</h3><p>${hint}</p></div>`;
+  else if(deskMode==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('edit',22)}</span><h3>${empty}</h3><p>${hint}</p>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
+  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,deskMode==='works'?'管理':'查看',p.short)).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic(({works:'folder',liked:'heart',saved:'bookmark',recent:'clock'})[deskMode]||'folder',22)}</span><h3>${empty}</h3><p>${hint}</p>${btn(deskMode==='works'?'publish':'profile-plaza',deskMode==='works'?'发布第一件作品':'去作品广场','arrow','','secondary')}</div>`;
+  return `<section class="section profile-shelf"><h2>我的内容</h2><div class="tabs desk-tabs" role="group" aria-label="我的内容分类">${chips(allTabs,deskMode,'desk-mode','tab')}</div>${content}</section>`;
 }
