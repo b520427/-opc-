@@ -193,40 +193,6 @@
 #jz-pocket-062.planet-app .ux-trio-item .planet-icon3d {width:30px;height:30px;object-fit:contain;margin-bottom:2px}
 #jz-pocket-062.planet-app .ux-trio-item strong {font-size:12px;font-weight:650;color:#152946;line-height:1.3}
 #jz-pocket-062.planet-app .ux-trio-item span {font-size:11px;line-height:1.35;color:#5e738d;overflow-wrap:anywhere}
-#jz-pocket-062.planet-app .ux-io-preview {
-  display:grid;
-  gap:8px;
-  margin-top:12px;
-  padding-top:12px;
-  border-top:1px solid #edf2f8;
-}
-#jz-pocket-062.planet-app .ux-io-row {
-  display:grid;
-  gap:4px;
-  padding:10px 12px;
-  border-radius:12px;
-  background:#f5f9ff;
-  border:1px solid #e4eefb;
-}
-#jz-pocket-062.planet-app .ux-io-row.is-out {
-  background:#f3faf8;
-  border-color:#d8efe8;
-}
-#jz-pocket-062.planet-app .ux-io-tag {
-  width:max-content;
-  font-size:11px;
-  font-weight:650;
-  color:#1d66c8;
-  letter-spacing:.02em;
-}
-#jz-pocket-062.planet-app .ux-io-row.is-out .ux-io-tag {color:#167a63}
-#jz-pocket-062.planet-app .ux-io-row p {
-  margin:0;
-  font-size:13.5px;
-  line-height:1.55;
-  color:#2b415e;
-  overflow-wrap:anywhere;
-}
 #jz-pocket-062.planet-app .ux-work-more {position:relative;flex:1;min-width:0}
 #jz-pocket-062.planet-app .ux-work-more>summary {list-style:none;width:100%}
 #jz-pocket-062.planet-app .ux-work-more>summary::marker,

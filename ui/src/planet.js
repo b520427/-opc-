@@ -53,21 +53,13 @@ function dockGlyph(i) {
   return planetIcon(['home','planet','forum','smile'][i],28);
 }
 const planetWorks = [
-  {id:'campus-ai',title:'校园智能助手',short:'一键查询课表、答疑、办事…',desc:'把常用校园信息整理在一起。当前为本机样例，可查看一份课程安排与办事清单；正式教务与模型服务尚未接入。',type:'智能体',college:'信息工程学院',task:'校园生活',author:'lin',art:'index',sample:'周三有什么课？',expected:'展示示例课程与上课地点，注明为本地样例。',tags:['校园','课程','课表','答疑','办事','助手'],heat:23000,count:0},
-  {id:'image-studio',title:'图像风格工坊',short:'一键生成多种风格…',desc:'浏览图片风格与创作样例。此处是前端展示作品，生成图片请使用已经部署在本机的生图工作台。',type:'网页',college:'艺术学院',task:'图像创作',author:'tang',art:'poster',sample:'为社团招新设计一张海报',expected:'整理主题、风格、构图与文案，形成可继续编辑的创作简报。',tags:['图片','生图','图像','海报','风格','设计'],heat:11000,count:0},
-  {id:'focus-timer',title:'学习专注计时器',short:'高效学习，从此开始',desc:'轻量专注工具作品。当前展示一份 25 分钟学习安排样例，不需要提供个人账号或学习数据。',type:'安卓应用',college:'管理学院',task:'学习效率',author:'nan',art:'grid',sample:'复习本周课程',expected:'25 分钟专注学习 + 5 分钟休息，写下一个明确任务。',tags:['学习','专注','计时','效率'],heat:845,count:0}
+  {id:'campus-ai',title:'校园智能助手',short:'一键查询课表、答疑、办事…',desc:'把常用校园信息整理在一起。当前为本机展示条目；正式教务与模型服务尚未接入。',type:'智能体',college:'信息工程学院',task:'校园生活',author:'lin',art:'index',tags:['校园','课程','课表','答疑','办事','助手'],heat:23000,count:0},
+  {id:'image-studio',title:'图像风格工坊',short:'一键生成多种风格…',desc:'浏览图片风格与创作方案。此处是前端展示作品，生成图片请使用已经部署在本机的生图工作台。',type:'网页',college:'艺术学院',task:'图像创作',author:'tang',art:'poster',tags:['图片','生图','图像','海报','风格','设计'],heat:11000,count:0},
+  {id:'focus-timer',title:'学习专注计时器',short:'高效学习，从此开始',desc:'轻量专注工具作品，适合 25 分钟番茄专注与课间休息节奏，不需要提供个人账号或学习数据。',type:'安卓应用',college:'管理学院',task:'学习效率',author:'nan',art:'grid',tags:['学习','专注','计时','效率'],heat:845,count:0}
 ];
 for (const p of planetWorks) {
   if (!getP(p.id)) works.push({...p,date:'2026-11-23',version:'1.0',delivery:'web',base:0,rise:0,reuse:0,last:false,change:'校园作品展示版。',source:'平台本地演示数据',license:'仅供校内演示',limits:'当前是本机预览，未接入正式账号、教务或模型服务。',exportAllowed:false});
-  samples[p.id]=['试用任务',p.sample];
 }
-const planetOldTrial = trial;
-trial = function(p,input) {
-  if(p.id==='campus-ai')return `本地样例 · 非实时教务数据\n任务：${input}\n周三 09:00—10:35 · 课程学习 · 示例教室 A201\n请以学校正式课表为准。`;
-  if(p.id==='image-studio')return `创作简报样例\n主题：${input}\n建议准备：作品用途、目标读者、标题和参考图。\n可在本机图片工作台继续生成图片。`;
-  if(p.id==='focus-timer')return `本地学习安排样例\n任务：${input}\n专注 25 分钟，休息 5 分钟。\n完成后记录一个收获与一个待解决问题。`;
-  return planetOldTrial(p,input);
-};
 const planetHomePicks = [
   ['campus-ai', '查课表、看办事清单'],
   ['image-studio', '为社团海报写创作简报'],

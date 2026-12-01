@@ -19,7 +19,7 @@ function restoreWorkspace(){
     const d=JSON.parse(snapshot||'null');
     if(!d||d.version!==1)return;
     if(Array.isArray(d.own)) for(const p of d.own){
-      if(!p||p.author!=='me'||typeof p.id!=='string'||!/^work-[0-9a-z-]+$/.test(p.id)||getP(p.id)||(p.url?!safeWorkUrl(p.url):!p.sample)||!types.includes(p.type)||!co.includes(p.college)||!Object.prototype.hasOwnProperty.call(covers,p.art)||!Array.isArray(p.tags)||!['title','short','desc','date'].every(k=>typeof p[k]==='string'))continue;
+      if(!p||p.author!=='me'||typeof p.id!=='string'||!/^work-[0-9a-z-]+$/.test(p.id)||getP(p.id)||(p.url&&!safeWorkUrl(p.url))||!types.includes(p.type)||!co.includes(p.college)||!Object.prototype.hasOwnProperty.call(covers,p.art)||!Array.isArray(p.tags)||!['title','short','desc','date'].every(k=>typeof p[k]==='string'))continue;
       works.push(p);
     }
     restoreStudio(d); restoreSocial(d); restoreCreation(d);

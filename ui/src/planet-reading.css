@@ -117,13 +117,6 @@
 .pr-feedback .choice-current { color:#206a63; }
 .pr-feedback .pr-field textarea { field-sizing:content; min-height:88px; max-height:210px; }
 .pr-page .demoout { padding:12px; background:#eef3ff; color:var(--ink); border:0; font-size:15px; line-height:1.7; white-space:pre-wrap; }
-.pr-notebook.pr-form { padding:18px 14px 28px; border:1px solid #fff; border-left:3px solid #7cb1ea; border-radius:4px 18px 18px 4px; background:var(--planet-glass); box-shadow:var(--planet-shadow); }
-.pr-notebook.pr-form>.pr-field { padding:0; border:0; box-shadow:none; background:none; }
-.pr-notebook.pr-form textarea { background:#f5f8ff; min-height:145px; }
-.pr-notebook>.pr-primary { justify-self:center; }
-.pr-output .demoout { background:none; padding:0 0 12px; }
-.pr-output .demoout>span { display:block; min-height:1em; padding:7px 0; }
-.pr-output .demoout>span+span { border-top:1px solid var(--pr-line); }
 .pr-action-pair { display:flex; flex-wrap:wrap; gap:7px; }
 .pr-action-pair>button { flex:1 1 auto; font-size:13px; }
 .pr-action-pair .ghost,.pr-external .feedback-button { color:#195eaa; border-radius:24px; border:1px solid #b7d1f4; min-height:44px; padding:6px 14px; }
@@ -132,7 +125,6 @@
 .pr-android-cover { margin-top:10px; position:relative; overflow:hidden; height:143px; border-radius:17px; background:linear-gradient(130deg,#b7d6ff,#dedaff); }
 .pr-android-cover>img { width:62%; }
 .pr-android-cover>.pr-mascot { position:absolute; inset:0 0 0 auto; width:44%; }
-.pr-sample .pr-card:nth-of-type(2) .demoout { background:#f2eeff; }
 
 .pr-page.pr-search { gap:11px; }
 .pr-review .pr-nav h1 { position:absolute; height:1px; width:1px; clip-path:inset(50%); overflow:hidden; }

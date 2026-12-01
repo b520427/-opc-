@@ -95,7 +95,7 @@ function focusRouteHeading(){
 function go(page,id=''){
   if(curr().page===page && curr().id===id)return;
   remember();const prior=curr(), entry={page,id};
-  if(page==='feedback'){const p=getP(id);entry.version=versionOf(p);entry.sample=p.sample;entry.expected=p.expected;if(prior.page==='experience'&&prior.id===id&&prior.run?.version===entry.version)entry.run=prior.run;}
+  if(page==='feedback'){const p=getP(id);entry.version=versionOf(p);}
   routes[active].push(entry);scrollPositions.delete(routeKey());
   if(page==='review')rating=mineReviews[id]?.n||0;if(page==='chat'){joinedReads.add(id);saveWorkspace()}
   render();focusRouteHeading();

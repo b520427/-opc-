@@ -53,7 +53,7 @@ workDossier = function readingDossier(p) {
   const feedback = evidenceFor(p.id);
   return `<section class="dossier pr-card"><header><h3 id="pr-dossier" tabindex="-1">${ic('file', 19)}试用档案</h3>
       <span class="pr-tag">v${e(versionOf(p))}</span></header>
-    ${readingFacts([['体验方式',p.url?'链接体验':'样例演示'],['用途',p.task],['输入样例',p.sample],['预期输出',p.expected],['模型与来源',p.source],['复用许可',p.license],['已知限制',p.limits]].filter(([,value])=>value))}</section>
+    ${readingFacts([['体验方式',p.delivery==='android'?'安卓下载':p.url?'链接体验':'联系作者'],['用途',p.task],['模型与来源',p.source],['复用许可',p.license],['已知限制',p.limits]].filter(([,value])=>value))}</section>
     <section class="dossier pr-card"><header><h3 id="pr-releases" tabindex="-1">${ic('book', 19)}版本记录</h3>
       ${btn('candidate', candidates.has(p.id) ? '查看指导记录' : '加入候选夹', 'folder', p.id, 'pr-inline')}</header>
       ${readingTimeline(releases, rev => `<div class="revision"><b>v${e(rev.version)}</b><time>${e(rev.date)}</time><p>${e(rev.change)}</p></div>`)}</section>
@@ -71,17 +71,13 @@ detail = function readingDetail(p) {
   const usersText = stats.users >= 10000 ? `${Number((stats.users / 10000).toFixed(1))}万` : stats.users.toLocaleString('zh-CN');
   const ratingVal = mean(p);
   const hasRating = ratingVal && ratingVal !== '暂无评分';
-  const deliveryLabel = p.delivery === 'android' ? '安卓应用' : p.url ? '网页直达' : '在线样例';
+  const deliveryLabel = p.delivery === 'android' ? '安卓应用' : p.url ? '网页直达' : '联系体验';
   const secondStat = stats.repeat > 0
     ? readingMetric('book', '跨日复用', stats.repeat, '人')
     : `<div class="pr-stat"><dt>当前版本</dt><dd>v${e(versionOf(p))}</dd></div>`;
   const thirdStat = hasRating
     ? readingMetric('star', '作品评分', ratingVal.replace(' 分', ''), '分')
     : `<div class="pr-stat"><dt>体验方式</dt><dd>${e(deliveryLabel)}</dd></div>`;
-  const ioPreview = (p.sample || p.expected) ? `<div class="ux-io-preview">
-    ${p.sample ? `<div class="ux-io-row"><span class="ux-io-tag">输入示例</span><p>${e(p.sample)}</p></div>` : ''}
-    ${p.expected ? `<div class="ux-io-row is-out"><span class="ux-io-tag">输出效果</span><p>${e(p.expected)}</p></div>` : ''}
-  </div>` : '';
   return `<div class="pr-page pr-detail">
     ${readingHeader('作品详情', `<button type="button" id="pr-share-work" class="pr-share-trigger" data-work-share="${e(p.id)}" aria-label="分享作品" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5.5 19.5 12 13 18.5V14c-4.4 0-7.3 1.8-9 4 0-6.1 3.7-9 9-9z"/></svg></button>`)}
     <div class="pr-detail-hero"><div class="pr-detail-cover">${cover(p, true)}</div>${readingMascot('reader')}
@@ -95,7 +91,7 @@ detail = function readingDetail(p) {
       <div class="ux-trio-item">${planetIcon3d('who', 30)}<strong>适用场景</strong><span>${e(p.task || p.college)}</span></div>
       <div class="ux-trio-item">${planetIcon3d('gain', 30)}<strong>怎么用</strong><span>${e(deliveryLabel)}</span></div>
     </section>
-    <section class="pr-card"><header><h3>作品介绍</h3></header><p class="pr-copy">${e(p.desc)}</p>${ioPreview}</section>
+    <section class="pr-card"><header><h3>作品介绍</h3></header><p class="pr-copy">${e(p.desc)}</p></section>
     <div class="detail-tools pr-actions">${saveButton(p)}${likeButton(p.id)}${copyButton('brief', '复制简介', p.id)}${btn('quote', '引用到论坛', 'forum', p.id, 'secondary')}
       ${p.author === 'me' ? btn('edit-work', '编辑作品', 'edit', p.id, 'secondary') : ''}</div>
     <nav class="pr-card pr-jumps" aria-label="作品内容">${readingJump('pr-dossier','试用档案','file')}${readingJump('pr-releases','版本记录','book')}${readingJump('pr-feedback','试用反馈','chat')}${readingJump('pr-comments','评分与评论','star')}</nav>
@@ -200,47 +196,32 @@ feedbackPage = function readingFeedback(p) {
   return `<div class="pr-page pr-form-page pr-feedback">${readingHeader('提交试用反馈')}
     <div class="pr-feedback-title">${readingWorkContext(p, draft.version)}${readingMascot('scribe')}</div>
     <form class="stack pr-form" data-form="feedback"><label class="field">试用结论<select name="kind">${selectOpts(['试用成功','发现问题','复测通过','复测仍有问题'],'试用成功')}</select></label>
-    ${readingFormLabel('input','输入或复现步骤',draft.run?.input || draft.sample,500,true)}
-    ${readingFormLabel('actual','实际结果',draft.run?.output,500,true)}
-    ${readingFormLabel('expected','预期行为',draft.expected,400)}
+    ${readingFormLabel('input','操作步骤或说明','',500,true)}
+    ${readingFormLabel('actual','实际结果','',500,true)}
+    ${readingFormLabel('expected','预期行为','',400)}
     <p class="formerror" role="alert"></p><button class="primary pr-primary" type="submit">保存版本反馈</button></form></div>`;
 };
 
 function readingExternalExperience(p) {
   const android = p.delivery === 'android';
   const url = safeWorkUrl(p.url);
+  const hasAddress = Boolean(p.url || android);
   return `<div class="pr-page pr-trial pr-external">${readingHeader(android ? '安卓下载' : '在线体验')}
     ${android ? `<div class="pr-android-stage">${readingWorkContext(p)}<div class="pr-android-cover">${cover(p, true)}${readingMascot()}</div></div>` :
       `${readingStage('在线体验', '')}${readingWorkContext(p)}`}
-    <section class="pr-card"><header><h3>${ic('link',18)}${p.url ? '作者填写的地址' : '作者下载地址（示意）'}</h3></header>
+    ${hasAddress ? `<section class="pr-card"><header><h3>${ic('link',18)}${p.url ? '作者填写的地址' : '作者下载地址（示意）'}</h3></header>
       <p class="demoout">${e(p.url || '/releases/huisheng/android-preview.apk')}</p>
       ${p.url ? copyButton('url','复制地址',p.id) : ''}
       ${url ? `<a class="primary external-work pr-primary" data-trial="${e(p.id)}" href="${e(url)}" target="_blank" rel="noopener noreferrer">${ic('exit',16)}在浏览器打开</a>`
-        : '<p class="pr-muted">这是示例地址，暂不提供应用下载。</p>'}</section>
+        : '<p class="pr-muted">这是示例地址，暂不提供应用下载。</p>'}</section>`
+      : `<section class="pr-card"><header><h3>${ic('link',18)}体验入口说明</h3></header>
+      <p class="pr-copy">作者暂未配置在线访问地址，可先私信作者了解体验方式或获取最新版本入口。</p>
+      ${p.author !== 'me' ? btn('dm','私信作者','chat',p.author,'pr-primary') : ''}</section>`}
     ${btn('feedback','提交试用反馈','note',p.id,'pr-primary')}</div>`;
 }
 
-function readingTrialResult(p, run) {
-  const output = run.output.split('\n').map(line => `<span>${e(line)}</span>`).join('');
-  return `<section class="pr-card pr-output" aria-label="样例输出">
-    <div class="demoout" role="status">${output}</div><div class="pr-action-pair">${copyButton('result','复制结果',p.id)}${btn('feedback','提交试用反馈','chat',p.id,'pr-primary')}</div></section>`;
-}
-
 experience = function readingExperience(p) {
-  if (p.delivery === 'android' || p.url) return readingExternalExperience(p);
-  if (p.author === 'me' || !samples[p.id]) {
-    return `<div class="pr-page pr-trial pr-sample">${readingHeader('样例演示')}
-      ${readingStage(p.title, `作者提供的样例 · v${versionOf(p)}`)}
-      <section class="pr-card"><header><h3>${ic('file',18)}输入样例</h3></header><p class="demoout">${e(p.sample || '作者尚未填写')}</p></section>
-      <section class="pr-card"><header><h3>${ic('book',18)}预期输出</h3></header><p class="demoout">${e(p.expected || '作者尚未填写')}</p></section>
-      ${btn('feedback','提交试用反馈','send',p.id,'pr-primary')}</div>`;
-  }
-  const run = curr().run?.version === versionOf(p) ? curr().run : null;
-  const [label, sample] = samples[p.id];
-  return `<div class="pr-page pr-trial ${run ? 'pr-result' : 'pr-input'}">${readingHeader('在线体验')}${readingStage(run ? '体验结果' : p.title, run ? `${p.title} · v${versionOf(p)}` : '作者入口 · 本地样例',run ? 'reader' : 'scribe')}
-    ${run ? readingTrialResult(p,run) : ''}
-    <form data-form="trial" class="stack pr-form pr-notebook">${readingFormLabel('sample', label, run?.input || p.sample || sample, 400, true)}
-    <button type="submit" class="secondary pr-primary">${ic('forward',16)}${p.id === 'poster' ? '预览版式' : '运行样例'}</button></form></div>`;
+  return readingExternalExperience(p);
 };
 
 planetAlternativeFeed = function readingHomeFeed() {

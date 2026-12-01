@@ -68,7 +68,7 @@ root.addEventListener('submit',ev=>{
         if(kind==='edit-work' && prior?.author!=='me')return;
         const url=safeWorkUrl(v.url);
         if(v.url&&!url){err('请填写有效的 HTTPS 地址。');return}
-        if(!url&&!prior?.sample){err('请填写作品的 HTTPS 体验或下载地址。');return}
+        if(!url){err('请填写作品的 HTTPS 体验或下载地址。');return}
         if(!types.includes(v.type)||!co.includes(v.college)){err('请选择有效的类型和学院。');return}
         const extra=publicationData(v,prior);
         if(!extra)return;
@@ -89,9 +89,6 @@ root.addEventListener('submit',ev=>{
         if(!saveWorkspace()){works.splice(works.findIndex(p=>p.id===id),1);err('保存失败，本机存储空间不足或不可用。填写内容和封面仍保留，请稍后重试。');return;}
         coverDrafts.delete(key);formDrafts.delete(key);flushCreationDrafts();routes[active][routes[active].length-1]={page:'detail',id};render();confirmation('作品已发布到本机');return;
       }
-      case 'trial':
-        if(!v.sample)return;
-        r.run={input:v.sample,output:trial(getP(r.id),v.sample),version:versionOf(getP(r.id))};recordTrial(r.id);render();return;
     }
   }finally{delete f.dataset.submitting}
 });

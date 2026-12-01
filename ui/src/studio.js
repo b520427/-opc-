@@ -154,7 +154,7 @@ function publicationData(v, prior) {
   }
   const key = routeKey();
   // Removed editor fields remain unchanged on historical works; a new work grants no export permission.
-  return {version:v.version, change:entry.change, task:v.task, sample:prior?.sample || '', expected:prior?.expected || '', license:prior?.license || '', limits:prior?.limits || '', source:v.source, exportAllowed:prior?.exportAllowed === true, coverData:validCover(coverDrafts.has(key)?coverDrafts.get(key):prior?.coverData), releases};
+  return {version:v.version, change:entry.change, task:v.task, license:prior?.license || '', limits:prior?.limits || '', source:v.source, exportAllowed:prior?.exportAllowed === true, coverData:validCover(coverDrafts.has(key)?coverDrafts.get(key):prior?.coverData), releases};
 }
 async function compressPhoto(file, signal){
   signal?.throwIfAborted();
@@ -221,7 +221,7 @@ function evidenceFor(id) {
 function workDossier(p) {
   const releases=p.releases?.length?p.releases:[{version:versionOf(p),date:p.date,change:p.change || '首次登记'}];
   const feedback=evidenceFor(p.id);
-  return `<section class="dossier"><div class="dossier-head"><h3>试用档案</h3><span class="version-tag">v${e(versionOf(p))}</span></div><dl class="fact-grid">${[['用途',p.task],['输入样例',p.sample],['预期输出',p.expected],['模型与来源',p.source],['复用许可',p.license],['已知限制',p.limits]].map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v || '作者尚未填写')}</dd></div>`).join('')}</dl>
+  return `<section class="dossier"><div class="dossier-head"><h3>试用档案</h3><span class="version-tag">v${e(versionOf(p))}</span></div><dl class="fact-grid">${[['用途',p.task],['模型与来源',p.source],['复用许可',p.license],['已知限制',p.limits]].map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v || '作者尚未填写')}</dd></div>`).join('')}</dl>
     <div class="dossier-head"><h3>版本记录</h3>${btn('candidate',candidates.has(p.id)?'查看指导记录':'加入候选夹','folder',p.id,'secondary')}</div>
     ${releases.map(rev=>`<div class="revision"><b>v${e(rev.version)}</b><span>${e(rev.change)}</span><time>${e(rev.date)}</time></div>`).join('')}</section>
     <section class="dossier"><div class="dossier-head"><h3>试用反馈 <small>${feedback.length}</small></h3>${btn('feedback','提交反馈','note',p.id,'ghost')}</div>${feedback.length?feedback.map(item=>`<details class="evidence"><summary><span class="version-tag">v${e(item.version)}</span><strong>${e(item.kind)}</strong><span>${e(getA(item.author || 'me').name)} · ${localDate(item.time)}</span></summary><dl class="fact-grid">${[['输入或步骤',item.input],['实际结果',item.actual],['预期行为',item.expected]].map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v || '未填写')}</dd></div>`).join('')}</dl></details>`).join(''):'<p class="muted">还没有反馈。试用后可以提交结果或复现步骤。</p>'}</section>`;
@@ -229,9 +229,9 @@ function workDossier(p) {
 function feedbackPage(p) {
   const draft=curr(), liveRun=draft.run;
   return `${top('提交试用反馈')}<div class="context-work">${cover(p)}<div><strong>${e(p.title)}</strong><small>v${e(draft.version)} · ${e(p.type)}</small></div></div><form class="stack studio-form" data-form="feedback"><label class="field">试用结论<select name="kind">${selectOpts(['试用成功','发现问题','复测通过','复测仍有问题'],'试用成功')}</select></label>
-    <label class="field">输入或复现步骤<textarea name="input" maxlength="500" required>${e(liveRun?.input || draft.sample || '')}</textarea></label>
-    <label class="field">实际结果<textarea name="actual" maxlength="500" required>${e(liveRun?.output || '')}</textarea></label>
-    <label class="field">预期行为<textarea name="expected" maxlength="400">${e(draft.expected)}</textarea></label><p class="formerror" role="alert"></p><button class="primary" type="submit">保存版本反馈</button></form>`;
+    <label class="field">操作步骤或说明<textarea name="input" maxlength="500" required></textarea></label>
+    <label class="field">实际结果<textarea name="actual" maxlength="500" required></textarea></label>
+    <label class="field">预期行为<textarea name="expected" maxlength="400"></textarea></label><p class="formerror" role="alert"></p><button class="primary" type="submit">保存版本反馈</button></form>`;
 }
 function mentorPage() {
   return `${top('导师候选夹')}<p class="page-hint">记录指导意见、约定复测，再为已获作者授权的作品导出项目卡。</p>${candidates.size?`<div class="candidate-list">${[...candidates].reverse().map(([id,item])=>{const p=getP(id);return `<article class="candidate-card"><div class="context-work">${cover(p)}<div><strong>${e(p.title)}</strong><small>${e(p.college)} · v${e(versionOf(p))}</small></div><span class="version-tag">${e(item.status)}</span></div><p>${e(item.note || '还没有指导意见')}</p><small>${item.due?'复测日期 '+e(item.due):'尚未约定复测日期'}</small><div class="detail-tools">${btn('guidance','编辑指导意见','note',id,'secondary')}${btn('open','作品档案','file',id,'ghost')}${p.exportAllowed?btn('project-card','预览项目卡','download',id,'ghost'):'<span class="muted">待作者授权导出</span>'}</div></article>`}).join('')}</div>`:`<div class="empty mentor-empty">${ic('folder',36)}<h3>还没有候选作品</h3><p>从作品档案加入候选，开始第一条指导记录。</p>${btn('profile-plaza','浏览作品广场','arrow','','primary')}</div>`}`;
