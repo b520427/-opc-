@@ -103,11 +103,65 @@
 .ac-project .project-paper{padding:18px;background:white}.ac-project .project-paper h2{font-size:23px}.ac-project .project-paper h3{clear:both;border-top:1px solid #dce6f6;padding-top:15px;margin-top:19px}
 .ac-paper-cover{float:left;margin:0 12px 6px 0;width:68px;height:74px}.ac-paper-cover img{width:100%;height:100%;object-fit:cover;border-radius:12px}
 .ac-project>.primary{width:100%;margin-top:12px}.ac-project .fact-grid{clear:both}
-.planet-app[data-page=login] main:has(.ac-login){display:block;padding:20px 17px}
-.ac-login .ac-login-mascot{display:grid;justify-items:center;align-items:end;padding-top:clamp(20px,8vh,85px)}
-.ac-login-mascot .ac-art{width:min(60%,220px);aspect-ratio:1.25;overflow:hidden}
-.ac-login .login-card{width:100%;margin:0 auto;padding:18px;max-width:none;display:block;text-align:left}
-.ac-login .login-card h1{margin:0;text-align:center;color:#213752;font-size:22px}.ac-login .login-card>p{text-align:center;font-size:14px;color:#526687;margin:4px 0}.ac-login .login-card .ac-form{margin-top:13px;gap:10px}
+#jz-pocket-062.planet-app[data-page=login] .app{background:#fff}
+#jz-pocket-062.planet-app[data-page=login] main:has(.ac-login){display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;place-items:normal;padding:0;background:#fff;overflow-x:clip}
+.ac-login{flex:1 0 auto;min-height:100%;display:flex;flex-direction:column;background:#fff;overflow-x:clip;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+.ac-login-hero{position:relative;flex:none;height:clamp(248px,39.5dvh,342px);background:radial-gradient(circle at 68% 66%,rgba(255,255,255,.86) 0%,rgba(255,255,255,.28) 40%,rgba(255,255,255,0) 70%),radial-gradient(circle at 18% 18%,rgba(198,229,255,.72) 0%,rgba(198,229,255,0) 54%),linear-gradient(180deg,#cce5ff 0%,#dbeeff 44%,#ecf6ff 80%,#f6faff 100%);overflow:hidden;isolation:isolate}
+.ac-login-slogan{position:absolute;z-index:2;top:clamp(18px,3.6dvh,32px);left:clamp(16px,5.2cqw,24px);display:flex;flex-direction:column;gap:2px;padding:11px 15px;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(241,248,255,.36));border:1px solid rgba(255,255,255,.78);box-shadow:0 10px 26px rgba(64,124,204,.10),inset 0 1px 0 rgba(255,255,255,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#18273e;font-size:clamp(14px,3.9cqw,15.5px);font-weight:500;line-height:1.42;letter-spacing:.01em;pointer-events:none}
+.ac-login-mascot{position:absolute;z-index:1;right:clamp(2px,1.5cqw,12px);bottom:-30px;width:clamp(198px,63.5cqw,262px);aspect-ratio:521/680;pointer-events:none}
+.ac-login-mascot .ac-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 22px rgba(45,103,196,.16))}
+.ac-login-mascot .planet-art{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+#jz-pocket-062.planet-app .ac-login .ac-login-sheet.login-card{position:relative;z-index:2;flex:1 0 auto;width:100%;max-width:none;margin:-28px 0 0;padding:32px clamp(20px,7.6cqw,34px) max(22px,var(--safe-bottom));border:0;border-radius:30px 30px 0 0;background:#fff;box-shadow:0 -10px 30px rgba(47,104,196,.07);display:flex;flex-direction:column;gap:0;text-align:left}
+.ac-login-heading{margin:0 0 24px}
+.ac-login .ac-login-sheet.login-card .ac-login-heading h1{margin:0;display:flex;flex-direction:column;gap:2px;text-align:left;color:#16253b;font-family:inherit;font-size:clamp(23px,6.7cqw,27px);font-weight:700;line-height:1.34;letter-spacing:-.015em}
+.ac-login-accent{display:block;width:38px;height:5px;margin-top:10px;border-radius:999px;background:linear-gradient(90deg,#266df8 0%,#4692ff 100%)}
+.ac-login .ac-login-form{margin:0;display:flex;flex-direction:column;gap:15px}
+.ac-login-pill{position:relative;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 16px 0 18px;border-radius:999px;border:1.25px solid #cfd8e6;background:#fff;transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease}
+.ac-login-pill:focus-within{border-color:#327cf9;background:#fff;box-shadow:0 0 0 3.5px rgba(50,124,249,.13)}
+.ac-login-icon{display:grid;place-items:center;flex:none;width:22px;height:22px;color:#1d2b3e}
+#jz-pocket-062.planet-app .ac-login-pill>input,#jz-pocket-062.planet-app .ac-login-pill>input:focus,#jz-pocket-062.planet-app .ac-login-pill>input:is([aria-invalid=true],:user-invalid){flex:1 1 auto;min-width:0;width:auto;height:46px;min-height:46px;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:0;color:#17263c;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+#jz-pocket-062.planet-app .ac-login-pill>input::placeholder{color:#97a2b3;opacity:1}
+.ac-login-inline-btn{flex:none;min-height:44px;padding:0 2px 0 8px;border:0;border-radius:999px;background:transparent;color:#2b6dd1;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;transition:color 140ms ease,opacity 140ms ease}
+.ac-login-inline-btn:hover{color:#1959bc}
+.ac-login-inline-btn:disabled{color:#8a9bb5;cursor:default}
+.ac-login-mode-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px 6px 0;font-size:12.5px;line-height:1.4}
+.ac-login-mode-tip{color:#6b7c96}
+.ac-login-inline-link{min-height:32px;padding:0 4px;border:0;background:transparent;color:#2b6dd1;font-family:inherit;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.ac-login .ac-login-error{margin:-4px 6px 0;font-size:13px;line-height:1.48;color:#d63c50}
+#jz-pocket-062.planet-app .ac-login .ac-login-submit{width:100%;min-height:54px;margin-top:8px;padding:12px 20px;border:0;border-radius:999px;background:linear-gradient(180deg,#3d88ff 0%,#246bf7 100%);color:#fff;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:.04em;box-shadow:0 10px 24px rgba(36,107,247,.30),inset 0 1px 0 rgba(255,255,255,.32);transition:transform 140ms ease,filter 140ms ease,box-shadow 140ms ease}
+#jz-pocket-062.planet-app .ac-login .ac-login-submit:hover{filter:brightness(1.03);box-shadow:0 12px 26px rgba(36,107,247,.34),inset 0 1px 0 rgba(255,255,255,.38)}
+#jz-pocket-062.planet-app .ac-login .ac-login-submit:active{transform:scale(.988)}
+#jz-pocket-062.planet-app .ac-login .ac-login-submit:disabled{opacity:.72}
+.ac-login-agree-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:0;margin-top:4px;color:#26354a;font-size:12.5px;line-height:1.5}
+.ac-login-agree-check{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;user-select:none}
+.ac-login-agree-check input{position:absolute;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
+.ac-login-radio{position:relative;flex:none;width:18px;height:18px;border-radius:50%;border:1.6px solid #3577eb;background:#fff;transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}
+.ac-login-agree-check input:checked+.ac-login-radio{border-color:#2b72f6;background:#2b72f6}
+.ac-login-agree-check input:checked+.ac-login-radio::after{content:'';position:absolute;left:5px;top:2.5px;width:5px;height:9px;border:solid #fff;border-width:0 1.9px 1.9px 0;transform:rotate(42deg)}
+.ac-login-agree-check input:focus-visible+.ac-login-radio{box-shadow:0 0 0 3px rgba(43,114,246,.24)}
+.ac-login-doc-link{display:inline-flex;align-items:center;min-height:32px;padding:0 1px;border:0;background:transparent;color:#1f3b64;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.5;cursor:pointer}
+.ac-login-doc-link:hover{color:#266df8}
+.ac-login-agree-sep{padding:0 1px;color:#26354a}
+.ac-login-notice{margin:4px 0 0;padding:10px 13px;border-radius:14px;background:#f2f7ff;border:1px solid #dbe8ff;color:#3b5478;font-size:12.5px;line-height:1.55}
+.ac-login-foot{margin-top:auto;padding-top:24px;display:flex;align-items:center;justify-content:center;gap:10px}
+.ac-login-foot-btn{min-height:40px;padding:0 6px;border:0;background:transparent;color:#8e9ab0;font-family:inherit;font-size:13.5px;font-weight:400;cursor:pointer;transition:color 140ms ease}
+.ac-login-foot-btn:hover{color:#327cf9}
+.ac-login-foot-sep{color:#d0d8e6;font-size:13px;user-select:none}
+@container (max-width:350px){
+  .ac-login-hero{height:218px}
+  .ac-login-slogan{top:14px;left:12px;padding:8px 12px;border-radius:13px;font-size:12.5px}
+  .ac-login-mascot{right:2px;bottom:-22px;width:176px}
+  #jz-pocket-062.planet-app .ac-login .ac-login-sheet.login-card{margin-top:-22px;padding:22px 18px max(16px,var(--safe-bottom));border-radius:26px 26px 0 0}
+  .ac-login-heading{margin-bottom:16px}
+  .ac-login .ac-login-sheet.login-card .ac-login-heading h1{font-size:22px}
+  .ac-login-pill{min-height:48px;padding:0 12px 0 14px;gap:8px}
+  #jz-pocket-062.planet-app .ac-login .ac-login-submit{min-height:48px;margin-top:4px;font-size:16px}
+  .ac-login-inline-btn{font-size:13px}
+  .ac-login-agree-row,.ac-login-doc-link{font-size:12px}
+  .ac-login-foot{padding-top:12px}
+}
+@keyframes ac-login-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4.5px,0)}}
+@media (prefers-reduced-motion:no-preference){.ac-login-mascot .ac-art{animation:ac-login-float 4.2s ease-in-out infinite}}
 .planet-directory .dir-empty{display:grid;justify-items:center;gap:8px;background:none;border:none}.dir-empty-art{width:125px;height:130px}.dir-empty-art img{object-fit:contain}.planet-directory .dir-empty p{font-size:14px;color:#526888;margin:0}
 .ac-page .mentor-empty{background:transparent;border:0;padding:0}.mentor-empty .ac-art{width:180px;height:150px}.ac-mentor-intro{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#536785;font-size:14px}.ac-mentor-intro .ac-art{width:78px;height:61px}
 .ac-page .candidate-card{overflow:hidden;margin:0 0 15px;padding:13px}.ac-candidate-work{display:flex;align-items:center;gap:12px}.ac-candidate-work h2{font-size:18px;line-height:1.4}.ac-candidate-work small,.ac-candidate-note{font-size:13px;color:#526587}.ac-candidate-cover{width:74px;height:76px;flex:none}.ac-candidate-cover img{width:100%;height:100%;object-fit:cover;border-radius:13px}

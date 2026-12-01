@@ -11,7 +11,7 @@ from PIL import Image, ImageOps
 ASSET_NAMES = ("hero", "discussion", "campus-ai", "image-studio", "focus-timer", "loader", "scribe", "reader","folder","lookup")
 ASSET_DIR = Path(__file__).resolve().parents[1] / "assets" / "planet" / "generated"
 COMPOSE_ASSETS = {"compose-work":"work.webp", "compose-article":"article.webp"}
-POSES = ("guide","wave","listen","cheer")
+POSES = ("guide","wave","listen","cheer","login-welcome")
 AVATARS = tuple(f"avatar-{index}" for index in range(1, 7))
 
 

@@ -184,8 +184,18 @@ async function verifyValue(value,salt) {
 async function localCredentials(kind) {
   const form=body.querySelector(`form[data-form="${kind}"]`);
   if (!form||passwordJob) return;
-  const data=new FormData(form), current=data.get('current'), next=data.get('next'), submit=form.querySelector('[type=submit]');
-  if (kind==='password' && (next.length<8 || next!==data.get('repeat'))) {err(next.length<8?'密码至少需要 8 位。':'两次输入的密码不一致。');return;}
+  const data=new FormData(form), current=String(data.get('current')??''), next=String(data.get('next')??''), submit=form.querySelector('[type=submit]');
+  if (kind==='login') {
+    const agree=form.elements.namedItem('agree');
+    if (agree && !agree.checked) {err('请先阅读并同意《用户协议》和《隐私政策》。');return;}
+    if (form.dataset.loginMode==='code') {
+      if (localSession.verifier) {err('当前本机预览账号已设置密码，请切换为密码登录进行验证。');return;}
+      const code=String(data.get('code')??'').trim();
+      if (!code) {err('请先获取并输入验证码（本机演示码 123456）。');return;}
+      if (code!=='123456') {err('验证码不正确，请输入本机演示验证码 123456。');return;}
+    }
+  }
+  if (kind==='password' && (next.length<8 || next!==String(data.get('repeat')??''))) {err(next.length<8?'密码至少需要 8 位。':'两次输入的密码不一致。');return;}
   passwordJob=true;submit.disabled=true;
   try {
     if (localSession.verifier && await verifyValue(current,localSession.salt)!==localSession.verifier) {if(form.isConnected)err('当前密码不正确。');return;}

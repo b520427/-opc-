@@ -418,14 +418,132 @@ projectCard=function planetProjectCard(p){
   }
   return `<div class="ac-page ac-project">${accountHead('校内项目卡')}${doc.innerHTML}</div>`;
 };
+const loginIcons={
+  user:'<svg class="ac-login-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M5.2 19.4c1.3-3.1 4-4.7 6.8-4.7s5.5 1.6 6.8 4.7"/></svg>',
+  shield:'<svg class="ac-login-ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.5-2.9 7.8-7 9.4-4.1-1.6-7-4.9-7-9.4V6l7-2.8Z"/><path d="m9.1 11.9 2.1 2.1 3.9-4.1"/></svg>'
+};
+const loginUi={mode:'password',account:'',code:'',agree:true,countdown:0,codeSent:false,notice:'',timer:0};
+function clearLoginTimer(){
+  if(loginUi.timer){clearInterval(loginUi.timer);loginUi.timer=0;}
+}
+function syncLoginSendButton(){
+  const sendBtn=body.querySelector('button[data-login-send]');
+  if(!sendBtn){clearLoginTimer();return;}
+  sendBtn.disabled=loginUi.countdown>0;
+  sendBtn.textContent=loginUi.countdown>0?`${loginUi.countdown}s 后重发`:'获取验证码';
+}
+function loginNoticeCopy(kind){
+  if(kind==='terms')return '《用户协议》说明：灵感星球当前为本机预览环境，账号会话与作品草稿均仅保存在当前浏览器本地。';
+  if(kind==='privacy')return '《隐私政策》说明：本机预览不上传账号、密码或个人创作数据，可随时在“设置”中管理本机会话。';
+  if(kind==='register')return localSession.verifier?`本机预览已内置账号“${me.name}”，输入当前本机密码即可进入灵感星球。`:`本机预览已内置演示账号“${me.name}”，无需单独注册，直接点击“登录”即可进入。`;
+  return localSession.verifier?'当前密码仅保存在本机浏览器存储中，如需重置可清除当前站点本地数据后重新预览。':'当前本机预览账号尚未设置密码，直接点击“登录”即可进入灵感星球。';
+}
+function mountLoginMarkup(){
+  const isCode=loginUi.mode==='code';
+  body.innerHTML=`<div class="ac-page ac-login">
+  <section class="ac-login-hero" aria-label="灵感星球欢迎横幅">
+    <div class="ac-login-slogan"><span>让每一次创作</span><span>都被看见</span></div>
+    <div class="ac-login-mascot">${accountArt('pose-login-welcome')}</div>
+  </section>
+  <section class="ac-login-sheet login-card">
+    <header class="ac-login-heading">
+      <h1><span>嗨！</span><span>欢迎来到灵感星球</span></h1>
+      <span class="ac-login-accent" aria-hidden="true"></span>
+    </header>
+    <form data-form="login" data-login-mode="${isCode?'code':'password'}" class="ac-form ac-login-form" novalidate>
+      <label class="ac-login-pill">
+        <span class="ac-login-icon" aria-hidden="true">${loginIcons.user}</span>
+        <input type="text" name="account" autocomplete="username" maxlength="48" placeholder="请输入校园账号 / 手机号" aria-label="校园账号或手机号" value="${e(loginUi.account)}">
+      </label>
+      <div class="ac-login-pill ac-login-pill-auth">
+        <span class="ac-login-icon" aria-hidden="true">${loginIcons.shield}</span>
+        ${isCode
+          ?`<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="请输入验证码" aria-label="登录验证码" value="${e(loginUi.code)}">
+            <button type="button" class="ac-login-inline-btn" data-login-send ${loginUi.countdown>0?'disabled':''}>${loginUi.countdown>0?`${loginUi.countdown}s 后重发`:'获取验证码'}</button>`
+          :`<input type="password" name="current" autocomplete="current-password" maxlength="128" placeholder="请输入登录密码" aria-label="登录密码">
+            <button type="button" class="ac-login-inline-btn" data-login-mode-toggle="code">验证码登录</button>`}
+      </div>
+      ${isCode
+        ?`<div class="ac-login-mode-row">
+            <span class="ac-login-mode-tip">${loginUi.codeSent?'本机演示码：123456（仅本地）':'本机预览不发送真实短信'}</span>
+            <button type="button" class="ac-login-inline-link" data-login-mode-toggle="password">密码登录</button>
+          </div>`:''}
+      <p class="formerror ac-login-error" role="alert"></p>
+      <button type="submit" class="primary ac-login-submit">登录</button>
+      <div class="ac-login-agree-row">
+        <label class="ac-login-agree-check">
+          <input type="checkbox" name="agree" ${loginUi.agree?'checked':''}>
+          <span class="ac-login-radio" aria-hidden="true"></span>
+          <span class="ac-login-agree-text">我已阅读并同意</span>
+        </label>
+        <button type="button" class="ac-login-doc-link" data-login-notice="terms">《用户协议》</button>
+        <span class="ac-login-agree-sep">和</span>
+        <button type="button" class="ac-login-doc-link" data-login-notice="privacy">《隐私政策》</button>
+      </div>
+      <p class="ac-login-notice" role="status"${loginUi.notice?'':' hidden'}>${e(loginUi.notice)}</p>
+    </form>
+    <footer class="ac-login-foot">
+      <button type="button" class="ac-login-foot-btn" data-login-notice="register">注册账号</button>
+      <span class="ac-login-foot-sep" aria-hidden="true">|</span>
+      <button type="button" class="ac-login-foot-btn" data-login-notice="forgot">忘记密码</button>
+    </footer>
+  </section></div>`;
+}
 renderLogin=function planetLogin(){
+  clearLoginTimer();
+  loginUi.mode='password';loginUi.code='';loginUi.agree=true;loginUi.countdown=0;loginUi.codeSent=false;loginUi.notice='';
   root.dataset.page='login';actionBar.hidden=true;body.dataset.viewKey='login';body.scrollTop=0;
   planetRouteShell.sync();
-  body.innerHTML=`<div class="ac-page ac-login">
-  <div class="ac-login-mascot">${accountArt('pose-cheer')}</div><section class="ac-panel login-card"><h1>登录</h1><p>${e(me.name)} · 本机预览账号</p>
-  <form data-form="login" class="stack ac-form">${localSession.verifier?accountPasswordField('current','本机密码','current-password'):''}
-  <p class="formerror" role="alert"></p><button type="submit" class="primary">进入灵感星球${ic('forward',17)}</button></form></section></div>`;
+  mountLoginMarkup();
 };
+body.addEventListener('input',ev=>{
+  const form=ev.target.closest('form[data-form="login"]');
+  if(!form)return;
+  if(ev.target.name==='account')loginUi.account=ev.target.value;
+  if(ev.target.name==='code')loginUi.code=ev.target.value;
+  err('');
+});
+body.addEventListener('change',ev=>{
+  const form=ev.target.closest('form[data-form="login"]');
+  if(!form||ev.target.name!=='agree')return;
+  loginUi.agree=ev.target.checked;
+  if(loginUi.agree)err('');
+});
+body.addEventListener('click',ev=>{
+  const loginBox=ev.target.closest('.ac-login');
+  if(!loginBox)return;
+  const toggle=ev.target.closest('button[data-login-mode-toggle]');
+  if(toggle){
+    loginUi.mode=toggle.dataset.loginModeToggle==='code'?'code':'password';
+    if(loginUi.mode==='password')clearLoginTimer();
+    loginUi.notice='';
+    mountLoginMarkup();
+    body.querySelector(`form[data-form="login"] [name="${loginUi.mode==='code'?'code':'current'}"]`)?.focus();
+    return;
+  }
+  const send=ev.target.closest('button[data-login-send]');
+  if(send){
+    if(loginUi.countdown>0)return;
+    loginUi.codeSent=true;loginUi.countdown=60;
+    const tip=body.querySelector('.ac-login-mode-tip');
+    if(tip)tip.textContent='本机演示码：123456（仅本地）';
+    syncLoginSendButton();
+    clearLoginTimer();
+    loginUi.timer=setInterval(()=>{
+      loginUi.countdown=Math.max(0,loginUi.countdown-1);
+      if(loginUi.countdown===0)clearLoginTimer();
+      syncLoginSendButton();
+    },1000);
+    err('');
+    return;
+  }
+  const noticeBtn=ev.target.closest('button[data-login-notice]');
+  if(noticeBtn){
+    loginUi.notice=loginNoticeCopy(noticeBtn.dataset.loginNotice);
+    const box=body.querySelector('.ac-login-notice');
+    if(box){box.textContent=loginUi.notice;box.hidden=false;}
+  }
+});
 mentorPage=function planetMentors(){
   if(!candidates.size)return `<div class="ac-page">${accountHead('导师候选夹')}<section class="ac-state mentor-empty">${accountArt('folder')}<h2>还没有候选作品</h2><p>从作品档案加入候选，开始第一条指导记录。</p>${btn('profile-plaza','浏览作品广场','arrow','','primary')}</section></div>`;
   return `<div class="ac-page">${accountHead('导师候选夹')}<div class="ac-mentor-intro"><span>指导意见、复测日期和授权项目卡</span>${accountArt('hero')}</div>
