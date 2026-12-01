@@ -2665,6 +2665,12 @@
 #jz-pocket-062.planet-app .com-publish .publish-optional > summary::-webkit-details-marker {
   display: none;
 }
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary > span {
+  margin-left: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1b3152;
+}
 #jz-pocket-062.planet-app .com-publish .publish-optional > summary small {
   margin-left: auto;
   font-size: 12px;
