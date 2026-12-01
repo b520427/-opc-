@@ -35,7 +35,7 @@ def verify(preview):
           m.addEventListener('scroll',()=>scrollPeak=Math.max(scrollPeak,m.scrollTop),{passive:true});
           m.addEventListener('touchmove',e=>{if(e.isTrusted)trustedMoves++},{passive:true});
           new MutationObserver(()=>feedStates.push(app.dataset.feedDock||'visible')).observe(app,{attributes:true,attributeFilter:['data-feed-dock']});
-          window.metrics=()=>({top:Math.round(m.scrollTop),height:m.clientHeight,content:m.scrollHeight,dockHeight:d.offsetHeight,
+          window.metrics=()=>({top:Math.round(m.scrollTop),height:m.clientHeight,content:m.scrollHeight,dockHeight:Math.round(d.offsetHeight + parseFloat(getComputedStyle(d).marginTop)),
            dockTop:Math.round(d.getBoundingClientRect().top),viewport:innerHeight,mainAtBottom:!!document.elementFromPoint(10,innerHeight-3)?.closest('main')});
         }""")
         def sample():

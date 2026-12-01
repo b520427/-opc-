@@ -15,13 +15,19 @@
 
 /* A visible dock owns the gesture inset. Once it slides away, the last feed
    card can still scroll clear of the system gesture region. */
-.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .com-page {
-  padding-bottom: 18px;
+#jz-pocket-062.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .com-page {
+  padding-bottom: 36px;
 }
-.planet-app[data-feed-dock="hidden"] main > .planet-home {
+#jz-pocket-062.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .planet-home {
+  padding-bottom: 42px;
+}
+#jz-pocket-062.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .planet-directory {
+  padding-bottom: 40px;
+}
+#jz-pocket-062.planet-app[data-feed-dock="hidden"] main > .planet-home {
   padding-bottom: max(28px, var(--safe-bottom));
 }
-.planet-app[data-feed-dock="hidden"] main > .planet-directory {
+#jz-pocket-062.planet-app[data-feed-dock="hidden"] main > .planet-directory {
   padding-bottom: max(20px, var(--safe-bottom));
 }
 
@@ -31,7 +37,9 @@
 #jz-pocket-062.planet-app:not([data-route-shell="root"]) .dockarea {
   display: none !important;
 }
-#jz-pocket-062.planet-app[data-route-covered] .dockarea {
+#jz-pocket-062.planet-app[data-route-covered] .dockarea,
+#jz-pocket-062.planet-app[data-route-covered] .dockarea .dock,
+#jz-pocket-062.planet-app[data-route-covered] .dockarea .dock-publish i {
   pointer-events: none;
 }
 #jz-pocket-062.planet-app[data-route-shell="task"][data-route-footer="none"] main {

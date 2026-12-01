@@ -7,8 +7,12 @@
   transition: margin-bottom 190ms cubic-bezier(.2,.68,.25,1), transform 190ms cubic-bezier(.2,.68,.25,1);
 }
 #jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea {
-  margin-bottom: calc(-1 * var(--feed-dock-space,80px));
+  margin-bottom: calc(-1 * (var(--feed-dock-space, 97px) - var(--dock-rise, 17px)));
   transform: translateY(22px); /* The raised Publish button protrudes above the dock. */
+  pointer-events: none;
+}
+#jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea .dock,
+#jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea .dock-publish i {
   pointer-events: none;
 }
 #jz-pocket-062.planet-app[data-dock-motion] .dockarea:has(:focus-visible) {transition:none!important}

@@ -2938,8 +2938,12 @@ html,body{background:#e6edfb;color:var(--ink)}
   transition: margin-bottom 190ms cubic-bezier(.2,.68,.25,1), transform 190ms cubic-bezier(.2,.68,.25,1);
 }
 #jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea {
-  margin-bottom: calc(-1 * var(--feed-dock-space,80px));
+  margin-bottom: calc(-1 * (var(--feed-dock-space, 97px) - var(--dock-rise, 17px)));
   transform: translateY(22px); /* The raised Publish button protrudes above the dock. */
+  pointer-events: none;
+}
+#jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea .dock,
+#jz-pocket-062.planet-app[data-feed-dock=hidden]:is([data-page=home],[data-page=discover],[data-page=forum]) .dockarea .dock-publish i {
   pointer-events: none;
 }
 #jz-pocket-062.planet-app[data-dock-motion] .dockarea:has(:focus-visible) {transition:none!important}
@@ -3324,8 +3328,12 @@ html,body{background:#e6edfb;color:var(--ink)}
 #jz-pocket-062.planet-app .dockarea {
   --dock-rise: 17px;
   --dock-publish-size: 56px;
+  position: relative;
+  z-index: 12;
+  margin-top: calc(-1 * var(--dock-rise));
   padding: var(--dock-rise) 0 env(safe-area-inset-bottom, 0px);
   background: linear-gradient(to bottom, transparent var(--dock-rise), #fff var(--dock-rise));
+  pointer-events: none;
 }
 #jz-pocket-062.planet-app .dock::before {
   content: '';
@@ -3355,6 +3363,7 @@ html,body{background:#e6edfb;color:var(--ink)}
   background: #fff;
   box-shadow: none;
   overflow: visible;
+  pointer-events: auto;
 }
 .planet-app .dock .track {
   align-items: stretch;
@@ -3737,13 +3746,19 @@ html,body{background:#e6edfb;color:var(--ink)}
 
 /* A visible dock owns the gesture inset. Once it slides away, the last feed
    card can still scroll clear of the system gesture region. */
-.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .com-page {
-  padding-bottom: 18px;
+#jz-pocket-062.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .com-page {
+  padding-bottom: 36px;
 }
-.planet-app[data-feed-dock="hidden"] main > .planet-home {
+#jz-pocket-062.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .planet-home {
+  padding-bottom: 42px;
+}
+#jz-pocket-062.planet-app[data-route-shell="root"]:not([data-feed-dock="hidden"]) main > .planet-directory {
+  padding-bottom: 40px;
+}
+#jz-pocket-062.planet-app[data-feed-dock="hidden"] main > .planet-home {
   padding-bottom: max(28px, var(--safe-bottom));
 }
-.planet-app[data-feed-dock="hidden"] main > .planet-directory {
+#jz-pocket-062.planet-app[data-feed-dock="hidden"] main > .planet-directory {
   padding-bottom: max(20px, var(--safe-bottom));
 }
 
@@ -3753,7 +3768,9 @@ html,body{background:#e6edfb;color:var(--ink)}
 #jz-pocket-062.planet-app:not([data-route-shell="root"]) .dockarea {
   display: none !important;
 }
-#jz-pocket-062.planet-app[data-route-covered] .dockarea {
+#jz-pocket-062.planet-app[data-route-covered] .dockarea,
+#jz-pocket-062.planet-app[data-route-covered] .dockarea .dock,
+#jz-pocket-062.planet-app[data-route-covered] .dockarea .dock-publish i {
   pointer-events: none;
 }
 #jz-pocket-062.planet-app[data-route-shell="task"][data-route-footer="none"] main {

@@ -3,8 +3,12 @@
 #jz-pocket-062.planet-app .dockarea {
   --dock-rise: 17px;
   --dock-publish-size: 56px;
+  position: relative;
+  z-index: 12;
+  margin-top: calc(-1 * var(--dock-rise));
   padding: var(--dock-rise) 0 env(safe-area-inset-bottom, 0px);
   background: linear-gradient(to bottom, transparent var(--dock-rise), #fff var(--dock-rise));
+  pointer-events: none;
 }
 #jz-pocket-062.planet-app .dock::before {
   content: '';
@@ -34,6 +38,7 @@
   background: #fff;
   box-shadow: none;
   overflow: visible;
+  pointer-events: auto;
 }
 .planet-app .dock .track {
   align-items: stretch;
