@@ -36,10 +36,11 @@ function accountMessageRows(entries, now) {
     const who = getA(id), msg = rows.at(-1), unread = !joinedReads.has(id) && !msg.mine;
     const date = messageDate(msg.time), day = date && messageDay(date, now);
     const time = date ? messageTime(date, day === '今天' ? messageClock(date) : day) : '<span>刚刚</span>';
+    const schoolTier = who.role === '高校' ? ' is-school' : who.role === '企业' ? ' is-company' : '';
     return `<button type="button" class="ac-conversation listrow${unread?' is-unread':''}" data-act="dm" data-id="${e(id)}">
       <span class="ac-list-avatar">${avatar(id)}<span class="ac-online-ring" aria-hidden="true"></span>${unread?'<span class="dot" role="img" aria-label="未读">1</span>':''}</span>
       <span class="ac-row-content">
-        <span class="ac-row-top"><span class="ac-peer-name"><strong>${e(who.name)}</strong>${messageIdentity(id)}<span class="ac-peer-school">${e(who.school)}</span></span><span class="ac-when">${time}</span></span>
+        <span class="ac-row-top"><span class="ac-peer-name"><strong>${e(who.name)}</strong>${messageIdentity(id)}<span class="ac-peer-school${schoolTier}">${e(who.school)}</span></span><span class="ac-when">${time}</span></span>
         <span class="ac-excerpt">${msg.mine?'<span class="ac-excerpt-me">我：</span>':''}${e(chatMessagePreview(msg))}</span>
       </span>
     </button>`;
@@ -443,7 +444,6 @@ certs = function planetCertList() {
     <section class="ac-cert-group" aria-label="在校学生基础身份认证">
       <div class="ac-cert-group-head">
         <h3>基础创作身份</h3>
-        <span>发作品必备 · 无蓝标</span>
       </div>
       <button class="ac-cert-student-card${studentPending?' is-pending':''}" type="button" data-act="cert" data-id="student">
         <div class="ac-cert-student-main">
@@ -469,20 +469,14 @@ certs = function planetCertList() {
       </div>
       <div class="ac-cert-official-card">
         <div class="ac-cert-specimen">
-          <div class="ac-cert-specimen-copy">
-            <div class="ac-cert-specimen-row">
-              <span class="ac-cert-specimen-avatar" aria-hidden="true">${e(officialKey ? me.initial : '校')}</span>
-              <div class="ac-cert-specimen-text">
-                <div class="ac-cert-specimen-name">
-                  <strong>${e(officialKey ? me.name : '高校 / 合作机构')}</strong>
-                  ${verifiedMark('me', false, officialRole)}
-                  <em class="ac-cert-specimen-tag${officialKey?' is-pending':''}">${officialKey?'审核中':'蓝标示意'}</em>
-                </div>
-                <p>${e(officialKey ? authStates[officialKey] : '通过审核后，官方蓝标将在主页、帖子、评论与私信全站展示')}</p>
-              </div>
+          <span class="ac-cert-specimen-gem" aria-hidden="true">${planetIcon3d('cert-badge-3d', 36)}</span>
+          <div class="ac-cert-specimen-text">
+            <div class="ac-cert-specimen-name">
+              <strong>${e(officialKey ? me.name : '全站官方蓝标标识')}</strong>
+              ${officialKey ? `${verifiedMark('me', false, officialRole)}<em class="ac-cert-specimen-tag is-pending">审核中</em>` : ''}
             </div>
+            <p>${e(officialKey ? authStates[officialKey] : '通过高校或企业审核后，昵称旁将点亮官方蓝标，在主页、帖子、评论与私信全站可见')}</p>
           </div>
-          <span class="ac-cert-specimen-gem" aria-hidden="true">${planetIcon3d('cert-badge-3d', 40)}</span>
         </div>
         <div class="ac-cert-official-list">
           ${officialChannels.map(id=>{

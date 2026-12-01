@@ -16,46 +16,158 @@ publishPage = function planetPublish(work) {
   const form = page.content.querySelector('form');
   const intro = form.querySelector('.form-note');
   const head = page.content.querySelector('header');
-  intro.textContent='作品与封面保存在本机。标有“必填”的项目需要填写，其他信息可稍后补充。';
-  head.after(intro);
-  head.insertAdjacentHTML('afterend', `<div class="creation-save-line">${draftSaveStatus()}</div>`);
+  if (intro) intro.remove();
+  head.insertAdjacentHTML('beforeend', `<span class="compose-draft-pill creation-save-line">${draftSaveStatus()}</span>`);
   const fields=formDrafts.get(routeKey());
   if(fields)for(const [name,value]of Object.entries(fields)){
     const control=form.elements.namedItem(name);if(control&&control.type!=='file')control.value=value;
   }
-  const section=(title,className='com-fields')=>{
-    const node=document.createElement('section');node.className=className;
-    node.innerHTML=`<h2>${e(title)}</h2>`;return node;
+  const titleLabel = form.querySelector('[name=title]').closest('label');
+  const shortLabel = form.querySelector('[name=short]').closest('label');
+  const descLabel = form.querySelector('[name=desc]').closest('label');
+  const urlLabel = form.querySelector('[name=url]').closest('label');
+  const versionLabel = form.querySelector('[name=version]').closest('label');
+  const filterRow = form.querySelector('[name=type]').closest('.filterrow');
+  const uploadRow = form.querySelector('.upload-row');
+
+  const titleInput = titleLabel.querySelector('input');
+  const shortInput = shortLabel.querySelector('input');
+  const descArea = descLabel.querySelector('textarea');
+  const urlInput = urlLabel.querySelector('input');
+  const typeSelect = form.querySelector('select[name=type]');
+
+  titleInput.placeholder = '给作品起个一眼记住的名字…';
+  shortInput.placeholder = '一句话说明它能帮同学解决什么问题…';
+  descArea.placeholder = '介绍一下核心功能、使用场景，或你打磨过的关键细节…';
+  descArea.rows = 5;
+  urlInput.placeholder = 'https:// 填写体验或下载地址';
+
+  const wrapCanvasField = (label, cls, key, max) => {
+    const control = label.querySelector('input,textarea');
+    const labelText = [...label.childNodes].filter(n => n !== control).map(n => n.textContent).join('').trim();
+    label.className = `field ${cls}`;
+    label.replaceChildren();
+    const sr = document.createElement('span');
+    sr.className = 'visually';
+    sr.textContent = labelText;
+    const counter = document.createElement('span');
+    counter.className = 'compose-counter';
+    counter.dataset.publishCount = key;
+    counter.textContent = `${Array.from(control.value || '').length}/${max}`;
+    label.append(sr, control, counter);
   };
-  const basics=section('基本信息');
-  basics.append(form.querySelector('[name=title]').closest('label'),form.querySelector('[name=short]').closest('label'),form.querySelector('[name=type]').closest('.filterrow'));
-  const experience=section('作品介绍与体验');
-  experience.append(form.querySelector('[name=desc]').closest('label'),form.querySelector('[name=url]').closest('label'));
-  const coverPanel = document.createElement('section');
-  coverPanel.className = 'com-cover-panel';
-  coverPanel.innerHTML = `<h2>${ic('photo',17)}作品封面<span class="cover-required">必填</span></h2>`;
-  coverPanel.append(form.querySelector('.upload-row'));
-  const version=section('版本信息','editor-group');
-  version.append(form.querySelector('[name=version]').closest('label'));
-  const optional=document.createElement('details');optional.className='creation-optional';
-  optional.innerHTML='<summary>补充信息<span>选填</span></summary><div class="creation-optional-fields"></div>';
-  for(const name of ['task','change','source'])optional.lastElementChild.append(form.querySelector(`[name="${name}"]`).closest('label'));
-  const optionalDraft=['task','change','source'].some(name=>fields?.[name]?.trim());
-  optional.open=Boolean(optionalDraft);
-  const error=form.querySelector('.formerror'),submit=form.querySelector('[type=submit]');
-  form.replaceChildren(basics,experience,coverPanel,version,optional,error,submit);
-  for(const field of form.querySelectorAll('label.field')){
-    const control=field.querySelector('input,textarea,select');if(!control)continue;
-    const required=control.required||['type','college'].includes(control.name);
-    const caption=document.createElement('span');caption.className='creation-field-label';
-    const nodes=[...field.childNodes].filter(node=>node!==control);
-    const labelText=nodes.map(node=>node.textContent).join('').trim();
-    for(const node of nodes)node.remove();
-    caption.innerHTML=`<span>${e(labelText)}</span> <small>${required?'必填':'选填'}</small>`;
-    field.prepend(caption);
+  wrapCanvasField(titleLabel, 'publish-title-field', 'title', 26);
+  wrapCanvasField(shortLabel, 'publish-short-field', 'short', 65);
+  wrapCanvasField(descLabel, 'publish-body-field', 'desc', 600);
+
+  const canvas = document.createElement('section');
+  canvas.className = 'publish-canvas';
+  const coverBlock = document.createElement('div');
+  coverBlock.className = 'publish-cover-block';
+  coverBlock.innerHTML = `<div class="media-line"><strong>${ic('photo',16)}作品封面</strong><small class="cover-required">必填</small></div>`;
+  coverBlock.append(uploadRow);
+  canvas.append(titleLabel, shortLabel, descLabel, coverBlock);
+
+  const metaCard = document.createElement('section');
+  metaCard.className = 'publish-meta-card';
+  const currentType = typeSelect?.value || types[0];
+  const quickTypes = document.createElement('div');
+  quickTypes.className = 'compose-quick-topics publish-quick-types';
+  quickTypes.setAttribute('role', 'group');
+  quickTypes.setAttribute('aria-label', '快速选择作品类型');
+  quickTypes.innerHTML = `<span class="compose-quick-label">${ic('hash',14)}类型</span>${types.map(t => `<button type="button" class="compose-topic-chip${currentType===t?' active':''}" data-publish-type="${e(t)}" aria-pressed="${currentType===t}">${e(t)}</button>`).join('')}`;
+  const selectWrap = document.createElement('div');
+  selectWrap.className = 'compose-select-rows publish-select-rows';
+  selectWrap.append(filterRow);
+
+  const formatMetaField = (label, required) => {
+    const control = label.querySelector('input,textarea,select');
+    if (!control) return;
+    const nodes = [...label.childNodes].filter(n => n !== control);
+    const text = nodes.map(n => n.textContent).join('').trim();
+    for (const n of nodes) n.remove();
+    const caption = document.createElement('span');
+    caption.className = 'publish-field-head';
+    caption.innerHTML = `<span>${e(text)}</span><small>${required?'必填':'选填'}</small>`;
+    label.prepend(caption);
+  };
+  formatMetaField(urlLabel, Boolean(urlInput.required));
+  formatMetaField(versionLabel, true);
+
+  const linkGrid = document.createElement('div');
+  linkGrid.className = 'publish-link-grid';
+  linkGrid.append(urlLabel, versionLabel);
+  metaCard.append(quickTypes, selectWrap, linkGrid);
+
+  const optional = document.createElement('details');
+  optional.className = 'creation-optional publish-optional';
+  optional.innerHTML = `<summary><span>补充信息</span><small>用途、改动与来源 · 选填</small>${ic('chevron',15)}</summary><div class="creation-optional-fields"></div>`;
+  for (const name of ['task','change','source']) {
+    const lbl = form.querySelector(`[name="${name}"]`).closest('label');
+    formatMetaField(lbl, false);
+    optional.lastElementChild.append(lbl);
   }
+  const optionalDraft = ['task','change','source'].some(name => fields?.[name]?.trim());
+  optional.open = Boolean(optionalDraft);
+
+  const error = form.querySelector('.formerror');
+  const submit = form.querySelector('[type=submit]');
+  submit.innerHTML = `${ic('send',16)}${work ? '保存修改' : '发布作品'}`;
+  const foot = document.createElement('div');
+  foot.className = 'editor-foot';
+  foot.innerHTML = `<div class="editor-foot-meta"><span class="editor-dot" aria-hidden="true"></span><small>${draftSaveStatus()}</small></div>`;
+  foot.append(submit);
+
+  form.replaceChildren(canvas, metaCard, optional, error, foot);
   return `<div class="com-page com-publish${work ? ' com-edit' : ''}">${page.innerHTML}</div>`;
 };
+
+body.addEventListener('input', ev => {
+  const form = ev.target.form;
+  if (!form || !['publish','edit-work'].includes(form.dataset.form)) return;
+  const maxMap = {title: 26, short: 65, desc: 600};
+  const max = maxMap[ev.target.name];
+  if (!max) return;
+  const badge = form.querySelector(`[data-publish-count="${ev.target.name}"]`);
+  if (badge) badge.textContent = `${Array.from(ev.target.value || '').length}/${max}`;
+});
+
+body.addEventListener('click', ev => {
+  const chip = ev.target.closest('button[data-publish-type]');
+  if (!chip) return;
+  const form = chip.closest('form');
+  const select = form?.querySelector('select[name=type]');
+  if (!select) return;
+  const val = chip.dataset.publishType;
+  select.value = val;
+  for (const btnNode of form.querySelectorAll('button[data-publish-type]')) {
+    const activeChip = btnNode.dataset.publishType === val;
+    btnNode.classList.toggle('active', activeChip);
+    btnNode.setAttribute('aria-pressed', String(activeChip));
+  }
+  const block = form.querySelector('.choice-block[data-choice="type"]');
+  if (block) {
+    const cur = block.querySelector('.choice-current');
+    if (cur) cur.textContent = val;
+    for (const opt of block.querySelectorAll('.choice-option')) {
+      const checked = opt.textContent.trim() === val;
+      opt.setAttribute('aria-checked', String(checked));
+      opt.classList.toggle('active', checked);
+    }
+  }
+  select.dispatchEvent(new Event('change', {bubbles: true}));
+  select.dispatchEvent(new Event('input', {bubbles: true}));
+});
+
+body.addEventListener('change', ev => {
+  if (ev.target.name !== 'type' || !ev.target.form || !['publish','edit-work'].includes(ev.target.form.dataset.form)) return;
+  const val = ev.target.value;
+  for (const btnNode of ev.target.form.querySelectorAll('button[data-publish-type]')) {
+    const activeChip = btnNode.dataset.publishType === val;
+    btnNode.classList.toggle('active', activeChip);
+    btnNode.setAttribute('aria-pressed', String(activeChip));
+  }
+});
 
 const communityUpgradeChoices = upgradeChoices;
 upgradeChoices = function communityChoiceLabels() {

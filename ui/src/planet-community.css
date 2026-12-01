@@ -2374,3 +2374,340 @@
   font-weight: 720;
   box-shadow: 0 6px 16px rgba(36, 104, 242, 0.28);
 }
+
+/* Remove stray rail underline under segmented forum pill tabs */
+#jz-pocket-062.planet-app .com-forum .forum-tabs .section-rail-ink {
+  display: none;
+}
+
+/* Commercial Publish Work Canvas (Unified with Compose Article) */
+#jz-pocket-062.planet-app:has(.com-compose),
+#jz-pocket-062.planet-app main:has(.com-compose),
+#jz-pocket-062.planet-app:has(.com-publish),
+#jz-pocket-062.planet-app main:has(.com-publish) {
+  background: #f4f7fc;
+}
+#jz-pocket-062.planet-app .com-publish {
+  background: #f4f7fc;
+  min-height: 100%;
+  padding: 0 0 96px;
+}
+#jz-pocket-062.planet-app .com-publish > .bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 54px;
+  margin: 0;
+  padding: max(8px, env(safe-area-inset-top)) 14px 8px;
+  background: rgba(246, 249, 255, 0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid #e3ecf8;
+}
+#jz-pocket-062.planet-app .com-publish > .bar h1 {
+  font-size: 17px;
+  font-weight: 740;
+  color: #142848;
+}
+#jz-pocket-062.planet-app .com-publish > .bar .creation-save-line {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #edf5ff;
+  color: #3f6391;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+#jz-pocket-062.planet-app .com-publish .work-form {
+  padding: 14px;
+  gap: 12px;
+}
+.publish-canvas,
+.publish-meta-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eef9;
+  box-shadow: 0 6px 20px rgba(27, 64, 128, 0.045);
+}
+#jz-pocket-062.planet-app .com-publish .publish-title-field,
+#jz-pocket-062.planet-app .com-publish .publish-short-field,
+#jz-pocket-062.planet-app .com-publish .publish-body-field {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+#jz-pocket-062.planet-app .com-publish .publish-title-field input {
+  min-height: 44px;
+  padding: 4px 48px 12px 0;
+  border: 0;
+  border-bottom: 1px solid #edf2fa;
+  border-radius: 0;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 740;
+  color: #132544;
+  box-shadow: none;
+}
+#jz-pocket-062.planet-app .com-publish .publish-title-field input::placeholder {
+  color: #96a8c0;
+  font-weight: 600;
+}
+#jz-pocket-062.planet-app .com-publish .publish-short-field input {
+  min-height: 42px;
+  padding: 4px 48px 10px 0;
+  border: 0;
+  border-bottom: 1px solid #edf2fa;
+  border-radius: 0;
+  background: transparent;
+  font-size: 14.5px;
+  font-weight: 540;
+  color: #213657;
+  box-shadow: none;
+}
+#jz-pocket-062.planet-app .com-publish .publish-short-field input::placeholder,
+#jz-pocket-062.planet-app .com-publish .publish-body-field textarea::placeholder {
+  color: #96a8c0;
+}
+#jz-pocket-062.planet-app .com-publish .publish-body-field textarea {
+  min-height: 118px;
+  padding: 6px 0 22px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1f3352;
+  resize: none;
+  box-shadow: none;
+}
+#jz-pocket-062.planet-app .com-publish :is(.publish-title-field input, .publish-short-field input, .publish-body-field textarea):focus-visible {
+  outline: none;
+  border-bottom-color: #2468f2;
+}
+.publish-body-field .compose-counter {
+  bottom: 0;
+}
+.publish-cover-block {
+  padding-top: 12px;
+  border-top: 1px solid #eff4fb;
+  display: grid;
+  gap: 10px;
+}
+.publish-cover-block .media-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.publish-cover-block .media-line strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #263d5f;
+}
+.publish-cover-block .media-line strong svg {
+  color: #2468f2;
+}
+.publish-cover-block .cover-required {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #1f6feb;
+  font-size: 11px;
+  font-weight: 660;
+}
+#jz-pocket-062.planet-app .com-publish .upload-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px;
+  border-radius: 15px;
+  background: #f8fbff;
+  border: 1.5px dashed #c7daf5;
+}
+#jz-pocket-062.planet-app .com-publish .upload-row.has-cover {
+  border-style: solid;
+  border-color: #dbe8fa;
+  background: #fafcff;
+}
+#jz-pocket-062.planet-app .com-publish .cover-preview {
+  flex: 0 0 96px;
+  width: 96px;
+  height: 76px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #edf3fb;
+  border: 1px solid #dde9f8;
+}
+#jz-pocket-062.planet-app .com-publish .cover-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 11.5px;
+  color: #6b819e;
+  gap: 4px;
+}
+#jz-pocket-062.planet-app .com-publish .cover-upload-copy {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+#jz-pocket-062.planet-app .com-publish .upload-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: fit-content;
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cfe0f7;
+  color: #165fd4;
+  font-size: 12.5px;
+  font-weight: 680;
+  box-shadow: 0 2px 6px rgba(36, 104, 242, 0.08);
+}
+#jz-pocket-062.planet-app .com-publish .cover-upload-copy small {
+  font-size: 11.5px;
+  color: #778ba6;
+  line-height: 1.4;
+}
+#jz-pocket-062.planet-app .com-publish .publish-select-rows .filterrow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+#jz-pocket-062.planet-app .com-publish .publish-select-rows .choice-block {
+  border: 1px solid #e5eef9;
+  border-radius: 14px;
+  background: #f8fbff;
+}
+#jz-pocket-062.planet-app .com-publish .publish-select-rows .choice-head {
+  min-height: 46px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.publish-link-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eff4fb;
+}
+.publish-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 660;
+  color: #273e61;
+}
+.publish-field-head small {
+  font-size: 11px;
+  font-weight: 560;
+  color: #8295ae;
+}
+#jz-pocket-062.planet-app .com-publish :is(.publish-link-grid, .publish-optional) .field {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+#jz-pocket-062.planet-app .com-publish :is(.publish-link-grid, .publish-optional) .field input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e3edf9;
+  border-radius: 12px;
+  background: #f8fbff;
+  font-size: 14px;
+  color: #162b4c;
+}
+#jz-pocket-062.planet-app .com-publish :is(.publish-link-grid, .publish-optional) .field input:focus-visible {
+  outline: none;
+  border-color: #2468f2;
+  background: #ffffff;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional {
+  margin: 0;
+  padding: 0;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #e5eef9;
+  box-shadow: 0 6px 20px rgba(27, 64, 128, 0.04);
+  overflow: hidden;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1b3152;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary::before,
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary::after {
+  display: none;
+  content: none;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary::-webkit-details-marker {
+  display: none;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary small {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: #7c90ac;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional > summary svg {
+  color: #8aa0bd;
+  transition: transform 160ms ease;
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional[open] > summary svg {
+  transform: rotate(90deg);
+}
+#jz-pocket-062.planet-app .com-publish .publish-optional .creation-optional-fields {
+  display: grid;
+  gap: 12px;
+  padding: 4px 16px 16px;
+  border-top: 1px solid #eff4fb;
+}
+#jz-pocket-062.planet-app .com-publish .editor-foot {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid #e3ecf8;
+  box-shadow: 0 -4px 18px rgba(24, 58, 112, 0.06);
+}
+#jz-pocket-062.planet-app .com-publish .editor-foot .primary {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2fb0ff 0%, #2468f2 100%);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 720;
+  box-shadow: 0 6px 16px rgba(36, 104, 242, 0.28);
+}
