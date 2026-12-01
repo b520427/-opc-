@@ -1,12 +1,6 @@
 /* Homepage navigation is the first row, not a second toolbar below the banner. */
 .planet-home .planet-header{padding-top:8px;gap:6px;align-items:center}
 .planet-home .planet-header .planet-tabs{flex:1;min-width:0;margin:0;gap:8px}
-.planet-home .planet-header .planet-filter{position:relative;isolation:isolate;min-width:44px;min-height:44px;padding:0 11px;border:0;border-radius:11px;background:transparent;box-shadow:none;color:#2c4260;font-size:13px;font-weight:560;gap:5px}
-.planet-home .planet-header .planet-filter::before{content:'';position:absolute;inset:5px 0;border-radius:10px;background:#ffffffcc;border:1px solid #d7e2f1e6;box-shadow:0 1px 3px rgba(24,52,96,.05);z-index:-1;transition:background-color 160ms ease,border-color 160ms ease}
-.planet-home .planet-header .planet-filter.is-active{color:#1b5eb0}
-.planet-home .planet-header .planet-filter.is-active::before{background:#eaf2ff;border-color:#b8d4fa}
-.planet-home .planet-header .planet-filter:active::before{background:#e4effd;border-color:#b8d4fa}
-.planet-home .planet-header .planet-filter svg{width:16px;height:16px}
 .planet-home .planet-header .planet-notification{flex:0 0 44px}
 .planet-home .planet-home-results{margin-top:13px;min-width:0}
 
@@ -32,7 +26,6 @@
 @container (max-width:355px){
  .planet-home .planet-header{gap:4px}
  .planet-home .planet-header .planet-tabs{gap:4px}
- .planet-home .planet-header .planet-filter{padding:0 9px;gap:4px;font-size:12.5px}
  .planet-home .planet-header .planet-tab{font-size:15px}
  .planet-announcement-slide .planet-hero-copy{padding-left:11px;padding-bottom:24px}
  .planet-announcement-slide .planet-hero-copy>p{font-size:12px}

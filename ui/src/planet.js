@@ -24,16 +24,7 @@ cover = function(p,priority=false) {
 };
 const planetOldApplyFilters = applyDirectoryFilters;
 const homeFilters = {college:'',type:'',task:''};
-function homeCollection() { return collection('', homeFilters); }
-applyDirectoryFilters = function(college,type,task) {
-  if(curr().page==='home') {
-    Object.assign(homeFilters,{college,type,task});
-    render();
-    body.querySelector('.planet-home-results')?.scrollIntoView({block:'start',behavior:motionPref.matches?'instant':'smooth'});
-    return;
-  }
-  planetOldApplyFilters(college,type,task);
-};
+function homeCollection() { return collection('', {college:'',type:'',task:''}); }
 function planetIcon(name, size=24) {
   const paths = {
     home:'<path d="M4 10.5 12 4l8 6.5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 20.5v-5.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5.5"/>',
@@ -293,15 +284,13 @@ function planetAlternativeFeed() {
   return `<section class="planet-alt-feed"><header><h2>${homeMode==='new'?'最新校园作品':'校园试用排行榜'}</h2><small>${homeMode==='new'?'按发布时间':'本机示例 · 按有效试用人数'}</small></header>${homeMode==='rank'?`<div class="planet-rank-tools">${chips([['hot','人气'],['rise','上升'],['new','新作']],homeRank,'home-rank')}${chips([['7','7天'],['30','30天']],String(homeDays),'home-days')}</div>`:''}<div class="${homeMode==='new'?'release-feed':'board-list'}">${rows.map((p,i)=>`<div class="release-line">${listRow(p,homeMode==='rank'?i+1:0,homeMode==='new'?p.date.slice(5):usage(p,homeDays).users+' 人',p.short)}</div>`).join('')}</div></section>`;
 }
 function planetHomeContent() {
-  const conditions=Object.values(homeFilters).filter(Boolean);
-  return `${conditions.length?`<div class="home-filter-summary"><span>${e(conditions.join(' · '))}</span>${btn('home-clear-filters','清除','','','ghost')}</div>`:''}${homeMode==='hot'?planetFeatured():planetAlternativeFeed()}`;
+  return homeMode==='hot'?planetFeatured():planetAlternativeFeed();
 }
 function home() {
   const unread=Object.keys(threads).filter(id=>!joinedReads.has(id)).length;
-  const conditions=Object.values(homeFilters).filter(Boolean);
   return `<div class="planet-home">
     <header class="planet-header"><h1 class="visually">首页</h1>
-      <div class="planet-tabs" aria-label="首页栏目"><div class="planet-tab-tray" role="group" aria-label="作品排序">${[['hot','推荐'],['new','最新'],['rank','排行']].map(([id,label])=>`<button class="planet-tab ${homeMode===id?'selected':''}" data-act="home-mode" data-id="${id}" aria-pressed="${homeMode===id}">${label}</button>`).join('')}</div><button class="planet-filter${conditions.length?' is-active':''}" data-act="filters" aria-haspopup="dialog" aria-label="筛选首页作品${conditions.length?'，已选 '+conditions.length+' 项':''}">${planetIcon('filter',16)}<span>筛选${conditions.length?' · '+conditions.length:''}</span></button></div>
+      <div class="planet-tabs" aria-label="首页栏目"><div class="planet-tab-tray" role="group" aria-label="作品排序">${[['hot','推荐'],['new','最新'],['rank','排行']].map(([id,label])=>`<button class="planet-tab ${homeMode===id?'selected':''}" data-act="home-mode" data-id="${id}" aria-pressed="${homeMode===id}">${label}</button>`).join('')}</div></div>
       <button class="planet-notification" data-act="inbox" aria-label="查看私信，${unread} 个未读会话">${planetIcon('mail',19)}${unread?'<i aria-hidden="true"></i>':''}</button>
     </header>
     ${planetAnnouncements.view()}

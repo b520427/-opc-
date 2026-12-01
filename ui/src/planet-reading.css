@@ -171,8 +171,8 @@
   .pr-search .pr-search-form button:focus-visible { outline-color:Highlight; }
 }
 .pr-facets .plaza-categories { min-width:0; flex:1; margin:0; gap:5px; }
-.pr-facets .category-pill,.pr-facets .filterbtn { min-height:44px; padding:4px 11px; background:#ffffffc9; border:1px solid #fff; font-size:12px; border-radius:16px; }
-.pr-facets .category-pill.active { background:var(--planet-blue); color:white; }
+.pr-facets .category-pill,.pr-facets .filterbtn { min-height:36px; padding:0 12px; background:#ffffff; border:1px solid rgba(18,31,51,.08); color:#4f627b; font-size:12.5px; font-weight:560; border-radius:10px; box-shadow:0 1px 2px rgba(15,28,50,.035); }
+.pr-facets .category-pill.active { background:#13233b; border-color:#13233b; color:#ffffff; font-weight:650; box-shadow:0 2px 6px rgba(19,35,59,.14); }
 .pr-page .filter-summary { margin:0; }
 .pr-history-empty { min-height:42px; display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); }
 .pr-history-empty svg { color:#8ba8cd; }
@@ -217,10 +217,12 @@
 .pr-rank-line:nth-child(1) .ranknum { background:#fff1cb; color:#8c5e14; }
 .pr-rank-line:nth-child(2) .ranknum { background:#e5eefc; color:#44638e; }
 .pr-rank-line:nth-child(3) .ranknum { background:#fae5db; color:#87573f; }
-.pr-board .planet-rank-tools { display:flex; align-items:center; justify-content:space-between; gap:5px; margin:0 0 9px; }
-.pr-board .planet-rank-tools>div { display:flex; gap:1px; padding:2px; border-radius:20px; background:#ffffffb8; }
-.pr-board .planet-rank-tools .chip { min-height:44px; font-size:12px; border-radius:18px; padding:4px 10px; }
-.pr-board .planet-rank-tools .chip.active { color:#fff; background:var(--planet-blue); }
+.pr-board .planet-rank-tools { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 12px; }
+.pr-board .planet-rank-tools>div { display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:12px; background:#eaeff6; border:1px solid rgba(18,31,51,.055); box-shadow:inset 0 1px 2px rgba(18,31,51,.035); }
+.pr-board .planet-rank-tools .chip { min-height:32px; padding:0 12px; border:0; border-radius:9px; background:transparent; color:#5a6d85; font-size:13px; font-weight:560; line-height:1; letter-spacing:.01em; box-shadow:none; }
+.pr-board .planet-rank-tools>div:nth-child(2) .chip { padding:0 10px; font-size:12.5px; font-variant-numeric:tabular-nums; }
+.pr-board .planet-rank-tools .chip.active { background:#ffffff; color:#122136; font-weight:680; box-shadow:0 1px 3px rgba(15,31,56,.1),0 0 0 .5px rgba(15,31,56,.05); }
+@media(hover:hover) { .pr-board .planet-rank-tools .chip:not(.active):hover { color:#233956; } }
 .planet-app #jz-filters { width:min(100vw,480px); border-radius:23px 23px 0 0; margin:auto auto 0; border:1px solid #fff; background:linear-gradient(140deg,#fff,#edf2ff); }
 .planet-app #jz-filters::backdrop { background:#243c654b; }
 .planet-app #jz-filters .sheet-grab { height:18px; }
@@ -234,7 +236,8 @@
 .planet-app #jz-filters .panelfoot .secondary { border:1px solid #b0cbeb; border-radius:22px; background:#f6faff; color:#205da4; }
 @container(max-width:355px) {
   .pr-stats dt svg { display:none; }
-  .pr-board .planet-rank-tools .chip { padding-inline:8px; }
+  .pr-board .planet-rank-tools .chip { padding-inline:9px; font-size:12.5px; }
+  .pr-board .planet-rank-tools>div:nth-child(2) .chip { padding-inline:8px; font-size:12px; }
   .pr-search .hot-terms { grid-template-columns:1fr; }
   .pr-search .pr-query-head { gap:4px; }
 }

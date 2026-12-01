@@ -5,7 +5,6 @@ const isSearchRoute = () => ['search','search-results'].includes(curr().page);
 
 function filtersInUse() {
   if (isSearchRoute()) return curr();
-  if (curr().page === 'home') return homeFilters;
   return {college:chosenCo, type:chosenType, task:chosenTask};
 }
 function applyDirectoryFilters(college, type, task) {

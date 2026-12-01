@@ -178,8 +178,8 @@ def run(report):
         report["restored_card"]={"work":origin,"before_scroll":pos,"after_scroll":recovered}
         check("Keyboard entry focuses the detail heading. Escape restores the exact directory card and its previous scroll position.")
 
-        buttons.nth(0).tap()
-        current(0,"home")
+        buttons.nth(1).tap()
+        current(1,"discover")
         trigger = page.locator("main button[data-act=filters]").first
         trigger.focus()
         page.keyboard.press("Enter")
@@ -202,7 +202,7 @@ def run(report):
         page.keyboard.press("Escape")
         expect(panel).to_be_hidden()
         expect(trigger).to_be_focused()
-        route("home")
+        route("discover")
         page.keyboard.press("Enter")
         head.focus()
         page.keyboard.press("Enter")

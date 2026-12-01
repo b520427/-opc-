@@ -70,6 +70,7 @@ function messageTranscript(rows, id, now) {
 }
 chat = function planetChat(id) {
   const who = getA(id), rows = threads[id] || [], identity = messageIdentity(id);
+  const schoolTier = who.role === '高校' ? ' is-school' : who.role === '企业' ? ' is-company' : '';
   const draft = formDrafts.get(routeKey())?.text || '';
   const quickChips = ['👋 你好，想请教一下作品细节', '🚀 方便约个时间一起试用吗？', '✨ 很喜欢你的分享，保持联系！'];
   return `<div class="ac-page ac-chat">
@@ -78,15 +79,13 @@ chat = function planetChat(id) {
       <div class="ac-chat-peer-wrap">
         <span class="ac-chat-peer-av">${avatar(id)}<span class="ac-online-ring" aria-hidden="true"></span></span>
         <div class="ac-peer">
-          <div class="ac-peer-name"><h1>${e(who.name)}</h1>${identity}</div>
-          <p><span class="ac-live-dot" aria-hidden="true"></span>在线 · ${e(who.school)}${identity?` · ${e(who.role)}认证`:''}</p>
+          <div class="ac-peer-name"><h1>${e(who.name)}</h1>${identity}${who.school?`<span class="ac-peer-school${schoolTier}">${e(who.school)}</span>`:''}</div>
+          <p><span class="ac-live-dot" aria-hidden="true"></span>在线</p>
         </div>
       </div>
-      <button type="button" class="ac-chat-work-btn" data-msg-action="works" aria-label="发送作品卡片">${ic('layers',15)}<span>发作品</span></button>
     </header>
     <div class="ac-talk-scroll" tabindex="0" aria-label="对话记录">
       <div class="bubbles">
-        <div class="ac-chat-intro">${identity||ic('seal',15)}<span>${e(who.name)} · ${e(who.school)}${who.role?`（${e(who.role)}官方认证）`:''} · 支持发送图片与作品卡片</span></div>
         ${messageTranscript(rows,id,new Date())}
       </div>
     </div>

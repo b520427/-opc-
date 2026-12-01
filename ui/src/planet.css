@@ -130,8 +130,8 @@ html,body{background:#e6edfb;color:var(--ink)}
 .planet-alt-feed .listrow small{font-size:12px;line-height:1.5}
 .planet-alt-feed .listrow .route{font-size:11px;max-width:58px;white-space:normal;text-align:right}
 .planet-alt-feed .tinyart{width:54px;height:54px;flex:none}
-.planet-rank-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
-.planet-rank-tools .chip{font-size:12px;min-height:36px;padding:6px 10px}
+.planet-rank-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.planet-rank-tools .chip{font-size:13px;min-height:32px;padding:0 12px}
 .planet-app .planet-home button:focus-visible{outline:2px solid #237bde;outline-offset:3px;box-shadow:none}
 @media(min-width:420px){.planet-home .planet-hero{min-height:242px}.planet-hero h2{font-size:32px}.planet-hero-copy{padding-top:27px}.planet-hero-copy>p{font-size:14px;margin-top:16px}.planet-hero .planet-cta{margin-top:22px}.planet-feature-cover{flex-basis:126px}.planet-feature{gap:15px}.planet-feature-bottom{flex-direction:row;align-items:center;flex-wrap:wrap}.planet-feature-bottom .planet-cta{width:auto;min-width:120px}.planet-work-title h2{font-size:19px}}
 @media(max-width:359px){.planet-app .planet-home{padding-inline:12px}.planet-header{min-height:60px}.planet-hero-copy{padding-left:15px;width:65%}.planet-hero h2{font-size:26px}.planet-hero-copy>p{font-size:12px;letter-spacing:-.3px}.planet-hero-art{right:-18px;width:63%}.planet-tab{padding-inline:8px;font-size:14px;gap:4px}.planet-tab svg{width:18px;height:18px}.planet-filter{padding-inline:8px;font-size:13px}.planet-feature{gap:10px;padding:10px}.planet-feature-cover{flex-basis:94px}.planet-work-title h2{font-size:16px}.planet-badge.blue{font-size:10px;padding-inline:7px}.planet-feature-copy>p{font-size:13px}.planet-author{font-size:11px}.planet-small-grid{gap:10px}.planet-small-card{padding:11px}.planet-small-copy strong{font-size:14px}.planet-small-summary{font-size:12px}.planet-small-card .planet-stats{gap:6px;font-size:10px}.planet-discussion{padding:16px}.planet-discussion-art{right:-18px;width:140px}.planet-discussion>p{max-width:67%}.planet-app .dockarea{padding-inline:8px}}
