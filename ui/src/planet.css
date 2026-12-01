@@ -25,13 +25,15 @@ html,body{background:#e6edfb;color:var(--ink)}
 .planet-battery::before{content:'';display:block;height:100%;background:currentColor;border-radius:1px}
 .planet-battery::after{content:'';position:absolute;right:-3px;top:2px;height:4px;width:1.5px;background:currentColor;border-radius:1px}
 .planet-header{position:relative;min-height:64px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px}
-.planet-notification{position:relative;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border-radius:50%;background:#ffffffc9;border:1px solid #fff;box-shadow:0 4px 15px #8ba8d90c}
-.planet-notification svg{width:26px;height:26px}
-.planet-notification i{position:absolute;right:5px;top:5px;width:8px;height:8px;background:#ff687a;border:2px solid #fff;border-radius:50%}
+.planet-notification{position:relative;isolation:isolate;display:grid;place-items:center;width:44px;height:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:#2c4260;box-shadow:none}
+.planet-notification::before{content:'';position:absolute;inset:4px;border-radius:11px;background:#ffffffcc;border:1px solid #d7e2f1e6;box-shadow:0 1px 3px rgba(24,52,96,.05);z-index:-1;transition:background-color 160ms ease,border-color 160ms ease}
+.planet-notification:active::before{background:#eaf2ff;border-color:#bfd6f7}
+.planet-notification svg{width:19px;height:19px}
+.planet-notification i{position:absolute;right:6px;top:6px;width:7px;height:7px;background:#ef4b6c;border:1.5px solid #fff;border-radius:50%}
 .planet-search{position:relative;display:flex;align-items:center;gap:10px;height:50px;min-height:50px;width:100%;border-radius:50%;margin-top:10px;padding:0 16px;background:#ffffffce;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,0.1);color:#92a0bc;text-align:left;transition:all 0.3s ease}
 .planet-search:focus-within{border-color:#1890FF;box-shadow:0 2px 12px rgba(24,144,255,0.2)}
 .planet-search span{font-size:14px;line-height:1.4;min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.planet-search .pi-search{width:22px;height:22px;stroke-width:2}
+.planet-search .pi-search{width:18px;height:18px;stroke-width:1.8;color:#52647a}
 .planet-search .pi-spark{width:18px;height:18px;stroke:none;fill:#8dc9ff}
 .planet-hero{position:relative;min-height:224px;margin-top:18px;border-radius:24px;background:radial-gradient(ellipse at 12% 100%,#fff 0,transparent 70%),linear-gradient(120deg,#ceeaff,#e5f1ff 53%,#b1cbff);border:1px solid #ffffff8c;isolation:isolate}
 .planet-hero-copy{position:relative;z-index:2;padding:24px 0 24px 20px;width:62%;pointer-events:none}
@@ -88,8 +90,8 @@ html,body{background:#e6edfb;color:var(--ink)}
 .planet-small-card .planet-stats svg{width:14px;height:14px}
 .planet-discussion{position:relative;isolation:isolate;margin-top:18px;padding:18px;min-height:205px;overflow:hidden;border-radius:22px;background:linear-gradient(125deg,#ffffffed,#f7f3ffbf);border:1px solid #fff}
 .planet-discussion h2{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:750;line-height:1.4;letter-spacing:0}
-.planet-bubble{display:inline-grid;place-items:center;width:23px;height:21px;flex:none;border-radius:9px;background:linear-gradient(140deg,#9462fa,#ad79fb);color:#fff;font:bold 12px/1 Arial;position:relative;letter-spacing:1px;padding-left:1px}
-.planet-bubble::after{content:'';position:absolute;left:3px;bottom:-4px;border:4px solid transparent;border-left-color:#9e68ff;transform:rotate(15deg)}
+.planet-bubble{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border-radius:8px;background:#eaf2ff;color:#2169b9;position:relative}
+.planet-bubble svg{width:16px;height:16px;display:block}
 .planet-discussion-people{display:flex;align-items:center;gap:6px;margin-top:12px;max-width:70%;font-size:12px;line-height:1.6;color:#8b98b6}
 .planet-discussion-people svg,.planet-discussion-people>img{width:48px;height:24px;object-fit:contain;flex:none}
 .planet-discussion>p{position:relative;z-index:1;max-width:64%;font-size:14px;line-height:1.65;color:#6f80a1;margin-top:9px}

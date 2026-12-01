@@ -3,9 +3,11 @@ const storageKey='jianz.workspace.v1';
 const savedWorks=new Set(), recentWorks=new Map();
 let deskMode='works', persistFailed=false;
 Object.assign(glyph,{
-  bookmark:'M6 4h12v17l-6-4-6 4z', clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
-  edit:'m5 15 11-11 4 4L9 19l-5 1zM13 7l4 4', compass:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 9l-2 4-4 2 2-4z',
-  bell:'M5 17h14l-2-3v-4a5 5 0 0 0-10 0v4zm5 3h4'
+  bookmark:'<path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5V20l-7-4.2L5 20V5.5A1.5 1.5 0 0 1 6.5 4Z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 1.8"/>',
+  edit:'<path d="M15.8 4.8a2.1 2.1 0 0 1 3 3L9.5 17.1l-4 1 1-4 9.3-9.3Z"/><path d="m14 6.6 3 3"/>',
+  compass:'<circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.8 4.6-4.6 1.8 1.8-4.6 4.6-1.8Z"/>',
+  bell:'<path d="M6.2 16.5h11.6c-.8-.9-1.5-2.2-1.5-3.8V10a4.3 4.3 0 0 0-8.6 0v2.7c0 1.6-.7 2.9-1.5 3.8Z"/><path d="M9.8 19.5a2.4 2.4 0 0 0 4.4 0"/>'
 });
 function safeWorkUrl(value){
   try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password?url.href:''}catch{return ''}

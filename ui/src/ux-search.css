@@ -16,7 +16,7 @@
   border:1px solid #dfe6ee;border-radius:12px;background:#fff;box-shadow:none;
 }
 #jz-pocket-062.planet-app .ux-search-header .pr-search-form:focus-within {
-  border-color:#2169b9;outline:2px solid #2169b926;outline-offset:1px;
+  border-color:#2169b9;box-shadow:0 0 0 3px rgba(33,105,185,.12);outline:0;
 }
 #jz-pocket-062.planet-app .ux-search-header .pr-search-symbol {width:24px;height:24px;color:#52647a;background:none;border-radius:0}
 #jz-pocket-062.planet-app .ux-search-header .pr-search-form input {min-height:42px;height:42px;min-width:0;width:0;padding:0 4px;background:transparent;border:0;box-shadow:none;outline:0}
@@ -37,7 +37,7 @@
 #jz-pocket-062.planet-app .ux-search-input .hot-terms button span {flex:1;font-size:15px;color:#34485e}
 #jz-pocket-062.planet-app .ux-search-scope {margin:0 0 4px;color:#52647a;font-size:12px}
 #jz-pocket-062.planet-app .ux-search-results .pr-facets {display:flex;margin:0;padding:0;border-bottom:1px solid #dfe6ee}
-#jz-pocket-062.planet-app .ux-search-results .plaza-categories {display:flex;gap:18px;overflow:auto;scrollbar-width:none;padding:0 1px}
+#jz-pocket-062.planet-app .ux-search-results .plaza-categories {display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:0 26px 0 1px;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%)}
 #jz-pocket-062.planet-app .ux-search-results .category-pill {position:relative;flex:none;min-width:44px;min-height:44px;padding:0 2px;background:none;border:0;border-radius:0;color:#52647a;font-size:14px;font-weight:400}
 #jz-pocket-062.planet-app .ux-search-results .category-pill[aria-pressed=true] {color:#2169b9;font-weight:600}
 #jz-pocket-062.planet-app .ux-search-results .category-pill[aria-pressed=true]::after {content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;border-radius:1px;background:currentColor}
@@ -77,7 +77,8 @@
 #jz-pocket-062.planet-app .planet-directory {background:none;color:#202e3e;--dir-quiet:#52647a;--dir-ink:#202e3e}
 #jz-pocket-062.planet-app[data-page=discover] main {background:#f6f8fb}
 #jz-pocket-062.planet-app .planet-directory .planet-search {border:1px solid #dfe6ee;border-radius:12px;background:#fff;box-shadow:none}
-#jz-pocket-062.planet-app .planet-directory .dir-types {border:0;border-bottom:1px solid #dfe6ee;border-radius:0;background:none;gap:14px;padding:0}
+#jz-pocket-062.planet-app .planet-directory .planet-notification::before {background:#fff;border-color:#dfe6ee;box-shadow:none}
+#jz-pocket-062.planet-app .planet-directory .dir-types {border:0;border-bottom:1px solid #dfe6ee;border-radius:0;background:none;gap:14px;margin-block:8px 2px;padding:0 26px 0 0;-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 26px),transparent 100%)}
 #jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill {position:relative;padding:0 2px;border-radius:0;min-width:44px;min-height:44px;font-size:14px;font-weight:400}
 #jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill svg {display:none}
 #jz-pocket-062.planet-app .planet-directory .dir-types .dir-pill[aria-pressed=true] {background:none;color:#2169b9;box-shadow:none;font-weight:600}
@@ -86,7 +87,9 @@
 #jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill {min-height:44px;font-size:13px;font-weight:400;border-radius:8px}
 #jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill svg {display:none}
 #jz-pocket-062.planet-app .planet-directory .dir-sort .dir-pill[aria-pressed=true] {color:#2169b9;background:#eaf1f9;box-shadow:none;font-weight:600}
-#jz-pocket-062.planet-app .planet-directory .dir-filter {min-height:44px;border:0;background:none;border-radius:8px;font-size:13px;font-weight:400}
+#jz-pocket-062.planet-app .planet-directory .dir-filter {min-height:44px;padding:0 10px;border:0;background:none;border-radius:8px;font-size:13px;font-weight:500;color:#41556e;gap:5px}
+#jz-pocket-062.planet-app .planet-directory .dir-filter.is-active {color:#2169b9;background:#eaf1f9;font-weight:600}
+#jz-pocket-062.planet-app .planet-directory .dir-meta {margin:0 1px 4px}
 #jz-pocket-062.planet-app .planet-directory .dir-period-button {min-height:44px}
 #jz-pocket-062.planet-app .planet-directory .dir-card {box-shadow:none;border-color:#e3e9f1;border-radius:14px}
 #jz-pocket-062.planet-app .planet-directory .piece-title {font-size:16px;font-weight:600;line-height:1.45}

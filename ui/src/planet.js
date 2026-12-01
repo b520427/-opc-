@@ -27,23 +27,24 @@ applyDirectoryFilters = function(college,type,task) {
 };
 function planetIcon(name, size=24) {
   const paths = {
-    home:'<path d="m4 10 8-7 8 7v10a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
-    planet:'<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="4" transform="rotate(-34 12 12)"/>',
-    forum:'<path d="M5 3h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8l-6 4v-4H3V5a2 2 0 0 1 2-2Z"/><circle cx="9" cy="11" r=".9"/><circle cx="15" cy="11" r=".9"/>',
-    smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0"/><circle cx="9" cy="9" r=".8"/><circle cx="15" cy="9" r=".8"/>',
-    star:'<path d="m12 3 2.8 3.4 4.4.6.4 4.3 2 3.8-3.2 3-4.2-.7L10 21l-2.7-3.4-4.4-.6-.4-4.3L1 9l3.2-3 4.2.7Z"/>',
-    clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
-    rank:'<rect x="3" y="11" width="5" height="10" rx="1.5"/><rect x="9.5" y="3" width="5" height="18" rx="1.5"/><rect x="16" y="7" width="5" height="14" rx="1.5"/>',
-    bell:'<path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5Zm5 3c1 2 3 2 4 0M12 3V2"/>',
-    mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
-    search:'<circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/>',
-    arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
-    flame:'<path d="M13 2c1 5-2 6-2 9-2-1-2-3-2-4-5 4-6 8-3 12 2 3 8 4 12 0 4-4 0-10-2-12 0 3-2 4-3 4 2-3 2-6 0-9Z"/>',
-    chat:'<path d="M5 4h14a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-7l-6 3v-3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3Z"/>',
-    chevrons:'<path d="m7 8 5 5 5-5M7 17h10"/>',
-    spark:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/>'
+    home:'<path d="M4 10.5 12 4l8 6.5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 20.5v-5.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5.5"/>',
+    planet:'<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="3.8" transform="rotate(-30 12 12)"/>',
+    forum:'<path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3H5.5A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M8 9.8h8M8 13.2h5"/>',
+    smile:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.2a4.2 4.2 0 0 0 7 0"/><circle cx="9.2" cy="9.8" r=".8" fill="currentColor" stroke="none"/><circle cx="14.8" cy="9.8" r=".8" fill="currentColor" stroke="none"/>',
+    star:'<path d="M12 3.2l2.62 5.31 5.86.85-4.24 4.13 1 5.84L12 16.57l-5.24 2.76 1-5.84-4.24-4.13 5.86-.85L12 3.2Z"/>',
+    clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 1.8"/>',
+    rank:'<rect x="4" y="12.5" width="4" height="7.5" rx="1.2"/><rect x="10" y="5" width="4" height="15" rx="1.2"/><rect x="16" y="9" width="4" height="11" rx="1.2"/>',
+    bell:'<path d="M6.2 16.5h11.6c-.8-.9-1.5-2.2-1.5-3.8V10a4.3 4.3 0 0 0-8.6 0v2.7c0 1.6-.7 2.9-1.5 3.8Z"/><path d="M9.8 19.5a2.4 2.4 0 0 0 4.4 0"/>',
+    mail:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 6.8 4.8a2.1 2.1 0 0 0 2.4 0L20 7.5"/>',
+    filter:'<path d="M4 8h4M13 8h7M4 16h7M16 16h4"/><circle cx="10.5" cy="8" r="2.5"/><circle cx="13.5" cy="16" r="2.5"/>',
+    search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+    arrow:'<path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/>',
+    flame:'<path d="M12 3.5c2.2 2.4 5.5 5.6 5.5 9.8a5.5 5.5 0 0 1-11 0c0-2.5 1.3-4.8 2.8-6.6.1 1.4.8 2.4 1.7 2.8-.2-2.1.3-4.2 1-6Z"/>',
+    chat:'<path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7.5a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3H5.5A2.5 2.5 0 0 1 3 15V7.5A2.5 2.5 0 0 1 5.5 5Z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01" stroke-width="2.4"/>',
+    chevrons:'<path d="m7 10 5 5 5-5"/>',
+    spark:'<path d="M12 3.2c.6 4.4 3.4 7.2 7.8 7.8-4.4.6-7.2 3.4-7.8 7.8-.6-4.4-3.4-7.2-7.8-7.8 4.4-.6 7.2-3.4 7.8-7.8Z"/>'
   };
-  return `<svg class="planet-icon pi-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.spark}</svg>`;
+  return `<svg class="planet-icon pi-${name}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.spark}</svg>`;
 }
 function logo() {
   return `<svg class="logomark planet-logo" viewBox="0 0 40 40" aria-hidden="true">${Array.from({length:8},(_,i)=>`<rect x="17" y="1" width="7" height="15" rx="3.5" fill="${['#48bcff','#3a9aff','#3a8bff','#63c6fa'][i%4]}" transform="rotate(${i*45} 20 20)"/>`).join('')}<circle cx="20" cy="20" r="5" fill="#eef6ff"/></svg>`;
@@ -122,7 +123,7 @@ function planetFeatured() {
 }
 function planetDiscussion() {
   const members=[...new Set(posts.flatMap(post=>[post.author,...post.reply.map(reply=>reply.author)]))];
-  return `<section class="planet-discussion" aria-label="校园讨论"><h2><span class="planet-bubble">•••</span>正在热议</h2><div class="planet-discussion-people"><span class="planet-avatar-stack" style="display:inline-flex;align-items:center;flex:none">${members.slice(0,3).map(id=>planetAvatar(id,20)).join('')}</span><span>${members.length} 位同学参与了讨论</span></div><p>${e(posts[0]?.title || '去论坛发起校园讨论。')}</p><div class="planet-discussion-art">${planetAsset('discussion','小龙邀请你参与讨论')}</div><button type="button" data-act="home-discussion" data-id="${e(posts[0]?.id || '')}">去看看${planetIcon('arrow',18)}</button></section>`;
+  return `<section class="planet-discussion" aria-label="校园讨论"><h2><span class="planet-bubble" aria-hidden="true">${planetIcon('chat',16)}</span>正在热议</h2><div class="planet-discussion-people"><span class="planet-avatar-stack" style="display:inline-flex;align-items:center;flex:none">${members.slice(0,3).map(id=>planetAvatar(id,20)).join('')}</span><span>${members.length} 位同学参与了讨论</span></div><p>${e(posts[0]?.title || '去论坛发起校园讨论。')}</p><button type="button" data-act="home-discussion" data-id="${e(posts[0]?.id || '')}">去看看${planetIcon('arrow',15)}</button></section>`;
 }
 function planetAlternativeFeed() {
   const rows=rankedWorks(homeCollection(),homeMode==='new'?'new':homeRank,homeDays);
@@ -137,8 +138,8 @@ function home() {
   const conditions=Object.values(homeFilters).filter(Boolean);
   return `<div class="planet-home">
     <header class="planet-header"><h1 class="visually">首页</h1>
-      <div class="planet-tabs" aria-label="首页栏目"><div class="planet-tab-tray" role="group" aria-label="作品排序">${[['hot','推荐','star'],['new','最新','clock'],['rank','排行','rank']].map(([id,label,icon])=>`<button class="planet-tab ${homeMode===id?'selected':''}" data-act="home-mode" data-id="${id}" aria-pressed="${homeMode===id}">${planetIcon(icon,23)}${label}</button>`).join('')}</div><button class="planet-filter" data-act="filters" aria-haspopup="dialog" aria-label="筛选首页作品${conditions.length?'，已选 '+conditions.length+' 项':''}">筛选${conditions.length?' · '+conditions.length:''}${planetIcon('chevrons',19)}</button></div>
-      <button class="planet-notification" data-act="inbox" aria-label="查看私信，${unread} 个未读会话">${planetIcon('mail',25)}${unread?'<i aria-hidden="true"></i>':''}</button>
+      <div class="planet-tabs" aria-label="首页栏目"><div class="planet-tab-tray" role="group" aria-label="作品排序">${[['hot','推荐'],['new','最新'],['rank','排行']].map(([id,label])=>`<button class="planet-tab ${homeMode===id?'selected':''}" data-act="home-mode" data-id="${id}" aria-pressed="${homeMode===id}">${label}</button>`).join('')}</div><button class="planet-filter${conditions.length?' is-active':''}" data-act="filters" aria-haspopup="dialog" aria-label="筛选首页作品${conditions.length?'，已选 '+conditions.length+' 项':''}">${planetIcon('filter',16)}<span>筛选${conditions.length?' · '+conditions.length:''}</span></button></div>
+      <button class="planet-notification" data-act="inbox" aria-label="查看私信，${unread} 个未读会话">${planetIcon('mail',19)}${unread?'<i aria-hidden="true"></i>':''}</button>
     </header>
     ${planetAnnouncements.view()}
     ${planetDiscussion()}

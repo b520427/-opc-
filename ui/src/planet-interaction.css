@@ -26,16 +26,24 @@
   --transition-slow: 500ms ease;
 }
 /* The real buttons retain their hit areas, accessible names and keyboard focus. */
-.planet-home .planet-tab-tray{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:stretch}
-.planet-home .planet-tab-tray .planet-tab{border:0;background:transparent;box-shadow:none;color:#415771;padding:0;transform:none}
-.planet-home .planet-tab-tray .planet-tab:focus-visible{outline:2px solid #263e76;outline-offset:2px}
-.planet-home .planet-tab-tray[data-slot="0"]{--ink-l:0%;--ink-r:calc(66.66667% + 2px)}
-.planet-home .planet-tab-tray[data-slot="1"]{--ink-l:calc(33.33333% + 1px);--ink-r:calc(33.33333% + 1px)}
-.planet-home .planet-tab-tray[data-slot="2"]{--ink-l:calc(66.66667% + 2px);--ink-r:0%}
-.planet-home .planet-selection-ink{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:stretch;pointer-events:none;user-select:none;color:white;background:var(--planet-blue);clip-path:inset(0 var(--ink-r) 0 var(--ink-l) round 28px)}
-.planet-home .planet-ink-label{display:flex;gap:5px;align-items:center;justify-content:center;font-size:15px;font-weight:650;white-space:nowrap}
-.planet-home .planet-ink-label svg{width:20px;height:20px;stroke-width:2}
-@media(max-width:359px){.planet-home .planet-ink-label{font-size:14px;gap:4px}.planet-home .planet-ink-label svg{width:18px;height:18px}}
+.planet-home .planet-tab-tray{position:relative;display:grid;grid-template-columns:repeat(3,48px);gap:6px;align-items:stretch;flex:none}
+.planet-home .planet-tab-tray .planet-tab{border:0;border-radius:10px;background:transparent;box-shadow:none;color:#5b6f8a;padding:0 0 2px;font-size:16px;font-weight:500;letter-spacing:.01em;transform:none;transition:color 160ms ease}
+.planet-home .planet-tab-tray .planet-tab:hover:not(.selected){background:transparent;box-shadow:none;color:#2c4363}
+.planet-home .planet-tab-tray .planet-tab.selected{background:transparent;border:0;box-shadow:none;color:#12284c;font-weight:720}
+.planet-home .planet-tab-tray .planet-tab:focus-visible{outline:2px solid #2169b9;outline-offset:2px}
+.planet-home .planet-tab-tray[data-slot="0"]{--ink-l:0%;--ink-r:calc(66.66667% + 4px)}
+.planet-home .planet-tab-tray[data-slot="1"]{--ink-l:calc(33.33333% + 2px);--ink-r:calc(33.33333% + 2px)}
+.planet-home .planet-tab-tray[data-slot="2"]{--ink-l:calc(66.66667% + 4px);--ink-r:0%}
+.planet-home .planet-selection-ink{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,48px);gap:6px;align-items:stretch;pointer-events:none;user-select:none;color:transparent;background:transparent;clip-path:inset(0 var(--ink-r) 0 var(--ink-l) round 2px)}
+.planet-home .planet-ink-label{position:relative;display:flex;align-items:center;justify-content:center;font-size:0;color:transparent;white-space:nowrap}
+.planet-home .planet-ink-label::after{content:'';position:absolute;left:50%;bottom:4px;width:22px;height:3px;margin-left:-11px;border-radius:99px;background:linear-gradient(90deg,#1d64b8,#3d89f6)}
+@container(max-width:355px){
+  .planet-home .planet-tab-tray,.planet-home .planet-selection-ink{grid-template-columns:repeat(3,44px);gap:3px}
+  .planet-home .planet-tab-tray[data-slot="0"]{--ink-l:0%;--ink-r:calc(66.66667% + 2px)}
+  .planet-home .planet-tab-tray[data-slot="1"]{--ink-l:calc(33.33333% + 1px);--ink-r:calc(33.33333% + 1px)}
+  .planet-home .planet-tab-tray[data-slot="2"]{--ink-l:calc(66.66667% + 2px);--ink-r:0%}
+  .planet-home .planet-ink-label::after{width:20px;margin-left:-10px}
+}
 .planet-app button:is(.primary,.secondary,.planet-cta,.planet-filter,.filterbtn,.pr-primary)[data-contact=down]{filter:brightness(.94)}
 @media(prefers-reduced-motion:no-preference){
  .planet-app main[data-enter=switch]>:first-child{animation:planet-cross-in 140ms ease-out}
@@ -44,5 +52,5 @@
  .planet-app button:is(.primary,.secondary,.planet-cta,.planet-filter,.filterbtn,.pr-primary)[data-contact=down]{scale:.978;transition-duration:75ms}
  .planet-home button:is(.planet-filter,.planet-cta,.planet-tab):active{transform:none}
 }
-@media(forced-colors:active){.planet-home .planet-selection-ink{display:none}.planet-home .planet-tab.selected{outline:2px solid Highlight;outline-offset:-3px}}
+@media(forced-colors:active){.planet-home .planet-selection-ink{display:none}.planet-home .planet-tab.selected{outline:2px solid Highlight;outline-offset:-3px;text-decoration:underline;text-underline-offset:6px}}
 

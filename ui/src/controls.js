@@ -2,8 +2,14 @@ const checkSvg='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="tru
 let choiceSeq=0, replyFresh=false;
 const liked=new Set(), copyJobs=new Map();
 Object.assign(glyph,{
-  layers:'m3 9 9-5 9 5-9 5zM3 13l9 5 9-5M5 17l7 4 7-4',browser:'M3 5h18v15H3zM3 9h18m-15-2h.2m2.5 0h.2',workflow:'M3 4h6v5H3zM15 15h6v5h-6zM6 9v6h6m-3-3 3 3-3 3',plugin:'M4 9h5V6a2.5 2.5 0 0 1 5 0v3h5v5h-2a2.5 2.5 0 0 0 0 5h2v2H4z',phone:'M7 3h10a1.7 1.7 0 0 1 2 2v14a1.7 1.7 0 0 1-2 2H7a1.7 1.7 0 0 1-2-2V5a1.7 1.7 0 0 1 2-2zM10 6h4m-3 12h2',
-  copy:'M9 8h11v13H9zM15 8V3H4v13h5',heart:'M12 20.6 3.6 12.5C-1 7.7 5.7.9 10.4 5.6L12 7.2l1.6-1.6c4.7-4.7 11.4 2.1 6.8 6.9z'});
+  layers:'<path d="m12 4 8.5 4.6L12 13.2 3.5 8.6 12 4Z"/><path d="m3.5 12.8 8.5 4.6 8.5-4.6M4.8 16.8l7.2 3.9 7.2-3.9"/>',
+  browser:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M7.2 7.3h.01M10 7.3h.01"/>',
+  workflow:'<rect x="3.5" y="4.5" width="6" height="5" rx="1.5"/><rect x="14.5" y="14.5" width="6" height="5" rx="1.5"/><path d="M6.5 9.5V15a2 2 0 0 0 2 2h6m-2.5-2.5L14.5 17 12 19.5"/>',
+  plugin:'<path d="M6 9.5h3V7a2.5 2.5 0 0 1 5 0v2.5h3.5a1.5 1.5 0 0 1 1.5 1.5v2.5h-1.8a2.2 2.2 0 0 0 0 4.4H19v1.1a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 19v-8A1.5 1.5 0 0 1 6 9.5Z"/>',
+  phone:'<rect x="6.5" y="3.5" width="11" height="17" rx="2.5"/><path d="M10.5 6.5h3M11.2 17.5h1.6"/>',
+  copy:'<rect x="9" y="8.5" width="11" height="11.5" rx="2"/><path d="M6 15.5H5.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V6"/>',
+  heart:'<path d="M12 20.2c-.3 0-.6-.1-.8-.3C7.1 16.6 3.5 13.5 3.5 9.4A4.6 4.6 0 0 1 8.1 4.8c1.6 0 3 .8 3.9 2.1.9-1.3 2.3-2.1 3.9-2.1a4.6 4.6 0 0 1 4.6 4.6c0 4.1-3.6 7.2-7.7 10.5-.2.2-.5.3-.8.3Z"/>'
+});
 const splitText=typeof Intl.Segmenter==='function'?new Intl.Segmenter('zh-CN',{granularity:'grapheme'}):null;
 function streamed(text,fresh){
   if(!fresh||motionPref.matches)return `<p class="reply-line">${e(text)}</p>`;

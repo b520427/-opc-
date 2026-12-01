@@ -88,10 +88,10 @@ window.addEventListener('beforeunload',event=>{
 const guidanceStates = ['待指导', '待复测', '已复测'];
 let chosenTask = '', period = 7;
 Object.assign(glyph, {
-  trend: 'm3 17 6-6 4 4 8-9m-6 0h6v6',
-  folder: 'M3 7V5h6l2 3h10v12H3z',
-  file: 'M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6',
-  calendar: 'M3 6h18v15H3zM7 3v6m10-6v6M3 11h18'
+  trend: '<path d="m4 16.5 5.2-5.2 3.8 3.8 7-7.6"/><path d="M15.5 7.5H20V12"/>',
+  folder: '<path d="M3.5 7.5a2 2 0 0 1 2-2h4.1a2 2 0 0 1 1.56.75L12.4 7.8h6.1a2 2 0 0 1 2 2v7.7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-10Z"/>',
+  file: '<path d="M14 3.5H7.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V8.5L14 3.5Z"/><path d="M13.5 3.5V8a1 1 0 0 0 1 1h4M9 13h6M9 16.5h4"/>',
+  calendar: '<rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/><path d="M8 3.5v3.5M16 3.5v3.5M3.5 10.5h17"/>'
 });
 const versionOf = p => p.version || '1.0';
 const validCover = value => typeof value === 'string' && value.length < 420000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value) ? value : '';

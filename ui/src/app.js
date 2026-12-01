@@ -1,7 +1,32 @@
 const root=document.getElementById('jz-pocket-062'),body=root.querySelector('main'),track=root.querySelector('.track'),gel=root.querySelector('.gel'),notice=root.querySelector('[role=status]');
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const glyph={home:'M3 10.5 12 3l9 7.5M5.5 9.5V21h5v-6h3v6h5V9.5',square:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',forum:'M3 4h15v11H9l-5 4v-4H3zM10 18h6l4 3v-3h2V8',user:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21c.8-4.5 3.6-7 8-7s7.2 2.5 8 7',plus:'M12 4v16M4 12h16',chat:'M3 5h18v13h-9l-6 3v-3H3zM7 9h10M7 13h6',back:'m14 5-7 7 7 7',chevron:'m9 5 7 7-7 7',arrow:'M4 12h15m-6-6 6 6-6 6',search:'M16.5 10a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15 15l5.5 5.5',note:'M18 12V3H4v17h10m4-8-6 6v3h3l6-6zM7 7h8M7 11h6',seal:'m12 2 3 2 3.5.5.7 3.5 2 3-2 3-.7 3.5-3.5.5-3 2-3-2-3.5-.5-.7-3.5-2-3 2-3 .7-3.5L9 4zM8.6 11.5l2.2 2.3 4.8-5',star:'m12 2.7 2.7 5.7 6.3.9-4.5 4.4 1.1 6.3-5.6-3-5.6 3 1.1-6.3L3 9.3l6.3-.9z',link:'M10 14l4-4m-5 6-2 2a3.5 3.5 0 0 1-5-5l4-4a3.6 3.6 0 0 1 5 0m2-1 2-2a3.5 3.5 0 0 1 5 5l-4 4a3.6 3.6 0 0 1-5 0',users:'M13 7a3.2 3.2 0 1 1-6.4 0A3.2 3.2 0 0 1 13 7ZM3 20c.7-4 2.8-6 6.8-6 3.5 0 5.6 2 6.2 6m-.8-15c4 .2 4.4 5.2.6 6.4m2 3.1q3 1.4 3.3 5.5',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',book:'m4 5 7-2 2 1 7-1v15l-7 1-2-1-7 2zM11 3v15',exit:'M13 4h7v7m0-7L10 14M10 6H4v14h14v-6',send:'m3 4 18 8-18 8 3-8zM6 12h14',key:'M8 14a5 5 0 1 1 4-4l8 8-2 2-2-2-2 1-2-2 1-2z',tray:'M3 6h18v13H3zM3 10l6 4h6l6-4'};
-function ic(k,n=20){return `<svg class="jz-ic" aria-hidden="true" focusable="false" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${glyph[k]||glyph.chat}"/></svg>`}
+const glyph={
+  home:'<path d="M4 10.5 12 4l8 6.5v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.5 20.5v-5.5a1.5 1.5 0 0 1 1.5-1.5h2a1.5 1.5 0 0 1 1.5 1.5v5.5"/>',
+  square:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>',
+  forum:'<path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3H5.5A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M8 9.8h8M8 13.2h5"/>',
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5 19.5c.9-3.6 3.5-5.5 7-5.5s6.1 1.9 7 5.5"/>',
+  plus:'M12 5v14M5 12h14',
+  chat:'<path d="M5.5 5h13A2.5 2.5 0 0 1 21 7.5v7.5a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3H5.5A2.5 2.5 0 0 1 3 15V7.5A2.5 2.5 0 0 1 5.5 5Z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01" stroke-width="2.4"/>',
+  back:'m14.5 6-6 6 6 6',
+  chevron:'m9.5 6 6 6-6 6',
+  arrow:'M5 12h14m-5.5-5.5L19 12l-5.5 5.5',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  note:'<path d="M14.5 3.5H6.5A2 2 0 0 0 4.5 5.5v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V10"/><path d="M8.5 9.5h4M8.5 13.5h5.5M13.5 15.5l6.2-6.2a1.4 1.4 0 0 0-2-2l-6.2 6.2-.6 2.6 2.6-.6Z"/>',
+  seal:'<path d="M12 3.2 14.5 5l3.1.4.8 3 2 2.4-1.2 2.9.4 3.1-3 .8-2.4 2-2.2-1.2-2.2 1.2-2.4-2-3-.8.4-3.1-1.2-2.9 2-2.4.8-3 3.1-.4L12 3.2Z"/><path d="m9 12 2 2 4.2-4.2"/>',
+  star:'M12 3.2l2.62 5.31 5.86.85-4.24 4.13 1 5.84L12 16.57l-5.24 2.76 1-5.84-4.24-4.13 5.86-.85L12 3.2Z',
+  link:'<path d="M10 14l4-4"/><path d="m9 16-2 2a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0M15 8l2-2a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/>',
+  users:'<circle cx="9.8" cy="8.2" r="3.1"/><path d="M3.8 19.5c.8-3.4 3-5.2 6-5.2s5.2 1.8 6 5.2"/><path d="M15.8 5.8a2.8 2.8 0 0 1 .4 5.4M17.5 14.8c2 .6 3.1 2 3.5 4.7"/>',
+  download:'<path d="M12 4v11.5m-4.5-4.5L12 15.5l4.5-4.5"/><path d="M4.5 16.5v1.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1.5"/>',
+  book:'<path d="M4.5 5.5A2 2 0 0 1 6.5 4H11a2 2 0 0 1 2 2v13.5l-1-.5H6.5a2 2 0 0 1-2-2v-11.5ZM19.5 5.5A2 2 0 0 0 17.5 4H13a2 2 0 0 0-2 2v13.5l1-.5h5.5a2 2 0 0 0 2-2v-11.5Z"/>',
+  exit:'<path d="M14.5 4.5h4A1.5 1.5 0 0 1 20 6v4M19.5 5 11 13.5"/><path d="M11 5.5H6.5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V13"/>',
+  logout:'<path d="M10 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H10"/><path d="M14.5 8.5 19 12l-4.5 3.5M18.5 12H9.5"/>',
+  send:'<path d="M20.2 4.3 3.8 10.6c-.8.3-.7 1.4.1 1.6l5.8 1.7 1.7 5.8c.2.8 1.3.9 1.6.1l6.3-16.4c.2-.7-.4-1.3-1.1-1.1Z"/><path d="m10 14 9.5-9.5"/>',
+  key:'<circle cx="8.5" cy="14.5" r="4"/><path d="m11.5 11.5 7.8-7.8M16.5 6.5l2 2M14.2 8.8l2 2"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/><circle cx="12" cy="15.2" r="1" fill="currentColor" stroke="none"/>',
+  spark:'<path d="M12 3.2c.6 4.4 3.4 7.2 7.8 7.8-4.4.6-7.2 3.4-7.8 7.8-.6-4.4-3.4-7.2-7.8-7.8 4.4-.6 7.2-3.4 7.8-7.8Z"/>',
+  tray:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 6.8 4.8a2.1 2.1 0 0 0 2.4 0L20 7.5"/>'
+};
+function ic(k,n=20){const body=glyph[k]||glyph.chat;return `<svg class="jz-ic" aria-hidden="true" focusable="false" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${body[0]==='<'?body:`<path d="${body}"/>`}</svg>`}
 function btn(a,l,k='',id='',style='secondary'){return `<button type="button" class="${e(style)}" data-act="${e(a)}" data-id="${e(id)}">${k?ic(k,17):''}${e(l)}</button>`}
 function ib(a,label,k,id='',style=''){return `<button type="button" class="iconbtn ${style}" aria-label="${e(label)}" title="${e(label)}" data-act="${e(a)}" data-id="${e(id)}">${ic(k)}</button>`}
 function top(title,extra=''){return `<header class="bar"><div class="left">${ib('back','返回','back','','mainback')}<h1>${e(title)}</h1></div>${extra}</header>`}

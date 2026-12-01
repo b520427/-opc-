@@ -113,15 +113,15 @@ discover = function planetDirectory() {
     <header class="dir-head">
       <h1 class="visually">作品广场</h1>
       <button type="button" class="planet-search" data-act="global-search" aria-label="搜索作品、作者或关键词">
-        ${planetIcon('search', 21)}<span>${e(query || '搜索作品、作者或关键词')}</span>
+        ${planetIcon('search', 18)}<span>${e(query || '搜索作品、作者或关键词')}</span>
       </button>
       <button type="button" class="planet-notification" data-act="inbox" aria-label="查看私信，${unread} 个未读会话">
-        ${ic('tray', 23)}${unread ? '<i aria-hidden="true"></i>' : ''}
+        ${ic('tray', 19)}${unread ? '<i aria-hidden="true"></i>' : ''}
       </button>
     </header>
     <div class="dir-types" role="group" aria-label="作品分类">${['', ...types].map(directoryTypeButton).join('')}</div>
     <div class="dir-sort-row"><div class="dir-sort" role="group" aria-label="作品排序">${sortButtons}</div>
-      <button type="button" class="dir-filter" data-act="filters" aria-haspopup="dialog">筛选${conditions.length ? ` · ${conditions.length}` : ''}${ic('filter', 15)}</button>
+      <button type="button" class="dir-filter${conditions.length ? ' is-active' : ''}" data-act="filters" aria-haspopup="dialog">${ic('filter', 15)}<span>筛选${conditions.length ? ` · ${conditions.length}` : ''}</span></button>
     </div>
     <div class="dir-meta results-line">${periods}<span>${rank !== 'new' ? '示例试用数据 · ' : ''}${rows.length} 件作品</span></div>
     ${summary ? `<p class="dir-summary">${e(summary)}</p>` : ''}

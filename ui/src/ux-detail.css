@@ -240,6 +240,31 @@
   background:#fff;
   box-shadow:none;
 }
+#jz-pocket-062.planet-app[data-page="settings"] .settings-block {
+  padding:4px 16px 2px;
+}
+#jz-pocket-062.planet-app[data-page="settings"] .settings-block h2 {
+  padding:10px 0 6px;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:.03em;
+  color:#607288;
+  border-bottom:1px solid #eef3f8;
+}
+#jz-pocket-062.planet-app[data-page="settings"] .ac-row > svg:first-child {
+  color:#3b6aa4;
+}
+#jz-pocket-062.planet-app[data-page="settings"] .logout-button {
+  margin-top:4px;
+  min-height:48px;
+  border:1px solid #e7ecf2;
+  border-radius:14px;
+  background:#fff;
+  color:#c43d4b;
+  font-weight:560;
+  box-shadow:none;
+}
 #jz-pocket-062.planet-app .pr-form-page .pr-feedback-title {grid-template-columns:minmax(0,1fr)}
 #jz-pocket-062.planet-app .pr-feedback-title>.pr-mascot {display:none}
 #jz-pocket-062.planet-app .pr-trial .pr-stage {min-height:0;padding:3px 0 4px;margin:0}

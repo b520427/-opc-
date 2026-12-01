@@ -341,9 +341,9 @@ const planetProfileEditor = (() => {
 })();
 const certSymbols={student:'idcard',school:'campus',company:'office'};
 Object.assign(glyph,{
-  idcard:'M3 5h18v14H3zM6 15q2-4 5 0m-2.5-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 1 1 0 3zM14 9h4m-4 4h3',
-  campus:'M2 21h20M4 20v-9h5m6 0h5v9M7 10l5-6 5 6M9 20V10h6v10m-4 0v-3h2v3M12 4V2l4 1-4 1',
-  office:'M2 21h20M4 20V7l9-4v17m0-11h6v11M7 9v1m3-2v1m-3 3v1m3-2v1m6 0v1m0 3v1'
+  idcard:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.8" cy="10.8" r="1.7"/><path d="M6.2 15.5a3 3 0 0 1 5.2 0M14 10h4M14 13.5h3"/>',
+  campus:'<path d="M3 20.5h18M4.5 20.5v-8.5h4.5m6 0h4.5v8.5M7 10.5 12 5l5 5.5M9 20.5v-10h6v10M11 20.5v-3h2v3M12 5V3l3.5 1L12 5"/>',
+  office:'<path d="M3 20.5h18M5 20.5V7.5L13 4v16.5m0-10h6v10M8 9.5v.8M10.5 8.5v.8M8 13v.8M10.5 12v.8M16 13.5v.8M16 16.5v.8"/>'
 });
 certs = function planetCertList() {
   return `<div class="ac-page">${accountHead('身份认证')}${accountSummary('选择身份类型','', 'scribe')}
@@ -365,7 +365,7 @@ function accountPasswordField(name,label,autocomplete){
     <input id="ac-${name}" type="password" name="${name}" autocomplete="${autocomplete}" required maxlength="128">
     <button type="button" data-visibility="${name}" aria-label="显示${e(label)}" aria-pressed="false" data-label="${e(label)}">${ic('eye',20)}</button></div></div>`;
 }
-Object.assign(glyph,{eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zm10 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'});
+Object.assign(glyph,{eye:'<path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>'});
 root.addEventListener('click',ev=>{
   const b=ev.target.closest('button[data-visibility]');
   if(!b)return;
@@ -377,10 +377,10 @@ settingsPage = function planetSettings(page) {
   let content,title;
   if(page==='settings'){
     title='设置';content=`<div class="ac-setting-scene" aria-hidden="true">${accountArt('hero')}</div><div class="settings-wrap ac-groups">
-      <section class="settings-block"><h2>${ic('bell',19)}账号与通知</h2>
+      <section class="settings-block"><h2>账号与通知</h2>
       ${accountRow('password','修改密码','lock',localSession.verifier?'已设置':'设置本机密码')}${accountRow('preferences','通知设置','bell')}</section>
-      <section class="settings-block"><h2>${ic('chat',19)}帮助与反馈</h2>${accountRow('opinion','意见反馈','note')}</section>
-      ${btn('session','退出登录','exit','','logout-button')}</div>`;
+      <section class="settings-block"><h2>帮助与反馈</h2>${accountRow('opinion','意见反馈','note')}</section>
+      ${btn('session','退出登录','logout','','logout-button')}</div>`;
   }else if(page==='preferences'){
     title='通知设置';const icons={message:'chat',reply:'forum',news:'trend'};
     content=`${accountSummary('接收哪些提醒','','discussion')}<section class="settings-block ac-switches">${Object.entries(preferenceNames).map(([k,name])=>
@@ -397,7 +397,7 @@ settingsPage = function planetSettings(page) {
       ${opinions.length?`<section class="ac-panel"><h2>我的反馈</h2>${opinions.map(x=>`<div class="opinion-row"><small>${e(shortTime(x.time))} · 已保存</small><p>${e(x.text)}</p></div>`).join('')}</section>`:''}</div>`;
   }else{
     title='退出登录';content=`<section class="ac-state ac-panel ac-confirm">${accountArt('pose-wave')}<h2>退出 ${e(me.name)} 的本机会话？</h2><p>重新进入后，可以继续查看你的作品和草稿。</p>
-    <div class="detail-tools">${btn('back','取消','','','secondary')}${btn('confirm-logout','退出登录','exit','','primary')}</div></section>`;
+    <div class="detail-tools">${btn('back','取消','','','secondary')}${btn('confirm-logout','退出登录','logout','','primary')}</div></section>`;
   }
   return `<div class="ac-page">${accountHead(title)}${content}</div>`;
 };

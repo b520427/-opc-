@@ -7,7 +7,13 @@ const chatEndRequests = new Set();
 function requestChatEnd(id) { chatEndRequests.add(id); }
 const formDrafts = new Map();
 const artworkLabel = {field:'带有山脊、等高线与沉积岩层的立体地形剖面',poster:'社团套色印刷样张',voice:'访谈录音频谱',index:'文献索引卡片',bench:'偏光薄片样图',grid:'小组时段表'};
-Object.assign(glyph, {filter:'M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6m-6 0v6',forward:'M5 17 18 4M7 4h11v11',close:'M5 5l14 14M19 5 5 19',tray:'M3 5h18v14H3zM3 6l9 7 9-7',forum:'M3 4h18v13H11l-6 4v-4H3zM7 9h10m-10 4h6'});
+Object.assign(glyph, {
+  filter:'<path d="M4 8h4M13 8h7M4 16h7M16 16h4"/><circle cx="10.5" cy="8" r="2.5"/><circle cx="13.5" cy="16" r="2.5"/>',
+  forward:'M6.5 17.5 17.5 6.5M9 6.5h8.5V15',
+  close:'M6 6l12 12M18 6 6 18',
+  tray:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 6.8 4.8a2.1 2.1 0 0 0 2.4 0L20 7.5"/>',
+  forum:'<path d="M5.5 4.5h13A2.5 2.5 0 0 1 21 7v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3v-3H5.5A2.5 2.5 0 0 1 3 15V7a2.5 2.5 0 0 1 2.5-2.5Z"/><path d="M8 9.8h8M8 13.2h5"/>'
+});
 function cover(p,priority=false) {
   const id=covers[p.art]?p.art:'field';
   return `<img src="${e(validCover(p.coverData) || covers[id])}" alt="${e(validCover(p.coverData) ? p.title+'的作品封面' : artworkLabel[id]||'作品封面')}" width="1050" height="700" decoding="async" ${priority?'fetchpriority="high"':'loading="lazy"'}>`;
