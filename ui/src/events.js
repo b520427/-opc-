@@ -19,6 +19,8 @@ root.addEventListener('click',ev=>{
     case 'home-clear-filters':Object.assign(homeFilters,{college:'',type:'',task:''});render();return;
     case 'profile-plaza':jumpTab(1);return;
     case 'desk-mode':deskMode=id;render();[...body.querySelectorAll('[data-act=desk-mode]')].find(b=>b.dataset.id===id)?.focus();return;
+    case 'mine-shelf':go('shelf',id);return;
+    case 'shelf-tab':if(curr().page==='shelf'){curr().id=id;render();body.querySelector(`.com-shelf-tab[data-id="${id}"]`)?.focus({preventScroll:true});}else go('shelf',id);return;
     case 'save-work':updateSave(node,id);return;
     case 'edit-work':if(getP(id)?.author==='me')go('edit-work',id);return;
     case 'like':toggleLike(node,id);saveWorkspace();return;

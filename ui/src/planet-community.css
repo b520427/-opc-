@@ -770,12 +770,13 @@
 
 /* Mine page */
 #jz-pocket-062.planet-app .com-mine {
-  padding:max(12px,env(safe-area-inset-top)) 16px 24px;
+  padding:max(10px,env(safe-area-inset-top)) 16px 0;
 }
 #jz-pocket-062.planet-app .com-mine .com-profile {
-  min-height:136px;
-  padding:18px 124px 18px 16px;
-  gap:13px;
+  display:block;
+  min-height:122px;
+  padding:14px 14px 13px;
+  gap:0;
   border:1px solid rgba(255,255,255,.94);
   border-radius:22px;
   background-color:#e8f3ff;
@@ -792,181 +793,356 @@
   background:linear-gradient(96deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.52) 52%,rgba(255,255,255,.04) 100%);
   pointer-events:none;
 }
-#jz-pocket-062.planet-app .com-mine .com-profile > .avatar {
-  width:56px;
-  height:56px;
+#jz-pocket-062.planet-app .com-mine .com-profile-top {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-user {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+  flex:1;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-user > .avatar {
+  width:48px;
+  height:48px;
+  flex:none;
   border:2.5px solid #fff;
   background:linear-gradient(135deg,#2d9bf8,#1c6fe3);
-  box-shadow:0 4px 12px rgba(28,111,227,.24);
-  font-size:22px;
+  box-shadow:0 4px 12px rgba(28,111,227,.22);
+  font-size:19px;
   font-weight:700;
+  color:#fff;
 }
 #jz-pocket-062.planet-app .com-mine .com-identity h2 {
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:6px;
-  font-size:20px;
+  gap:5px;
+  font-size:19px;
   font-weight:740;
   color:#152946;
-  line-height:1.25;
+  line-height:1.22;
 }
 #jz-pocket-062.planet-app .com-mine .com-identity p {
-  margin-top:3px;
+  margin-top:2px;
   color:#4f6684;
-  font-size:12.5px;
-  line-height:1.45;
+  font-size:12px;
+  line-height:1.38;
 }
-#jz-pocket-062.planet-app .com-mine .com-identity .secondary {
-  min-height:34px;
-  margin-top:10px;
-  padding:4px 12px;
-  gap:5px;
+#jz-pocket-062.planet-app .com-mine .com-profile-actions {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex:none;
+}
+#jz-pocket-062.planet-app .com-mine .com-edit-pill {
+  min-height:30px;
+  margin:0;
+  padding:0 11px;
+  gap:4px;
   border:1px solid rgba(190,214,244,.88);
   border-radius:999px;
-  background:rgba(255,255,255,.86);
+  background:rgba(255,255,255,.88);
   color:#1b66cf;
-  font-size:12px;
+  font-size:11.5px;
   font-weight:620;
   backdrop-filter:blur(8px);
 }
 #jz-pocket-062.planet-app .com-mine .com-profile-settings {
-  top:10px;
-  right:10px;
-  width:40px;
-  height:40px;
-  min-width:40px;
-  min-height:40px;
+  position:static;
+  width:32px;
+  height:32px;
+  min-width:32px;
+  min-height:32px;
   border:1px solid rgba(255,255,255,.92);
-  background:rgba(255,255,255,.82);
+  background:rgba(255,255,255,.86);
   color:#2b5380;
   backdrop-filter:blur(8px);
   box-shadow:0 3px 10px rgba(28,69,128,.08);
 }
+#jz-pocket-062.planet-app .com-mine .com-profile-foot {
+  position:relative;
+  z-index:1;
+  margin-top:10px;
+  padding-right:88px;
+}
+#jz-pocket-062.planet-app .com-mine .com-bio {
+  margin:0 0 8px;
+  color:#4f6684;
+  font-size:12px;
+  line-height:1.42;
+  overflow-wrap:anywhere;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-stats {
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-stats span {
+  display:inline-flex;
+  align-items:baseline;
+  gap:4px;
+  font-size:12px;
+  color:#5b718e;
+  white-space:nowrap;
+}
+#jz-pocket-062.planet-app .com-mine .com-profile-stats strong {
+  font-size:15.5px;
+  font-weight:740;
+  color:#13233b;
+  font-variant-numeric:tabular-nums;
+}
 #jz-pocket-062.planet-app .com-mine .com-profile-dragon {
   top:auto;
   bottom:-6px;
-  right:16px;
+  right:12px;
   left:auto;
-  width:96px;
-  height:104px;
+  width:76px;
+  height:82px;
   z-index:0;
+  pointer-events:none;
   filter:drop-shadow(0 6px 10px rgba(28,69,128,.12));
 }
-#jz-pocket-062.planet-app .com-mine .com-shortcuts {
+#jz-pocket-062.planet-app .com-mine .com-mine-grid2 {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  padding:0;
+  margin-top:10px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-tile {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-height:60px;
+  padding:10px 10px 10px 11px;
+  border:1px solid rgba(18,31,51,.055);
+  border-radius:16px;
+  background:#fff;
+  color:#13233b;
+  text-align:left;
+  box-shadow:0 2px 10px rgba(15,31,56,.035),0 1px 2px rgba(15,31,56,.02);
+  transition:background-color 160ms ease,transform 160ms ease;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-tile:active,
+#jz-pocket-062.planet-app .com-mine .com-mine-rowcard:active {
+  background:#f7faff;
+  transform:scale(.985);
+}
+#jz-pocket-062.planet-app .com-mine .com-tile-ic,
+#jz-pocket-062.planet-app .com-mine .com-row-ic {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  background:#f1f7ff;
+}
+#jz-pocket-062.planet-app .com-mine :is(.com-tile-ic,.com-row-ic) .planet-icon3d {
+  width:30px;
+  height:30px;
+  object-fit:contain;
+  filter:drop-shadow(0 2px 5px rgba(28,69,128,.11));
+}
+#jz-pocket-062.planet-app .com-mine .com-tile-copy,
+#jz-pocket-062.planet-app .com-mine .com-row-copy {
+  min-width:0;
+  flex:1;
+  display:grid;
+  gap:1px;
+}
+#jz-pocket-062.planet-app .com-mine .com-tile-copy strong,
+#jz-pocket-062.planet-app .com-mine .com-row-copy strong {
+  font-size:13.5px;
+  font-weight:660;
+  color:#13233b;
+  line-height:1.3;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#jz-pocket-062.planet-app .com-mine .com-tile-copy small,
+#jz-pocket-062.planet-app .com-mine .com-row-copy small {
+  font-size:11.5px;
+  font-weight:500;
+  color:#798ba4;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-tile svg,
+#jz-pocket-062.planet-app .com-mine .com-mine-rowcard svg {
+  width:14px;
+  height:14px;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  color:#b0bece;
+}
+#jz-pocket-062.planet-app .com-mine .com-tile-arrow {
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  color:#b0bece;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-rowcard {
+  width:100%;
+  margin-top:10px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:58px;
+  padding:10px 11px;
+  border:1px solid rgba(18,31,51,.055);
+  border-radius:16px;
+  background:#fff;
+  color:#13233b;
+  text-align:left;
+  box-shadow:0 2px 10px rgba(15,31,56,.035),0 1px 2px rgba(15,31,56,.02);
+  transition:background-color 160ms ease,transform 160ms ease;
+}
+#jz-pocket-062.planet-app .com-mine .com-row-pill {
+  flex:none;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#eef5ff;
+  color:#1b66cf;
+  font-size:11px;
+  font-weight:640;
+  line-height:1.35;
+}
+#jz-pocket-062.planet-app .com-mine .com-row-pill.is-pending {
+  background:#fff5e6;
+  color:#b56b12;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-records {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:6px;
-  padding:12px 8px 11px;
-  margin-top:12px;
-  border:1px solid rgba(203,218,236,.55);
-  border-radius:20px;
+  gap:4px;
+  margin-top:9px;
+  padding:7px 8px 6px;
+  border:1px solid rgba(18,31,51,.055);
+  border-radius:18px;
   background:#fff;
-  box-shadow:0 2px 10px rgba(24,58,106,.04),0 1px 2px rgba(24,58,106,.025);
+  box-shadow:0 2px 10px rgba(15,31,56,.035),0 1px 2px rgba(15,31,56,.02);
 }
-#jz-pocket-062.planet-app .com-mine .com-shortcuts button {
+#jz-pocket-062.planet-app .com-mine .com-record-item {
   display:grid;
   justify-items:center;
   align-content:center;
-  gap:3px;
-  min-height:78px;
-  padding:6px 4px;
-  border-radius:14px;
+  gap:2px;
+  min-height:64px;
+  padding:4px 4px;
+  border-radius:13px;
   background:transparent;
   color:#152946;
-  transition:background-color 160ms ease,transform 160ms ease;
+  transition:background-color 150ms ease,transform 150ms ease;
 }
-#jz-pocket-062.planet-app .com-mine .com-shortcuts button:active {
-  background:#f1f7ff;
+#jz-pocket-062.planet-app .com-mine .com-record-item:active {
+  background:#f2f7ff;
   transform:scale(.97);
 }
-#jz-pocket-062.planet-app .com-mine .com-shortcuts .com-sc-art {
+#jz-pocket-062.planet-app .com-mine .com-record-ic {
   display:grid;
   place-items:center;
-  width:42px;
-  height:42px;
-  margin-bottom:2px;
-}
-#jz-pocket-062.planet-app .com-mine .com-shortcuts .planet-icon3d {
   width:38px;
   height:38px;
+  margin-bottom:1px;
+}
+#jz-pocket-062.planet-app .com-mine .com-record-ic .planet-icon3d {
+  width:35px;
+  height:35px;
   object-fit:contain;
   filter:drop-shadow(0 3px 6px rgba(28,69,128,.12));
 }
-#jz-pocket-062.planet-app .com-mine .com-shortcuts strong {
-  font-size:13px;
+#jz-pocket-062.planet-app .com-mine .com-record-item strong {
+  font-size:12.5px;
   font-weight:640;
   color:#152946;
-  line-height:1.3;
+  line-height:1.25;
 }
-#jz-pocket-062.planet-app .com-mine .com-shortcuts small {
+#jz-pocket-062.planet-app .com-mine .com-record-item small {
   font-size:11px;
   font-weight:500;
-  color:#6c809a;
+  color:#798ba4;
   line-height:1.2;
   font-variant-numeric:tabular-nums;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf {
-  margin-top:12px;
-  padding:0 0 14px;
-  border:1px solid rgba(18,31,51,.06);
-  border-radius:20px;
+  margin:10px -16px 0;
+  padding:11px 16px 24px;
+  border:0;
+  border-top:1px solid rgba(18,31,51,.055);
+  border-radius:22px 22px 0 0;
   background:#fff;
-  box-shadow:0 2px 12px rgba(15,31,56,.04),0 1px 2px rgba(15,31,56,.02);
-}
-#jz-pocket-062.planet-app .com-mine .profile-shelf > h2 {
-  margin:0;
-  padding:15px 16px 4px;
-  font-size:15.5px;
-  font-weight:700;
-  color:#13233b;
-  letter-spacing:-.01em;
+  box-shadow:0 -2px 12px rgba(15,31,56,.025);
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs {
-  margin:0;
-  padding:0 8px;
-  border-bottom:1px solid #edf1f7;
-  background:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  margin:0 0 4px;
+  padding:0;
+  border:0;
+  background:transparent;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab {
-  min-height:44px;
-  padding:0 2px;
-  gap:3px;
+  flex:0 0 auto;
+  min-width:0;
+  min-height:34px;
+  padding:0 13px;
+  gap:4px;
+  border-radius:10px;
+  background:transparent;
   font-size:13.5px;
-  font-weight:540;
-  color:#60738c;
+  font-weight:560;
+  color:#63758e;
+  transition:background-color 160ms ease,color 160ms ease;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active {
-  color:#12233c;
-  font-weight:700;
+  background:#eaf3ff;
+  color:#1b66cf;
+  font-weight:680;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab .shelf-total {
   font-size:11.5px;
   font-weight:560;
-  color:#8a9bb2;
+  color:#8f9fb5;
   opacity:1;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active .shelf-total {
-  color:#1e6ce6;
-  font-weight:680;
+  color:#1b66cf;
+  font-weight:660;
+  opacity:.88;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .tab.active::after {
   display:none;
 }
 #jz-pocket-062.planet-app .com-mine .desk-tabs .section-rail-ink {
-  width:18px;
-  margin-left:-9px;
-  height:2.5px;
-  bottom:0;
-  border-radius:999px;
-  background:#1e6ce6;
+  display:none;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf :is(.profile-items,.content-articles,.content-drafts) {
-  padding:8px 14px 2px;
+  padding:8px 0 2px;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty {
   min-height:0;
-  padding:28px 20px 14px;
+  padding:12px 14px 6px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -974,31 +1150,140 @@
   gap:0;
 }
 #jz-pocket-062.planet-app .com-mine .com-empty-badge {
-  width:48px;
-  height:48px;
-  margin-bottom:12px;
-  border-radius:15px;
+  width:42px;
+  height:42px;
+  margin-bottom:8px;
+  border-radius:50%;
   display:grid;
   place-items:center;
-  background:#f3f6fb;
-  border:1px solid rgba(18,31,51,.06);
+  background:#f3f7fd;
+  border:1px solid rgba(18,31,51,.05);
   color:#5c7496;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty h3 {
   margin:0;
-  font-size:15px;
-  font-weight:680;
+  font-size:14.5px;
+  font-weight:660;
   color:#13233b;
-  line-height:1.4;
+  line-height:1.35;
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty p {
-  margin:5px 0 0;
+  margin:4px 0 0;
   max-width:260px;
+  font-size:12px;
+  line-height:1.45;
+  color:#798ba4;
+}
+#jz-pocket-062.planet-app .com-mine .profile-shelf .empty .secondary {
+  min-height:36px;
+  margin-top:12px;
+  padding:0 20px;
+  border:0;
+  border-radius:10px;
+  background:#13233b;
+  color:#fff;
+  font-size:13px;
+  font-weight:620;
+  box-shadow:0 2px 8px rgba(19,35,59,.14);
+}
+
+/* Mine interaction records subpage (liked / saved / recent) */
+#jz-pocket-062.planet-app .com-shelf-subpage {
+  padding:max(8px,env(safe-area-inset-top)) 16px 28px;
+}
+#jz-pocket-062.planet-app .com-shelf-tabs {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:10px 0 12px;
+  padding:4px;
+  border:1px solid rgba(18,31,51,.055);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 2px 8px rgba(15,31,56,.03);
+}
+#jz-pocket-062.planet-app .com-shelf-tab {
+  flex:1;
+  min-width:0;
+  min-height:38px;
+  padding:0 8px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  background:transparent;
+  color:#5f728c;
+  font-size:13px;
+  font-weight:580;
+  transition:background-color 150ms ease,color 150ms ease;
+}
+#jz-pocket-062.planet-app .com-shelf-tab.active {
+  background:#eaf3ff;
+  color:#1b66cf;
+  font-weight:680;
+}
+#jz-pocket-062.planet-app .com-shelf-tab .com-shelf-tab-ic {
+  width:20px;
+  height:20px;
+  object-fit:contain;
+}
+#jz-pocket-062.planet-app .com-shelf-tab small {
+  font-size:11.5px;
+  font-weight:580;
+  color:inherit;
+  opacity:.72;
+  font-variant-numeric:tabular-nums;
+}
+#jz-pocket-062.planet-app .com-shelf-body {
+  border:1px solid rgba(18,31,51,.055);
+  border-radius:20px;
+  background:#fff;
+  padding:12px 14px;
+  box-shadow:0 2px 10px rgba(15,31,56,.035);
+}
+#jz-pocket-062.planet-app .com-shelf-empty {
+  min-height:0;
+  padding:28px 16px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:0;
+  border:0;
+  background:transparent;
+}
+#jz-pocket-062.planet-app .com-shelf-empty-art {
+  width:104px;
+  height:104px;
+  margin-bottom:12px;
+  border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#f4f9ff 0%,#e9f2fe 100%);
+  border:1px solid rgba(28,111,227,.08);
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+#jz-pocket-062.planet-app .com-shelf-empty-art img {
+  width:92px;
+  height:92px;
+  object-fit:contain;
+  transform:translateY(4px);
+}
+#jz-pocket-062.planet-app .com-shelf-empty h3 {
+  margin:0;
+  font-size:15.5px;
+  font-weight:680;
+  color:#13233b;
+}
+#jz-pocket-062.planet-app .com-shelf-empty p {
+  margin:5px 0 0;
+  max-width:250px;
   font-size:12.5px;
   line-height:1.5;
   color:#798ba4;
 }
-#jz-pocket-062.planet-app .com-mine .profile-shelf .empty .secondary {
+#jz-pocket-062.planet-app .com-shelf-empty .secondary {
   min-height:38px;
   margin-top:16px;
   padding:0 22px;
@@ -1008,7 +1293,6 @@
   color:#fff;
   font-size:13.5px;
   font-weight:620;
-  box-shadow:0 2px 8px rgba(19,35,59,.14);
 }
 
 /* Forum page */
@@ -1227,11 +1511,15 @@
 #jz-pocket-062.planet-app .com-forum .social-column:not(:has(.com-timeline)) {
   padding:12px 16px 0;
 }
-@container (max-width:355px) {
-  #jz-pocket-062.planet-app .com-mine .com-profile {padding:14px 96px 14px 12px}
-  #jz-pocket-062.planet-app .com-mine .com-profile-dragon {width:86px;height:94px;right:6px}
-  #jz-pocket-062.planet-app .com-mine .content-history-tab {gap:4px;padding:6px 4px;font-size:11.5px}
-  #jz-pocket-062.planet-app .com-mine .content-history-tab .com-hist-ic {width:18px;height:18px}
+@container (max-width:390px) {
+  #jz-pocket-062.planet-app .com-mine .com-profile {padding:12px 12px 11px}
+  #jz-pocket-062.planet-app .com-mine .com-profile-dragon {width:68px;height:74px;right:8px}
+  #jz-pocket-062.planet-app .com-mine .com-profile-foot {padding-right:76px}
+  #jz-pocket-062.planet-app .com-mine .com-mine-grid2 {gap:8px}
+  #jz-pocket-062.planet-app .com-mine .com-mine-tile {padding:9px 7px 9px 9px;gap:7px}
+  #jz-pocket-062.planet-app .com-mine .com-tile-ic {width:34px;height:34px}
+  #jz-pocket-062.planet-app .com-mine .com-tile-ic .planet-icon3d {width:26px;height:26px}
+  #jz-pocket-062.planet-app .com-mine .com-tile-copy strong {font-size:12.5px}
 }
 
 /* ===== Commercial Upgrade: Twitter/Douyin Blue Badge, Forum, Post Detail & Compose ===== */

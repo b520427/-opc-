@@ -248,25 +248,77 @@ forumView = function planetCommunity(route) {
 };
 
 mine = function planetMine() {
-  const certStatus = authStates.student || authStates.school || authStates.company ? '审核中' : '去认证';
-  const shortcuts = [
-    ['mentors', '导师候选夹', 'mentors', `${candidates.size} 件`],
-    ['certs', '身份认证', 'cert', certStatus],
-    ['inbox', '我的私信', 'inbox', `${Object.keys(threads).length} 会话`]
+  const certPending = Boolean(authStates.student || authStates.school || authStates.company);
+  const certStatus = certPending ? '审核中' : '去认证';
+  const ownCount = works.filter(p => p.author === 'me').length;
+  const articleCount = posts.filter(post => post.author === 'me').length;
+  const receivedLikes = works.filter(p => p.author === 'me').reduce((sum, p) => sum + (p.likes || 0), 0)
+    + posts.filter(post => post.author === 'me').reduce((sum, post) => sum + postLikeCount(post), 0);
+  const likesCount = [...liked].map(getP).filter(Boolean).length;
+  const savedCount = [...savedWorks].map(getP).filter(Boolean).length;
+  const recentCount = [...recentWorks.keys()].map(getP).filter(Boolean).length;
+  const records = [
+    ['liked', '我的点赞', 'liked', `${likesCount} 件`],
+    ['saved', '我的收藏', 'saved', `${savedCount} 件`],
+    ['recent', '浏览足迹', 'recent', `${recentCount} 条`]
   ];
   const shelf = communityFragment(profileShelf());
-  return `<div class="com-page com-mine" data-shelf="${e(deskMode)}">
+  const activeDesk = ['works', 'articles', 'drafts'].includes(deskMode) ? deskMode : 'works';
+  return `<div class="com-page com-mine" data-shelf="${e(activeDesk)}">
     <header class="com-mine-head"><h1 class="visually">个人中心</h1></header>
     <section class="com-profile profilecard">
-      ${ib('settings','设置','settings','','com-profile-settings')}
-      ${avatar('me')}<div class="com-identity"><h2>${e(me.name)} ${badge('me')}</h2>
-        <p>${e(me.school)}</p>${me.bio ? `<p class="com-bio">${e(me.bio)}</p>` : ''}
-        ${btn('profile','编辑资料','edit','','secondary')}</div>
+      <div class="com-profile-top">
+        <div class="com-profile-user">
+          ${avatar('me')}
+          <div class="com-identity">
+            <h2>${e(me.name)} ${badge('me')}</h2>
+            <p>${e(me.school)}</p>
+          </div>
+        </div>
+        <div class="com-profile-actions">
+          ${btn('profile','编辑资料','edit','','secondary com-edit-pill')}
+          ${ib('settings','设置','settings','','com-profile-settings')}
+        </div>
+      </div>
+      <div class="com-profile-foot">
+        ${me.bio ? `<p class="com-bio">${e(me.bio)}</p>` : ''}
+        <div class="com-profile-stats" aria-label="创作概览">
+          <span><strong>${ownCount}</strong>作品</span>
+          <span><strong>${articleCount}</strong>文章</span>
+          <span><strong>${receivedLikes}</strong>获赞</span>
+        </div>
+      </div>
       ${communityMascot('pose-mine-companion', 'com-profile-dragon')}
     </section>
-    <div class="com-shortcuts profile-shortcuts">${shortcuts.map(([action,label,icon,count]) => `
-      <button type="button" data-act="${action}" aria-label="${e(count ? `${label}，${count}` : label)}">
-        <span class="com-sc-art" aria-hidden="true">${planetIcon3d(icon, 36)}</span><strong>${label}</strong><small>${e(count)}</small></button>`).join('')}</div>
+    <div class="com-mine-grid2 com-shortcuts profile-shortcuts">
+      <button type="button" class="com-mine-tile" data-act="mentors" aria-label="导师候选夹，${candidates.size} 件作品">
+        <span class="com-tile-ic" aria-hidden="true">${planetIcon3d('mentors', 32)}</span>
+        <span class="com-tile-copy"><strong>导师候选夹</strong><small>${candidates.size} 件作品</small></span>
+        <span class="com-tile-arrow" aria-hidden="true">${ic('chevron', 14)}</span>
+      </button>
+      <button type="button" class="com-mine-tile" data-act="inbox" aria-label="我的私信，${Object.keys(threads).length} 个会话">
+        <span class="com-tile-ic" aria-hidden="true">${planetIcon3d('inbox', 32)}</span>
+        <span class="com-tile-copy"><strong>我的私信</strong><small>${Object.keys(threads).length} 个会话</small></span>
+        <span class="com-tile-arrow" aria-hidden="true">${ic('chevron', 14)}</span>
+      </button>
+    </div>
+    <button type="button" class="com-mine-rowcard" data-act="certs" aria-label="身份认证，${e(certStatus)}">
+      <span class="com-row-ic" aria-hidden="true">${planetIcon3d('cert', 32)}</span>
+      <span class="com-row-copy">
+        <strong>身份认证</strong>
+        <small>${certPending ? '认证申请已提交，等待审核' : '完成校园认证，解锁作品发布'}</small>
+      </span>
+      <span class="com-row-pill${certPending ? ' is-pending' : ''}">${e(certStatus)}</span>
+      <span class="com-tile-arrow" aria-hidden="true">${ic('chevron', 14)}</span>
+    </button>
+    <section class="com-mine-records" aria-label="点赞、收藏与足迹">
+      ${records.map(([id, label, icon, count]) => `
+        <button type="button" class="com-record-item" data-act="mine-shelf" data-id="${id}" aria-label="${e(`${label}，${count}`)}">
+          <span class="com-record-ic" aria-hidden="true">${planetIcon3d(icon, 36)}</span>
+          <strong>${label}</strong>
+          <small>${e(count)}</small>
+        </button>`).join('')}
+    </section>
     ${shelf.innerHTML}
   </div>`;
 };

@@ -270,7 +270,7 @@ function studioAction(action,id) {
     case 'global-search':openGlobalSearch();break;
     case 'period':period=Number(id)===30?30:7;render();break;
     case 'rise-board':rank='rise';period=7;chosenCo=chosenType=chosenTask=query='';jumpTab(1);break;
-    case 'library':deskMode=id;routes[3]=[{page:'mine',id:''}];changeTab(3);break;
+    case 'library':routes[3]=[{page:'mine',id:''},{page:'shelf',id}];changeTab(3);break;
     case 'mentors':go('mentors');break;
     case 'feedback':go('feedback',id);break;
     case 'candidate':if(!candidates.has(id)){candidates.set(id,{note:'',status:'待指导',due:''});saveWorkspace();}go('guidance',id);break;
