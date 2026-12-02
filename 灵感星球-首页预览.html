@@ -1942,6 +1942,7 @@ html,body{background:#e6edfb;color:var(--ink)}
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf {
   margin:10px -16px 0;
+  min-height:228px;
   padding:11px 16px 24px;
   border:0;
   border-top:1px solid rgba(18,31,51,.055);
@@ -1999,49 +2000,60 @@ html,body{background:#e6edfb;color:var(--ink)}
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty {
   min-height:0;
-  padding:12px 14px 6px;
+  padding:8px 14px 6px;
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
   gap:0;
 }
-#jz-pocket-062.planet-app .com-mine .com-empty-badge {
-  width:42px;
-  height:42px;
-  margin-bottom:8px;
+#jz-pocket-062.planet-app .com-mine .com-mine-empty-art {
+  width:84px;
+  height:84px;
   border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#f7fbff 0%,#eaf3fe 100%);
+  border:1px solid rgba(28,111,227,.08);
+  box-shadow:0 4px 14px rgba(28,111,227,.06);
   display:grid;
   place-items:center;
-  background:#f3f7fd;
-  border:1px solid rgba(18,31,51,.05);
-  color:#5c7496;
+  overflow:hidden;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-empty-art img {
+  width:76px;
+  height:76px;
+  object-fit:contain;
+  transform:translateY(3px);
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty h3 {
-  margin:0;
-  font-size:14.5px;
-  font-weight:660;
-  color:#13233b;
+  margin:8px 0 0;
+  font-size:14px;
+  font-weight:560;
+  color:#5f728c;
   line-height:1.35;
 }
-#jz-pocket-062.planet-app .com-mine .profile-shelf .empty p {
-  margin:4px 0 0;
-  max-width:260px;
-  font-size:12px;
-  line-height:1.45;
-  color:#798ba4;
-}
-#jz-pocket-062.planet-app .com-mine .profile-shelf .empty .secondary {
-  min-height:36px;
-  margin-top:12px;
-  padding:0 20px;
+#jz-pocket-062.planet-app .com-mine .com-empty-link {
+  min-height:28px;
+  margin-top:6px;
+  padding:0 11px 0 13px;
   border:0;
-  border-radius:10px;
-  background:#13233b;
-  color:#fff;
-  font-size:13px;
-  font-weight:620;
-  box-shadow:0 2px 8px rgba(19,35,59,.14);
+  border-radius:999px;
+  background:#f1f7ff;
+  color:#1b66cf;
+  font-size:12px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  transition:background-color 150ms ease,transform 150ms ease;
+}
+#jz-pocket-062.planet-app .com-mine .com-empty-link:active {
+  background:#e2efff;
+  transform:scale(.97);
+}
+#jz-pocket-062.planet-app .com-mine .com-empty-link svg {
+  width:13px;
+  height:13px;
 }
 
 /* Mine interaction records subpage (liked / saved / recent) */
@@ -7851,17 +7863,20 @@ function profileShelf(){
   const articles=posts.filter(post=>post.author==='me').sort((a,b)=>(b.time||0)-(a.time||0));
   const drafts=contentDraftEntries();
   const shelves={
-    works:[own,'作品','还没有发布作品','发布你的校园 AI 作品，让同学体验与交流'],
-    articles:[articles,'文章','还没有发布文章','分享使用体验、项目复盘或组队招新'],
-    drafts:[drafts,'草稿','没有未完成的草稿','写到一半的作品与文章会自动保存在这里']
+    works:[own,'作品','暂无作品','pose-empty-works'],
+    articles:[articles,'文章','暂无文章','pose-listen'],
+    drafts:[drafts,'草稿','暂无草稿','pose-guide']
   };
   const activeKey=shelves[deskMode]?deskMode:'works';
-  const [list,,empty,hint]=shelves[activeKey];
+  const [list,,empty,pose]=shelves[activeKey];
   const allTabs=['works','articles','drafts'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
+  const emptyArt=typeof planetAsset==='function'
+    ?`<div class="com-mine-empty-art" aria-hidden="true">${planetAsset(pose,'','',true)}</div>`
+    :`<span class="com-empty-badge" aria-hidden="true">${ic(activeKey==='drafts'?'file':activeKey==='articles'?'edit':'folder',20)}</span>`;
   let content;
-  if(activeKey==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('file',20)}</span><h3>${empty}</h3><p>${hint}</p></div>`;
-  else if(activeKey==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('edit',20)}</span><h3>${empty}</h3><p>${hint}</p>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
-  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,'管理',p.short)).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('folder',20)}</span><h3>${empty}</h3><p>${hint}</p>${btn('publish','发布第一件作品','arrow','','secondary')}</div>`;
+  if(activeKey==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty">${emptyArt}<h3>${empty}</h3></div>`;
+  else if(activeKey==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty">${emptyArt}<h3>${empty}</h3><button type="button" class="com-empty-link" data-act="forum-new">去写文章${ic('chevron',13)}</button></div>`;
+  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,'管理',p.short)).join('')}</div>`:`<div class="empty">${emptyArt}<h3>${empty}</h3><button type="button" class="com-empty-link" data-act="publish">去发布作品${ic('chevron',13)}</button></div>`;
   return `<section class="section profile-shelf"><h2 class="visually">我的创作</h2><div class="tabs desk-tabs" role="group" aria-label="我的创作分类">${chips(allTabs,activeKey,'desk-mode','tab')}</div>${content}</section>`;
 }
 function shelfPage(kind){
@@ -7869,9 +7884,9 @@ function shelfPage(kind){
   const saved=[...savedWorks].reverse().map(getP).filter(Boolean);
   const recent=[...recentWorks.keys()].reverse().map(getP).filter(Boolean);
   const map={
-    liked:['我的点赞','点赞',likes,'还没有点赞作品','在首页或广场发现喜欢的作品，随手点个赞'],
-    saved:['我的收藏','收藏',saved,'还没有收藏作品','收藏常用作品，方便随时回到这里打开'],
-    recent:['浏览足迹','足迹',recent,'还没有试用记录','浏览或体验过的校园作品会按时间汇总在这里']
+    liked:['我的点赞','点赞',likes,'暂无点赞','在首页或广场发现喜欢的作品，随手点个赞'],
+    saved:['我的收藏','收藏',saved,'暂无收藏','收藏常用作品，方便随时回到这里打开'],
+    recent:['浏览足迹','足迹',recent,'暂无足迹','浏览或体验过的校园作品会按时间汇总在这里']
   };
   const activeKey=map[kind]?kind:'liked';
   const [title,,list,empty,hint]=map[activeKey];

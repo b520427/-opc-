@@ -1085,6 +1085,7 @@
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf {
   margin:10px -16px 0;
+  min-height:228px;
   padding:11px 16px 24px;
   border:0;
   border-top:1px solid rgba(18,31,51,.055);
@@ -1142,49 +1143,60 @@
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty {
   min-height:0;
-  padding:12px 14px 6px;
+  padding:8px 14px 6px;
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
   gap:0;
 }
-#jz-pocket-062.planet-app .com-mine .com-empty-badge {
-  width:42px;
-  height:42px;
-  margin-bottom:8px;
+#jz-pocket-062.planet-app .com-mine .com-mine-empty-art {
+  width:84px;
+  height:84px;
   border-radius:50%;
+  background:radial-gradient(circle at 50% 38%,#f7fbff 0%,#eaf3fe 100%);
+  border:1px solid rgba(28,111,227,.08);
+  box-shadow:0 4px 14px rgba(28,111,227,.06);
   display:grid;
   place-items:center;
-  background:#f3f7fd;
-  border:1px solid rgba(18,31,51,.05);
-  color:#5c7496;
+  overflow:hidden;
+}
+#jz-pocket-062.planet-app .com-mine .com-mine-empty-art img {
+  width:76px;
+  height:76px;
+  object-fit:contain;
+  transform:translateY(3px);
 }
 #jz-pocket-062.planet-app .com-mine .profile-shelf .empty h3 {
-  margin:0;
-  font-size:14.5px;
-  font-weight:660;
-  color:#13233b;
+  margin:8px 0 0;
+  font-size:14px;
+  font-weight:560;
+  color:#5f728c;
   line-height:1.35;
 }
-#jz-pocket-062.planet-app .com-mine .profile-shelf .empty p {
-  margin:4px 0 0;
-  max-width:260px;
-  font-size:12px;
-  line-height:1.45;
-  color:#798ba4;
-}
-#jz-pocket-062.planet-app .com-mine .profile-shelf .empty .secondary {
-  min-height:36px;
-  margin-top:12px;
-  padding:0 20px;
+#jz-pocket-062.planet-app .com-mine .com-empty-link {
+  min-height:28px;
+  margin-top:6px;
+  padding:0 11px 0 13px;
   border:0;
-  border-radius:10px;
-  background:#13233b;
-  color:#fff;
-  font-size:13px;
-  font-weight:620;
-  box-shadow:0 2px 8px rgba(19,35,59,.14);
+  border-radius:999px;
+  background:#f1f7ff;
+  color:#1b66cf;
+  font-size:12px;
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  transition:background-color 150ms ease,transform 150ms ease;
+}
+#jz-pocket-062.planet-app .com-mine .com-empty-link:active {
+  background:#e2efff;
+  transform:scale(.97);
+}
+#jz-pocket-062.planet-app .com-mine .com-empty-link svg {
+  width:13px;
+  height:13px;
 }
 
 /* Mine interaction records subpage (liked / saved / recent) */

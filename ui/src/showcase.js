@@ -100,17 +100,20 @@ function profileShelf(){
   const articles=posts.filter(post=>post.author==='me').sort((a,b)=>(b.time||0)-(a.time||0));
   const drafts=contentDraftEntries();
   const shelves={
-    works:[own,'作品','还没有发布作品','发布你的校园 AI 作品，让同学体验与交流'],
-    articles:[articles,'文章','还没有发布文章','分享使用体验、项目复盘或组队招新'],
-    drafts:[drafts,'草稿','没有未完成的草稿','写到一半的作品与文章会自动保存在这里']
+    works:[own,'作品','暂无作品','pose-empty-works'],
+    articles:[articles,'文章','暂无文章','pose-listen'],
+    drafts:[drafts,'草稿','暂无草稿','pose-guide']
   };
   const activeKey=shelves[deskMode]?deskMode:'works';
-  const [list,,empty,hint]=shelves[activeKey];
+  const [list,,empty,pose]=shelves[activeKey];
   const allTabs=['works','articles','drafts'].map(key=>[key,`${shelves[key][1]} ${shelves[key][0].length}`]);
+  const emptyArt=typeof planetAsset==='function'
+    ?`<div class="com-mine-empty-art" aria-hidden="true">${planetAsset(pose,'','',true)}</div>`
+    :`<span class="com-empty-badge" aria-hidden="true">${ic(activeKey==='drafts'?'file':activeKey==='articles'?'edit':'folder',20)}</span>`;
   let content;
-  if(activeKey==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('file',20)}</span><h3>${empty}</h3><p>${hint}</p></div>`;
-  else if(activeKey==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('edit',20)}</span><h3>${empty}</h3><p>${hint}</p>${btn('forum-new','写第一篇文章','edit','','secondary')}</div>`;
-  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,'管理',p.short)).join('')}</div>`:`<div class="empty"><span class="com-empty-badge" aria-hidden="true">${ic('folder',20)}</span><h3>${empty}</h3><p>${hint}</p>${btn('publish','发布第一件作品','arrow','','secondary')}</div>`;
+  if(activeKey==='drafts')content=drafts.length?`<div class="content-drafts">${drafts.map(contentDraftRow).join('')}</div>`:`<div class="empty">${emptyArt}<h3>${empty}</h3></div>`;
+  else if(activeKey==='articles')content=articles.length?`<div class="content-articles">${articles.map(post=>`<button type="button" class="content-article" data-act="forum-thread" data-id="${e(post.id)}"><strong>${e(post.title)}</strong><span>${e(post.text)}</span><small>${e(post.kind)} · ${e(shortTime(post.time))} · ${post.reply.length} 条回复</small>${ic('chevron',16)}</button>`).join('')}</div>`:`<div class="empty">${emptyArt}<h3>${empty}</h3><button type="button" class="com-empty-link" data-act="forum-new">去写文章${ic('chevron',13)}</button></div>`;
+  else content=list.length?`<div class="profile-items">${list.map(p=>listRow(p,0,'管理',p.short)).join('')}</div>`:`<div class="empty">${emptyArt}<h3>${empty}</h3><button type="button" class="com-empty-link" data-act="publish">去发布作品${ic('chevron',13)}</button></div>`;
   return `<section class="section profile-shelf"><h2 class="visually">我的创作</h2><div class="tabs desk-tabs" role="group" aria-label="我的创作分类">${chips(allTabs,activeKey,'desk-mode','tab')}</div>${content}</section>`;
 }
 function shelfPage(kind){
@@ -118,9 +121,9 @@ function shelfPage(kind){
   const saved=[...savedWorks].reverse().map(getP).filter(Boolean);
   const recent=[...recentWorks.keys()].reverse().map(getP).filter(Boolean);
   const map={
-    liked:['我的点赞','点赞',likes,'还没有点赞作品','在首页或广场发现喜欢的作品，随手点个赞'],
-    saved:['我的收藏','收藏',saved,'还没有收藏作品','收藏常用作品，方便随时回到这里打开'],
-    recent:['浏览足迹','足迹',recent,'还没有试用记录','浏览或体验过的校园作品会按时间汇总在这里']
+    liked:['我的点赞','点赞',likes,'暂无点赞','在首页或广场发现喜欢的作品，随手点个赞'],
+    saved:['我的收藏','收藏',saved,'暂无收藏','收藏常用作品，方便随时回到这里打开'],
+    recent:['浏览足迹','足迹',recent,'暂无足迹','浏览或体验过的校园作品会按时间汇总在这里']
   };
   const activeKey=map[kind]?kind:'liked';
   const [title,,list,empty,hint]=map[activeKey];
