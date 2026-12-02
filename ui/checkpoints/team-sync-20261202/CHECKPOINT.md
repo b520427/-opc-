@@ -29,3 +29,10 @@
 - 本地解包预检：390×844 移动端全标签页（首页/广场/论坛/我的）与发布弹窗无 JS 错误、无 4xx/5xx、视口内图片全部正常加载。
 - 公网移动端实测（Pixel 7）：通过邀请链接进入引导页与 `https://121.41.207.73:17990/`，四个主导航页视口内图片全部加载完成（14 / 6 / 2 / 8 张），中央发布弹窗可正常打开/关闭，`data-team-review-modal` 与评审宿主存在，无 JS 错误或 4xx/5xx。
 - 公网桌面端实测（1280×800）：点击底部中央发布按钮打开原生 `<dialog>` 时，`PAGE-HARNESS-ROOT` 自动从 `HTML` 迁移至 `DIALOG` 内，关闭后复位回 `HTML`；个人中心最新模块（「我的点赞」「我的收藏」「身份认证」「暂无」空态）确认上线，无 JS 错误或 4xx/5xx。
+
+## 旧意见清空记录（2026-12-02 16:51）
+
+- 按用户确认，已清空 12 条历史已处理意见。
+- 清空前备份：`/root/opc-review-ops/snapshots/clear-review-20261202/review-before.json`（SHA-256 `3a10d65822170cacc22d9a9dbbdc4327cdd1279e05c06e81607374bb23ec1eab`）。
+- 清空后状态：`/var/lib/opc-team-review/.page-harness/review.json` 为 `{"items":[],"approvals":[]}`（SHA-256 `958129b1295013561849f39b10959c427ae9d08efeccbc6bd3af8cd96c81110a`）；`team.json` 未变动（SHA-256 `03ec2865ed9d43ef8798013c231375677b2b0ab4a7d14c2fe1688dab2454c2dd`）。
+- 服务与公网验收：停启 `opc-review-harness` 并重新拉起联动停止的 `opc-review-gateway` 后，五项服务均 `active`；公网访问确认页面加载正常、评审条零标记且磁盘 `review.json` 保持为空。
