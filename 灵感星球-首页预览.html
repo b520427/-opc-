@@ -8848,8 +8848,12 @@ function accountForm(kind,v) {
 /* Reference-driven homepage. Interactive content stays in the existing app router. */
 const planetAssets = JSON.parse(document.getElementById('planet-assets-data')?.textContent || '{}');
 if (typeof root !== 'undefined' && root) {
-  if (typeof planetAssets['bg-page-aura'] === 'string') root.style.setProperty('--planet-bg-aura', `url("${planetAssets['bg-page-aura']}")`);
-  if (typeof planetAssets['bg-mine-banner'] === 'string') root.style.setProperty('--planet-bg-mine', `url("${planetAssets['bg-mine-banner']}")`);
+  const resolveAssetCssUrl = (src) => {
+    try { return `url("${new URL(src, document.baseURI).href}")`; }
+    catch { return `url("${src}")`; }
+  };
+  if (typeof planetAssets['bg-page-aura'] === 'string') root.style.setProperty('--planet-bg-aura', resolveAssetCssUrl(planetAssets['bg-page-aura']));
+  if (typeof planetAssets['bg-mine-banner'] === 'string') root.style.setProperty('--planet-bg-mine', resolveAssetCssUrl(planetAssets['bg-mine-banner']));
 }
 function planetIcon3d(name, size=34, cls='') {
   const source = typeof planetAssets['icon3d-' + name] === 'string' ? planetAssets['icon3d-' + name] : '';

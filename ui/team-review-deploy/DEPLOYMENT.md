@@ -50,3 +50,11 @@
 当前版本包 `build/site-dock-20261129-review.zip`，SHA-256 `29d260a6f697b56208115735998e6d7e2ddcd5a3409a9b6dd02f3c8b8b8b95f2`；线上入口 SHA-256 `1949754714108c2efe83724bee3fbf63379f1e43a5174e08c4e5fd66cd42ac6e`。远端发布目录 `/root/opc-review-ops/snapshots/dock-20261129-29d260a6/`，回退入口为该目录下 `old-index.html`。
 
 发布共校验 54 个文件，原子替换入口，没有重启服务。旧入口为第三轮 `8391e917ba9ea78cf4b29b8b0ad805b33129f6d1b95adecaa2013754f489d994`，评审数据保持 12 条。公网移动端和桌面端分别通过邀请进入、首页、中央发布弹窗、广场跳转、评审批注工具和弹窗内批注宿主迁移验收。
+
+## 2026-12-02 · 最新前端版本同步（3D 图标、认证与个人中心改版）
+
+当前版本包 `build/site-sync-20261202-review.zip`，SHA-256 `ba6d7533783616177f14283d3118ac18c7bf6973cb495d7909c3952fdffcc212`；线上入口 SHA-256 `e81aa6b4238927380da1f75f85acc608464d88dd9ad17d8f1868e5c050467ea3`。远端发布目录 `/root/opc-review-ops/snapshots/sync-20261202-ba6d7533/`，回退入口为该目录下 `old-index.html`。
+
+发布共校验 79 个文件，原子替换入口，未重启评审或静态服务。旧入口为 `1949754714108c2efe83724bee3fbf63379f1e43a5174e08c4e5fd66cd42ac6e`，评审数据保持 12 条（`review.json` SHA-256 `3a10d65822170cacc22d9a9dbbdc4327cdd1279e05c06e81607374bb23ec1eab` 未变）。
+
+同步过程中一并修复两处问题：（1）`ui/src/planet.js` 在设置 `--planet-bg-aura` 与 `--planet-bg-mine` 时改用 `new URL(src, document.baseURI).href`，修复多资源拆分后外部 `assets/*.css` 将相对路径解析成 `/assets/assets/*.webp` 404 的问题；（2）远端 `opc-review-cert-renew.service` 原 `UMask=0077` 导致 `www` 用户的 nginx 无法读取 ACME HTTP-01 校验文件返回 403，已改为 `UMask=0022`（备份在 `/root/opc-review-ops/opc-review-cert-renew.service.bak-20261202`）并完成证书续签与 `opc-review-gateway` 平滑重载（证书有效期 `2026-12-02 06:01:29 GMT` 至 `2026-12-08 22:01:28 GMT`，私钥权限维持 `0600`）。公网移动端与桌面端均已通过邀请进入、全标签页图片加载、个人中心新布局、发布弹窗与弹窗内评审宿主迁移验收。
