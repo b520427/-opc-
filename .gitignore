@@ -36,6 +36,8 @@ ui/dist/
 ui/team-review-deploy/build/
 ui/design/**/build/
 android-preview/out/
+server/data/
+server/uploads/
 *.log
 *.tmp
 *.pid
