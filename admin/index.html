@@ -4,184 +4,270 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>灵感星球 · 运营管理后台</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232563eb'/%3E%3Ccircle cx='12' cy='12' r='6' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M4.5 14c3 2 12-1.2 15-4.2' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="/admin/static/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23165DFF'/%3E%3Ccircle cx='12' cy='12' r='5.5' fill='none' stroke='%23fff' stroke-width='1.8'/%3E%3Cpath d='M5 14c3 1.8 11-1.2 14-4' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/admin/static/styles.css?v=2.0.0" />
 </head>
-<body>
-  <!-- 登录视图 -->
-  <section id="login-view" class="login-shell" aria-label="管理员登录">
-    <div class="login-grid">
-      <div class="login-brand-panel">
-        <div class="brand-badge">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="7.5" />
-            <path d="M3.5 14.5c3.5 2.5 13.5-1.5 17-5" />
-            <circle cx="16.5" cy="7.5" r="1.4" fill="currentColor" stroke="none" />
-          </svg>
-          <span>灵感星球 · 见作</span>
+<body data-density="default">
+  <!-- 企业级分栏登录视图 (Vben / Shadcn Auth Layout) -->
+  <section id="login-view" class="auth-shell" aria-label="管理员登录">
+    <aside class="auth-aside">
+      <div class="auth-aside-top">
+        <div class="auth-brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="7" />
+              <path d="M3.5 14.5c3.6 2.2 13.4-1.4 17-4.8" />
+              <circle cx="16.5" cy="7.5" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <div>
+            <div class="auth-brand-name">灵感星球 · 见作</div>
+            <div class="auth-brand-sub">Enterprise SaaS Console v2.0</div>
+          </div>
         </div>
-        <h1>统一运营与内容治理中枢</h1>
-        <p class="login-lead">
-          面向原生 Android App、后续独立桌面 Web 端共享同一套 RESTful API 与数据库，集中完成作品审核、身份认证、社区治理、首页公告与风控审计。
-        </p>
-        <ul class="login-highlights">
-          <li>
-            <span class="dot"></span>
-            <div>
-              <strong>角色权限隔离</strong>
-              <span>基于 HS256 JWT 与 token_version 失效控制，全操作写入不可变审计日志</span>
-            </div>
-          </li>
-          <li>
-            <span class="dot"></span>
-            <div>
-              <strong>分级身份认证</strong>
-              <span>区分学生基础发布认证（无蓝标）与高校/企业官方蓝标认证</span>
-            </div>
-          </li>
-          <li>
-            <span class="dot"></span>
-            <div>
-              <strong>实时端侧同步</strong>
-              <span>公告轮播、作品精选、热议帖与下架处置直接落库并立即生效</span>
-            </div>
-          </li>
-        </ul>
       </div>
 
-      <div class="login-card">
-        <div class="login-card-head">
+      <div class="auth-aside-body">
+        <div class="auth-eyebrow">CAMPUS CREATOR PLATFORM · UNIFIED CONTROL PLANE</div>
+        <h1 class="auth-title">企业级运营、数据与运维控制台</h1>
+        <p class="auth-desc">
+          为原生 Android 客户端与后续独立 Web 端提供统一的数据治理、多租户组织配额、细粒度 RBAC 权限管理、SRE 运行态监控与全端口安全审计能力。
+        </p>
+
+        <dl class="auth-specs">
+          <div class="auth-spec-row">
+            <dt>权限与会话隔离</dt>
+            <dd>HS256 JWT + JTI 会话追踪，17 项细粒度 RBAC 权限码与单会话实时踢出。</dd>
+          </div>
+          <div class="auth-spec-row">
+            <dt>SRE 运维与容灾</dt>
+            <dd>全接口 P50/P95/P99 延迟遥测、SQLite WAL 在线热备、完整性巡检与运维作业调度。</dd>
+          </div>
+          <div class="auth-spec-row">
+            <dt>全端口与输入防线</dt>
+            <dd>CORS 白名单、滑动窗口限流、暴力破解锁定、Pillow 重编码防载荷及全路由合规核查。</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="auth-aside-foot">
+        <span class="mono">API 127.0.0.1:8000</span>
+        <span>·</span>
+        <span id="login-health-text">正在检测服务健康状态...</span>
+      </div>
+    </aside>
+
+    <div class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-head">
           <h2>管理员登录</h2>
-          <p>请使用平台管理员账号进入运营控制台</p>
+          <p>请使用已授权的后台运维或运营账号登录控制台</p>
         </div>
-        <form id="login-form" class="form-stack" autocomplete="on">
-          <label class="field">
-            <span>账号</span>
-            <input id="login-username" class="input" name="username" type="text" placeholder="请输入管理员账号" required autocomplete="username" />
-          </label>
-          <label class="field">
-            <span>密码</span>
-            <input id="login-password" class="input" name="password" type="password" placeholder="请输入密码" required autocomplete="current-password" />
-          </label>
-          <p id="login-error" class="form-error" role="alert" hidden></p>
-          <button id="login-submit" type="submit" class="btn btn-primary btn-block">登录后台</button>
+
+        <form id="login-form" class="auth-form" autocomplete="off">
+          <div class="field">
+            <label for="login-username">账号</label>
+            <input id="login-username" name="username" type="text" value="admin" placeholder="输入管理员用户名" required autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="login-password">密码</label>
+            <div class="input-with-btn">
+              <input id="login-password" name="password" type="password" value="admin123456" placeholder="输入密码" required autocomplete="current-password" />
+              <button type="button" id="toggle-password" class="input-inline-btn" aria-label="显示或隐藏密码">显示</button>
+            </div>
+          </div>
+          <div id="login-error" class="form-error hidden" role="alert"></div>
+          <button type="submit" id="login-submit" class="btn btn-primary btn-block btn-lg">登录控制台</button>
         </form>
-        <div class="login-helper">
-          <button id="fill-demo-btn" type="button" class="btn btn-ghost btn-sm">填入演示管理员账号</button>
-          <a href="/docs" target="_blank" rel="noopener" class="text-link">查看 OpenAPI 文档</a>
+
+        <div class="auth-demo-box">
+          <div class="auth-demo-head">本地联调角色快速填充（用于验证 RBAC 权限隔离）</div>
+          <div class="auth-demo-grid">
+            <button type="button" class="demo-role-btn" data-demo-user="admin" data-demo-pass="admin123456">
+              <strong>超级管理员</strong>
+              <span class="mono">admin · 全量 17 项权限</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-user="auditor" data-demo-pass="Audit@2026">
+              <strong>内容审核员</strong>
+              <span class="mono">auditor · 作品/认证/社区</span>
+            </button>
+            <button type="button" class="demo-role-btn" data-demo-user="ops" data-demo-pass="Ops@2026">
+              <strong>运维工程师</strong>
+              <span class="mono">ops · 监控/备份/安全</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 后台主工作台 -->
-  <div id="console-shell" class="console-shell" hidden>
-    <aside class="sidebar" aria-label="后台导航">
+  <!-- 企业级主控台外壳 -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
       <div class="sidebar-brand">
-        <div class="sidebar-logo">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="7.5" />
-            <path d="M3.5 14.5c3.5 2.5 13.5-1.5 17-5" />
+        <span class="brand-mark brand-mark-sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="7" />
+            <path d="M3.5 14.5c3.6 2.2 13.4-1.4 17-4.8" />
             <circle cx="16.5" cy="7.5" r="1.4" fill="currentColor" stroke="none" />
           </svg>
-        </div>
-        <div class="sidebar-brand-copy">
-          <strong>灵感星球</strong>
-          <span>运营管理后台</span>
+        </span>
+        <div class="sidebar-brand-text">
+          <div class="sidebar-title">灵感星球</div>
+          <div class="sidebar-ver">SaaS Console v2.0</div>
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <div class="nav-group-label">运营概览</div>
-        <button class="nav-item active" data-view="dashboard" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>总览看板</span>
-        </button>
-
-        <div class="nav-group-label">内容与审核</div>
-        <button class="nav-item" data-view="works" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5 12 12l8-4.5L12 3Z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5 12 21l8-4.5"/></svg>
-          <span>作品审核管理</span>
-          <span id="badge-works" class="nav-badge" hidden>0</span>
-        </button>
-        <button class="nav-item" data-view="certifications" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9V6l-7-3Z"/><path d="m9.5 12.2 1.8 1.8 3.5-3.8"/></svg>
-          <span>身份认证审核</span>
-          <span id="badge-certs" class="nav-badge" hidden>0</span>
-        </button>
-        <button class="nav-item" data-view="posts" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span>论坛帖子治理</span>
-        </button>
-
-        <div class="nav-group-label">用户与运营</div>
-        <button class="nav-item" data-view="users" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          <span>用户与权限</span>
-        </button>
-        <button class="nav-item" data-view="announcements" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-          <span>首页公告配置</span>
-        </button>
-        <button class="nav-item" data-view="governance" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
-          <span>举报与意见</span>
-          <span id="badge-governance" class="nav-badge" hidden>0</span>
-        </button>
-
-        <div class="nav-group-label">安全审计</div>
-        <button class="nav-item" data-view="audit" type="button">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>
-          <span>操作审计日志</span>
-        </button>
-      </nav>
+      <nav id="nav-menu" class="sidebar-nav" aria-label="功能模块"></nav>
 
       <div class="sidebar-footer">
-        <div class="operator-card">
-          <div id="operator-avatar" class="avatar-chip">管</div>
-          <div class="operator-meta">
-            <strong id="operator-name">管理员</strong>
-            <span id="operator-sub">平台管理员</span>
+        <div class="sidebar-role-box">
+          <span class="status-dot status-dot-ok" aria-hidden="true"></span>
+          <div class="sidebar-role-copy">
+            <div id="sidebar-role-name" class="sidebar-role-name">超级管理员</div>
+            <div id="sidebar-perm-count" class="sidebar-perm-count tabular">17 项已授权</div>
           </div>
         </div>
-        <button id="logout-btn" type="button" class="btn btn-ghost btn-sm btn-block">退出登录</button>
       </div>
     </aside>
 
-    <div class="main-column">
+    <div class="shell-main">
       <header class="topbar">
-        <div class="topbar-title">
-          <h1 id="page-title">总览看板</h1>
-          <p id="page-desc">平台核心运营指标与待办事项一览</p>
+        <div class="topbar-left">
+          <button type="button" id="sidebar-toggle" class="icon-btn" title="折叠/展开菜单" aria-label="折叠或展开侧边栏">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M9 4v16" />
+            </svg>
+          </button>
+          <nav id="breadcrumb" class="breadcrumb" aria-label="当前位置">
+            <span class="crumb-group">概览与数据</span>
+            <span class="crumb-sep">/</span>
+            <span class="crumb-page">工作台总览</span>
+          </nav>
         </div>
-        <div class="topbar-actions">
-          <span class="status-pill"><i class="status-dot"></i>API 运行中</span>
-          <a href="/docs" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">OpenAPI 文档</a>
-          <button id="refresh-btn" type="button" class="btn btn-secondary btn-sm">刷新数据</button>
+
+        <div class="topbar-right">
+          <button type="button" id="cmd-trigger" class="cmd-trigger" title="打开命令面板 (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>快速跳转与命令</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+
+          <div id="api-status-pill" class="api-pill" title="后端 API 运行状态">
+            <span class="status-dot status-dot-ok" aria-hidden="true"></span>
+            <span class="mono">API 正常</span>
+          </div>
+
+          <div class="density-switch" role="group" aria-label="表格密度切换">
+            <button type="button" class="density-btn" data-density-set="compact" title="紧凑模式">紧凑</button>
+            <button type="button" class="density-btn is-active" data-density-set="default" title="默认密度">标准</button>
+            <button type="button" class="density-btn" data-density-set="comfortable" title="宽松模式">宽松</button>
+          </div>
+
+          <div class="popover-anchor">
+            <button type="button" id="alerts-btn" class="icon-btn" title="待办审批与预警" aria-label="待办预警">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+              <span id="alerts-badge" class="dot-badge hidden">0</span>
+            </button>
+            <div id="alerts-popover" class="popover hidden" role="menu">
+              <div class="popover-head">
+                <strong>待办审批与治理提醒</strong>
+                <span id="alerts-total-text" class="text-muted tabular">0 项待处理</span>
+              </div>
+              <div id="alerts-list" class="popover-body"></div>
+            </div>
+          </div>
+
+          <div class="user-bar">
+            <span id="user-avatar" class="user-avatar">管</span>
+            <div class="user-meta">
+              <div id="user-name" class="user-name">平台管理员</div>
+              <div id="user-role-tag" class="user-role-tag">超级管理员</div>
+            </div>
+            <button type="button" id="logout-btn" class="btn btn-text btn-sm" title="退出当前管理会话">退出</button>
+          </div>
         </div>
       </header>
 
-      <main id="workspace" class="workspace" aria-live="polite">
-        <div class="loading-box">正在加载控制台数据...</div>
-      </main>
-    </div>
-  </div>
-
-  <!-- 通用弹窗 -->
-  <div id="modal-backdrop" class="modal-backdrop" hidden>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-      <div class="modal-head">
-        <h3 id="modal-title">操作确认</h3>
-        <button id="modal-close" type="button" class="icon-btn" aria-label="关闭弹窗">×</button>
+      <!-- 多标签页工作区栏 (Vben v5 Tabbar) -->
+      <div class="tabbar" aria-label="已打开的标签页">
+        <div id="tab-list" class="tab-list"></div>
+        <div class="tabbar-actions">
+          <button type="button" id="tab-refresh" class="icon-btn icon-btn-sm" title="刷新当前页面数据" aria-label="刷新当前页">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+          </button>
+          <button type="button" id="tab-close-others" class="btn btn-text btn-xs" title="关闭其他标签页">关闭其他</button>
+        </div>
       </div>
-      <div id="modal-body" class="modal-body"></div>
-      <div id="modal-foot" class="modal-foot"></div>
+
+      <!-- 主工作区 -->
+      <main id="workspace" class="workspace" tabindex="-1"></main>
     </div>
   </div>
 
-  <!-- 轻提示 -->
-  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+  <!-- 右侧详情抽屉 -->
+  <div id="drawer-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <h3 id="drawer-title" class="drawer-title">详情</h3>
+        <div id="drawer-subtitle" class="drawer-subtitle"></div>
+      </div>
+      <button type="button" id="drawer-close" class="icon-btn" aria-label="关闭抽屉">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+    <div id="drawer-footer" class="drawer-footer hidden"></div>
+  </aside>
 
-  <script src="/admin/static/app.js"></script>
+  <!-- 模态弹窗 -->
+  <div id="modal-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h3 id="modal-title" class="modal-title">操作</h3>
+      <button type="button" id="modal-close" class="icon-btn" aria-label="关闭弹窗">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div id="modal-footer" class="modal-footer hidden"></div>
+  </div>
+
+  <!-- Ctrl+K 命令面板 -->
+  <div id="cmd-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <div id="cmd-palette" class="cmd-palette hidden" role="dialog" aria-modal="true" aria-label="快速命令面板">
+    <div class="cmd-input-row">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m20 20-3.5-3.5" />
+      </svg>
+      <input id="cmd-input" type="text" placeholder="输入模块名称或运维动作，例如：安全核查、备份、RBAC、作品..." autocomplete="off" />
+      <kbd>ESC</kbd>
+    </div>
+    <div id="cmd-list" class="cmd-list"></div>
+  </div>
+
+  <!-- 全局轻量通知栈 -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/admin/static/core.js?v=2.0.0" defer></script>
+  <script src="/admin/static/views_business.js?v=2.0.0" defer></script>
+  <script src="/admin/static/views_enterprise.js?v=2.0.0" defer></script>
+  <script src="/admin/static/app.js?v=2.0.0" defer></script>
 </body>
 </html>

@@ -255,6 +255,143 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     target_type TEXT NOT NULL,
     target_id TEXT NOT NULL,
     detail_json TEXT NOT NULL DEFAULT '{}',
+    client_ip TEXT NOT NULL DEFAULT '',
     created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at DESC);
+
+-- Enterprise SaaS: Multi-Organization / Tenant Directory
+CREATE TABLE IF NOT EXISTS organizations (
+    id TEXT PRIMARY KEY,
+    code TEXT NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'college',            -- university | college | enterprise
+    plan_tier TEXT NOT NULL DEFAULT 'standard',      -- standard | pro | enterprise
+    work_quota INTEGER NOT NULL DEFAULT 200,
+    member_quota INTEGER NOT NULL DEFAULT 500,
+    contact_name TEXT NOT NULL DEFAULT '',
+    contact_email TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'active',           -- active | suspended
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_orgs_status ON organizations(status, kind);
+
+-- Enterprise SaaS: Fine-Grained RBAC Admin Roles
+CREATE TABLE IF NOT EXISTS admin_roles (
+    code TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    permissions_json TEXT NOT NULL DEFAULT '[]',
+    is_system INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+);
+
+-- Security: Active JWT Sessions (for online session visibility & single-session kickout)
+CREATE TABLE IF NOT EXISTS user_sessions (
+    jti TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    client_ip TEXT NOT NULL DEFAULT '',
+    user_agent TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL,
+    last_seen_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL,
+    revoked_at INTEGER DEFAULT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_user ON user_sessions(user_id, revoked_at);
+
+-- Security: Authentication Events & Brute-Force Tracking
+CREATE TABLE IF NOT EXISTS login_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT NOT NULL,
+    user_id TEXT NOT NULL DEFAULT '',
+    client_ip TEXT NOT NULL DEFAULT '',
+    user_agent TEXT NOT NULL DEFAULT '',
+    success INTEGER NOT NULL DEFAULT 0,
+    reason TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_login_events_created ON login_events(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_login_events_user_ip ON login_events(username, client_ip, created_at DESC);
+
+-- Security: IP Allow / Deny Access Rules
+CREATE TABLE IF NOT EXISTS ip_rules (
+    id TEXT PRIMARY KEY,
+    ip_pattern TEXT NOT NULL,
+    rule_type TEXT NOT NULL DEFAULT 'deny',          -- deny | allow
+    scope TEXT NOT NULL DEFAULT 'all',               -- all | admin
+    reason TEXT NOT NULL DEFAULT '',
+    is_active INTEGER NOT NULL DEFAULT 1,
+    expires_at INTEGER DEFAULT NULL,
+    created_by TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ip_rules_active ON ip_rules(is_active, rule_type);
+
+-- Security: Programmatic API Keys (SHA-256 hash stored, show-once plaintext)
+CREATE TABLE IF NOT EXISTS api_keys (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    key_prefix TEXT NOT NULL,
+    key_hash TEXT NOT NULL UNIQUE,
+    scopes_json TEXT NOT NULL DEFAULT '[]',
+    status TEXT NOT NULL DEFAULT 'active',           -- active | revoked
+    created_by TEXT NOT NULL DEFAULT '',
+    last_used_at INTEGER DEFAULT NULL,
+    expires_at INTEGER DEFAULT NULL,
+    created_at INTEGER NOT NULL
+);
+
+-- Platform Config: Live System Settings & Feature Flags
+CREATE TABLE IF NOT EXISTS system_settings (
+    key TEXT PRIMARY KEY,
+    group_name TEXT NOT NULL DEFAULT 'general',
+    label TEXT NOT NULL,
+    value_json TEXT NOT NULL,
+    value_type TEXT NOT NULL DEFAULT 'string',       -- boolean | number | string | list
+    description TEXT NOT NULL DEFAULT '',
+    updated_by TEXT NOT NULL DEFAULT '',
+    updated_at INTEGER NOT NULL
+);
+
+-- Ops / SRE: Live Request Telemetry
+CREATE TABLE IF NOT EXISTS request_metrics (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    request_id TEXT NOT NULL DEFAULT '',
+    method TEXT NOT NULL,
+    path TEXT NOT NULL,
+    status_code INTEGER NOT NULL,
+    latency_ms REAL NOT NULL,
+    client_ip TEXT NOT NULL DEFAULT '',
+    user_id TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_req_metrics_created ON request_metrics(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_req_metrics_path ON request_metrics(path, created_at DESC);
+
+-- Ops / SRE: Scheduled Jobs & Run History
+CREATE TABLE IF NOT EXISTS ops_jobs (
+    job_key TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    schedule_expr TEXT NOT NULL DEFAULT 'manual',
+    description TEXT NOT NULL DEFAULT '',
+    enabled INTEGER NOT NULL DEFAULT 1,
+    last_run_at INTEGER DEFAULT NULL,
+    last_status TEXT NOT NULL DEFAULT 'idle',        -- idle | success | failed
+    last_duration_ms INTEGER NOT NULL DEFAULT 0,
+    last_summary TEXT NOT NULL DEFAULT '',
+    run_count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS ops_job_runs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    job_key TEXT NOT NULL REFERENCES ops_jobs(job_key) ON DELETE CASCADE,
+    trigger_by TEXT NOT NULL DEFAULT 'system',
+    status TEXT NOT NULL DEFAULT 'success',
+    duration_ms INTEGER NOT NULL DEFAULT 0,
+    summary TEXT NOT NULL DEFAULT '',
+    detail_json TEXT NOT NULL DEFAULT '{}',
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_job_runs_created ON ops_job_runs(created_at DESC);

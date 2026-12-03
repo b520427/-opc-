@@ -5,10 +5,10 @@ import json
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 
 from .. import config
-from ..database import get_conn, now_ms
+from ..database import escape_like, get_conn, get_setting, now_ms, record_audit
 from ..schemas import (
     MentorCandidateRequest,
     WorkCreateRequest,
@@ -16,7 +16,7 @@ from ..schemas import (
     WorkReviewRequest,
     WorkUpdateRequest,
 )
-from ..security import get_optional_user, require_user
+from ..security import get_client_ip, get_optional_user, require_active_user, require_mentor, require_user
 
 router = APIRouter(prefix="/api/v1", tags=["works-and-discovery"])
 
@@ -164,10 +164,10 @@ def home_feed(
 
 @router.get("/works")
 def list_works(
-    q: str = Query(default=""),
-    college: str = Query(default=""),
-    workType: str = Query(default=""),
-    taskScene: str = Query(default=""),
+    q: str = Query(default="", max_length=100),
+    college: str = Query(default="", max_length=48),
+    workType: str = Query(default="", max_length=24),
+    taskScene: str = Query(default="", max_length=48),
     sort: str = Query(default="hot", pattern="^(hot|rise|new)$"),
     days: int = Query(default=7),
     limit: int = Query(default=30, ge=1, le=100),
@@ -184,12 +184,15 @@ def list_works(
         clauses.append("work_type = ?")
         params.append(workType.strip())
     if taskScene.strip():
-        clauses.append("task_scene LIKE ?")
-        params.append(f"%{taskScene.strip()}%")
+        clauses.append("task_scene LIKE ? ESCAPE '\\'")
+        params.append(f"%{escape_like(taskScene.strip())}%")
     keyword = q.strip()
     if keyword:
-        like_kw = f"%{keyword}%"
-        clauses.append("(title LIKE ? OR short_desc LIKE ? OR description LIKE ? OR tags_json LIKE ? OR college LIKE ?)")
+        like_kw = f"%{escape_like(keyword)}%"
+        clauses.append(
+            "(title LIKE ? ESCAPE '\\' OR short_desc LIKE ? ESCAPE '\\' OR description LIKE ? ESCAPE '\\' "
+            "OR tags_json LIKE ? ESCAPE '\\' OR college LIKE ? ESCAPE '\\')"
+        )
         params.extend([like_kw, like_kw, like_kw, like_kw, like_kw])
 
     order_sql = {
@@ -205,6 +208,15 @@ def list_works(
                 "INSERT INTO search_history (user_id, keyword, created_at) VALUES (?, ?, ?)",
                 (viewer_id, keyword[:40], now_ms()),
             )
+            conn.execute(
+                """
+                DELETE FROM search_history
+                WHERE user_id = ? AND id NOT IN (
+                    SELECT id FROM search_history WHERE user_id = ? ORDER BY created_at DESC LIMIT 30
+                )
+                """,
+                (viewer_id, viewer_id),
+            )
         total = conn.execute(f"SELECT COUNT(*) FROM works WHERE {where_sql}", params).fetchone()[0]
         rows = conn.execute(
             f"SELECT * FROM works WHERE {where_sql} ORDER BY {order_sql} LIMIT ? OFFSET ?",
@@ -217,10 +229,11 @@ def list_works(
 
 @router.get("/search/hot")
 def search_hot(user: dict[str, Any] | None = Depends(get_optional_user)) -> dict[str, Any]:
-    hot_keywords = ["野外实习", "招新海报", "论文检索", "实验记录", "智能体", "排班助手"]
     history: list[str] = []
-    if user:
-        with get_conn() as conn:
+    with get_conn() as conn:
+        configured = get_setting(conn, "hot_keywords", ["野外实习", "招新海报", "论文检索", "实验记录", "智能体", "排班助手"])
+        hot_keywords = configured if isinstance(configured, list) and configured else ["野外实习", "招新海报", "论文检索", "实验记录", "智能体"]
+        if user:
             rows = conn.execute(
                 """
                 SELECT keyword FROM search_history
@@ -298,15 +311,15 @@ def get_work(work_id: str, user: dict[str, Any] | None = Depends(get_optional_us
 
 
 @router.post("/works", status_code=status.HTTP_201_CREATED)
-def create_work(payload: WorkCreateRequest, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
-    if user["status"] == "muted":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="账号当前处于禁言状态，无法发布作品")
-    if user["role"] == "student" and not user["student_verified"]:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="请先完成校园身份认证后再发布作品")
+def create_work(payload: WorkCreateRequest, user: dict[str, Any] = Depends(require_active_user)) -> dict[str, Any]:
     now = now_ms()
     work_id = f"w-{uuid.uuid4().hex[:10]}"
-    initial_status = "published" if user["role"] == "admin" else "pending"
     with get_conn() as conn:
+        student_cert_required = bool(get_setting(conn, "student_cert_required", True))
+        if student_cert_required and user["role"] == "student" and not user["student_verified"]:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="请先完成校园身份认证后再发布作品")
+        require_review = bool(get_setting(conn, "work_require_review", True))
+        initial_status = "published" if (user["role"] == "admin" or not require_review) else "pending"
         conn.execute(
             """
             INSERT INTO works (
@@ -353,7 +366,12 @@ def create_work(payload: WorkCreateRequest, user: dict[str, Any] = Depends(requi
 
 
 @router.patch("/works/{work_id}")
-def update_work(work_id: str, payload: WorkUpdateRequest, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def update_work(
+    work_id: str,
+    payload: WorkUpdateRequest,
+    request: Request,
+    user: dict[str, Any] = Depends(require_active_user),
+) -> dict[str, Any]:
     with get_conn() as conn:
         row = conn.execute("SELECT * FROM works WHERE id = ?", (work_id,)).fetchone()
         if not row:
@@ -378,8 +396,6 @@ def update_work(work_id: str, payload: WorkUpdateRequest, user: dict[str, Any] =
         for field_name, col_name in mapping.items():
             val = getattr(payload, field_name)
             if val is not None:
-                if field_name == "entryUrl" and not val.strip().startswith("https://"):
-                    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="体验地址必须为 HTTPS")
                 updates.append(f"{col_name} = ?")
                 values.append(val.strip())
         if payload.tags is not None:
@@ -388,6 +404,18 @@ def update_work(work_id: str, payload: WorkUpdateRequest, user: dict[str, Any] =
         if payload.exportAllowed is not None:
             updates.append("export_allowed = ?")
             values.append(1 if payload.exportAllowed else 0)
+        # Prevent moderation bypass when non-admin alters substantive fields on a published work
+        substantive_changed = any(
+            getattr(payload, f) is not None for f in ("title", "shortDesc", "description", "entryUrl", "coverUrl")
+        )
+        if (
+            user["role"] != "admin"
+            and row["status"] == "published"
+            and substantive_changed
+            and bool(get_setting(conn, "work_require_review", True))
+        ):
+            updates.append("status = ?")
+            values.append("pending")
         now = now_ms()
         if updates:
             updates.append("updated_at = ?")
@@ -399,13 +427,15 @@ def update_work(work_id: str, payload: WorkUpdateRequest, user: dict[str, Any] =
                     "INSERT INTO work_versions (work_id, version, changelog, created_at) VALUES (?, ?, ?, ?)",
                     (work_id, payload.version.strip(), (payload.changelog or "版本更新").strip(), now),
                 )
+            if user["role"] == "admin" and row["author_id"] != user["id"]:
+                record_audit(conn, user["id"], "work.admin_edit", "work", work_id, {"fields": list(updates)}, client_ip=get_client_ip(request))
         updated = conn.execute("SELECT * FROM works WHERE id = ?", (work_id,)).fetchone()
         work = _format_work(conn, updated, user["id"])
     return {"work": work}
 
 
 @router.delete("/works/{work_id}")
-def delete_work(work_id: str, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def delete_work(work_id: str, request: Request, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     with get_conn() as conn:
         row = conn.execute("SELECT author_id FROM works WHERE id = ?", (work_id,)).fetchone()
         if not row:
@@ -413,13 +443,15 @@ def delete_work(work_id: str, user: dict[str, Any] = Depends(require_user)) -> d
         if row["author_id"] != user["id"] and user["role"] != "admin":
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="无权删除此作品")
         conn.execute("DELETE FROM works WHERE id = ?", (work_id,))
+        if user["role"] == "admin" and row["author_id"] != user["id"]:
+            record_audit(conn, user["id"], "work.admin_delete", "work", work_id, {"authorId": row["author_id"]}, client_ip=get_client_ip(request))
     return {"ok": True}
 
 
 @router.post("/works/{work_id}/like")
 def toggle_work_like(work_id: str, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM works WHERE id = ?", (work_id,)).fetchone():
+        if not conn.execute("SELECT 1 FROM works WHERE id = ? AND status = 'published'", (work_id,)).fetchone():
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="作品不存在")
         exists = conn.execute("SELECT 1 FROM work_likes WHERE work_id = ? AND user_id = ?", (work_id, user["id"])).fetchone()
         if exists:
@@ -435,7 +467,7 @@ def toggle_work_like(work_id: str, user: dict[str, Any] = Depends(require_user))
 @router.post("/works/{work_id}/save")
 def toggle_work_save(work_id: str, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM works WHERE id = ?", (work_id,)).fetchone():
+        if not conn.execute("SELECT 1 FROM works WHERE id = ? AND status = 'published'", (work_id,)).fetchone():
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="作品不存在")
         exists = conn.execute("SELECT 1 FROM work_saves WHERE work_id = ? AND user_id = ?", (work_id, user["id"])).fetchone()
         if exists:
@@ -452,12 +484,20 @@ def toggle_work_save(work_id: str, user: dict[str, Any] = Depends(require_user))
 def record_work_trial(work_id: str, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
     now = now_ms()
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM works WHERE id = ?", (work_id,)).fetchone():
+        if not conn.execute("SELECT 1 FROM works WHERE id = ? AND status = 'published'", (work_id,)).fetchone():
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="作品不存在")
-        existing = conn.execute("SELECT id, trial_count FROM work_trials WHERE work_id = ? AND user_id = ?", (work_id, user["id"])).fetchone()
+        existing = conn.execute(
+            "SELECT id, trial_count, last_tried_at FROM work_trials WHERE work_id = ? AND user_id = ?",
+            (work_id, user["id"]),
+        ).fetchone()
         if existing:
-            conn.execute("UPDATE work_trials SET trial_count = trial_count + 1, last_tried_at = ? WHERE id = ?", (now, existing["id"]))
-            conn.execute("UPDATE works SET reuse_7d = reuse_7d + 1, repeat_30d = repeat_30d + 1 WHERE id = ?", (work_id,))
+            cooldown_passed = (now - int(existing["last_tried_at"])) >= 60_000
+            conn.execute(
+                "UPDATE work_trials SET trial_count = trial_count + ?, last_tried_at = ? WHERE id = ?",
+                (1 if cooldown_passed else 0, now, existing["id"]),
+            )
+            if cooldown_passed:
+                conn.execute("UPDATE works SET reuse_7d = reuse_7d + 1, repeat_30d = repeat_30d + 1 WHERE id = ?", (work_id,))
         else:
             conn.execute("INSERT INTO work_trials (work_id, user_id, trial_count, last_tried_at) VALUES (?, ?, 1, ?)", (work_id, user["id"], now))
             conn.execute("UPDATE works SET heat_7d = heat_7d + 1, users_30d = users_30d + 1 WHERE id = ?", (work_id,))
@@ -465,10 +505,10 @@ def record_work_trial(work_id: str, user: dict[str, Any] = Depends(require_user)
 
 
 @router.post("/works/{work_id}/reviews")
-def submit_work_review(work_id: str, payload: WorkReviewRequest, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def submit_work_review(work_id: str, payload: WorkReviewRequest, user: dict[str, Any] = Depends(require_active_user)) -> dict[str, Any]:
     now = now_ms()
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM works WHERE id = ?", (work_id,)).fetchone():
+        if not conn.execute("SELECT 1 FROM works WHERE id = ? AND status = 'published'", (work_id,)).fetchone():
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="作品不存在")
         conn.execute(
             """
@@ -487,10 +527,10 @@ def submit_work_review(work_id: str, payload: WorkReviewRequest, user: dict[str,
 
 
 @router.post("/works/{work_id}/feedback", status_code=status.HTTP_201_CREATED)
-def submit_work_feedback(work_id: str, payload: WorkFeedbackRequest, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def submit_work_feedback(work_id: str, payload: WorkFeedbackRequest, user: dict[str, Any] = Depends(require_active_user)) -> dict[str, Any]:
     now = now_ms()
     with get_conn() as conn:
-        row = conn.execute("SELECT version FROM works WHERE id = ?", (work_id,)).fetchone()
+        row = conn.execute("SELECT version FROM works WHERE id = ? AND status = 'published'", (work_id,)).fetchone()
         if not row:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="作品不存在")
         cur = conn.execute(
@@ -504,17 +544,17 @@ def submit_work_feedback(work_id: str, payload: WorkFeedbackRequest, user: dict[
 
 
 @router.get("/mentors/candidates")
-def list_mentor_candidates(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def list_mentor_candidates(user: dict[str, Any] = Depends(require_mentor)) -> dict[str, Any]:
     with get_conn() as conn:
         rows = conn.execute(
             """
             SELECT mc.*, w.title, w.college, w.work_type, w.version, w.cover_key, w.cover_url, w.export_allowed
             FROM mentor_candidates mc
             JOIN works w ON w.id = mc.work_id
-            WHERE mc.mentor_id = ?
+            WHERE mc.mentor_id = ? AND (w.status = 'published' OR ? = 'admin')
             ORDER BY mc.updated_at DESC
             """,
-            (user["id"],),
+            (user["id"], user["role"]),
         ).fetchall()
     return {"items": [dict(r) for r in rows]}
 
@@ -523,11 +563,12 @@ def list_mentor_candidates(user: dict[str, Any] = Depends(require_user)) -> dict
 def upsert_mentor_candidate(
     work_id: str,
     payload: MentorCandidateRequest,
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(require_mentor),
 ) -> dict[str, Any]:
     now = now_ms()
     with get_conn() as conn:
-        if not conn.execute("SELECT 1 FROM works WHERE id = ?", (work_id,)).fetchone():
+        work_row = conn.execute("SELECT status FROM works WHERE id = ?", (work_id,)).fetchone()
+        if not work_row or (work_row["status"] != "published" and user["role"] != "admin"):
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="作品不存在")
         conn.execute(
             """
@@ -542,7 +583,7 @@ def upsert_mentor_candidate(
 
 
 @router.delete("/mentors/candidates/{work_id}")
-def remove_mentor_candidate(work_id: str, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def remove_mentor_candidate(work_id: str, user: dict[str, Any] = Depends(require_mentor)) -> dict[str, Any]:
     with get_conn() as conn:
         conn.execute("DELETE FROM mentor_candidates WHERE mentor_id = ? AND work_id = ?", (user["id"], work_id))
     return {"ok": True}

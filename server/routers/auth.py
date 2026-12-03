@@ -2,18 +2,24 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 import uuid
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 
-from ..database import get_conn, now_ms
+from ..database import get_conn, get_setting, now_ms, record_audit
 from ..schemas import ChangePasswordRequest, LoginRequest, ProfileUpdateRequest, RegisterRequest
 from ..security import (
-    create_access_token,
+    check_login_lockout,
+    get_client_ip,
     hash_password,
+    issue_session_token,
+    record_login_event,
+    require_active_user,
     require_user,
     serialize_user,
+    verify_dummy_password,
     verify_password,
 )
 
@@ -21,69 +27,123 @@ router = APIRouter(prefix="/api/v1", tags=["auth-and-profile"])
 
 
 @router.post("/auth/register", status_code=status.HTTP_201_CREATED)
-def register(payload: RegisterRequest) -> dict[str, Any]:
+def register(payload: RegisterRequest, request: Request) -> dict[str, Any]:
     username = payload.username.strip().lower()
     now = now_ms()
     user_id = f"u-{uuid.uuid4().hex[:10]}"
     pw_hash = hash_password(payload.password)
     initial = payload.name.strip()[0]
+    client_ip = get_client_ip(request)
+    ua = request.headers.get("user-agent", "")
 
     with get_conn() as conn:
+        if not bool(get_setting(conn, "registration_enabled", True)):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="平台当前已关闭新用户自助注册")
         exists = conn.execute("SELECT 1 FROM users WHERE lower(username) = ?", (username,)).fetchone()
         if exists:
             raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="用户名已存在")
-        conn.execute(
-            """
-            INSERT INTO users (
-                id, username, password_hash, name, initial, role, school, bio,
-                avatar_color, avatar_url, student_verified, verified_badge, verified_label,
-                status, token_version, created_at, updated_at
-            ) VALUES (?, ?, ?, ?, ?, 'student', ?, '', '#2d9bf8', '', 0, 'none', '', 'active', 1, ?, ?)
-            """,
-            (user_id, username, pw_hash, payload.name.strip(), initial, payload.school.strip(), now, now),
-        )
+        org_row = conn.execute("SELECT id FROM organizations WHERE name = ?", (payload.school.strip(),)).fetchone()
+        org_id = org_row["id"] if org_row else "org-info"
+        try:
+            conn.execute(
+                """
+                INSERT INTO users (
+                    id, username, password_hash, name, initial, role, admin_role, org_id, school, bio,
+                    avatar_color, avatar_url, student_verified, verified_badge, verified_label,
+                    status, token_version, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, 'student', '', ?, ?, '', '#2d9bf8', '', 0, 'none', '', 'active', 1, ?, ?)
+                """,
+                (user_id, username, pw_hash, payload.name.strip(), initial, org_id, payload.school.strip(), now, now),
+            )
+        except sqlite3.IntegrityError:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="用户名已存在") from None
+        row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+        token = issue_session_token(conn, row, client_ip=client_ip, user_agent=ua)
+        record_login_event(conn, username, user_id, client_ip, ua, True, "register_auto_login")
         row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
 
-    token = create_access_token(user_id, "student", 1)
     return {"accessToken": token, "tokenType": "Bearer", "user": serialize_user(row, include_private=True)}
 
 
 @router.post("/auth/login")
-def login(payload: LoginRequest) -> dict[str, Any]:
+def login(payload: LoginRequest, request: Request) -> dict[str, Any]:
     username = payload.username.strip().lower()
+    client_ip = get_client_ip(request)
+    ua = request.headers.get("user-agent", "")
+    error_status: int | None = None
+    error_detail = ""
     with get_conn() as conn:
-        row = conn.execute("SELECT * FROM users WHERE lower(username) = ?", (username,)).fetchone()
-    if not row or not verify_password(payload.password, row["password_hash"]):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="用户名或密码错误")
-    if row["status"] == "banned":
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="账号已被封禁")
-    token = create_access_token(row["id"], row["role"], int(row["token_version"]))
+        locked, wait_sec = check_login_lockout(conn, username, client_ip)
+        if locked:
+            record_login_event(conn, username, "", client_ip, ua, False, f"locked_{wait_sec}s")
+            error_status = status.HTTP_429_TOO_MANY_REQUESTS
+            error_detail = f"连续登录失败次数过多，请 {wait_sec} 秒后重试或联系管理员解锁"
+        else:
+            row = conn.execute("SELECT * FROM users WHERE lower(username) = ?", (username,)).fetchone()
+            if not row:
+                verify_dummy_password(payload.password)
+                record_login_event(conn, username, "", client_ip, ua, False, "unknown_user")
+                error_status = status.HTTP_401_UNAUTHORIZED
+                error_detail = "用户名或密码错误"
+            elif not verify_password(payload.password, row["password_hash"]):
+                record_login_event(conn, username, row["id"], client_ip, ua, False, "invalid_password")
+                error_status = status.HTTP_401_UNAUTHORIZED
+                error_detail = "用户名或密码错误"
+            elif row["status"] == "banned":
+                record_login_event(conn, username, row["id"], client_ip, ua, False, "account_banned")
+                error_status = status.HTTP_403_FORBIDDEN
+                error_detail = "账号已被封禁"
+            else:
+                token = issue_session_token(conn, row, client_ip=client_ip, user_agent=ua)
+                record_login_event(conn, username, row["id"], client_ip, ua, True, "password_login")
+                row = conn.execute("SELECT * FROM users WHERE id = ?", (row["id"],)).fetchone()
+    if error_status is not None:
+        raise HTTPException(status_code=error_status, detail=error_detail)
     return {"accessToken": token, "tokenType": "Bearer", "user": serialize_user(row, include_private=True)}
 
 
 @router.post("/auth/logout")
-def logout(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def logout(request: Request, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+    now = now_ms()
     with get_conn() as conn:
         conn.execute(
             "UPDATE users SET token_version = token_version + 1, updated_at = ? WHERE id = ?",
-            (now_ms(), user["id"]),
+            (now, user["id"]),
         )
+        conn.execute(
+            "UPDATE user_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL",
+            (now, user["id"]),
+        )
+        if user["role"] == "admin":
+            record_audit(conn, user["id"], "auth.logout", "user", user["id"], {}, client_ip=get_client_ip(request))
     return {"ok": True}
 
 
 @router.post("/auth/change-password")
-def change_password(payload: ChangePasswordRequest, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def change_password(
+    payload: ChangePasswordRequest,
+    request: Request,
+    user: dict[str, Any] = Depends(require_user),
+) -> dict[str, Any]:
     if not verify_password(payload.oldPassword, user["password_hash"]):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="当前密码不正确")
     new_hash = hash_password(payload.newPassword)
     now = now_ms()
+    client_ip = get_client_ip(request)
+    ua = request.headers.get("user-agent", "")
     with get_conn() as conn:
         conn.execute(
             "UPDATE users SET password_hash = ?, token_version = token_version + 1, updated_at = ? WHERE id = ?",
             (new_hash, now, user["id"]),
         )
+        conn.execute(
+            "UPDATE user_sessions SET revoked_at = ? WHERE user_id = ? AND revoked_at IS NULL",
+            (now, user["id"]),
+        )
         row = conn.execute("SELECT * FROM users WHERE id = ?", (user["id"],)).fetchone()
-    new_token = create_access_token(row["id"], row["role"], int(row["token_version"]))
+        new_token = issue_session_token(conn, row, client_ip=client_ip, user_agent=ua)
+        if user["role"] == "admin":
+            record_audit(conn, user["id"], "auth.change_password", "user", user["id"], {}, client_ip=client_ip)
     return {"ok": True, "accessToken": new_token, "tokenType": "Bearer"}
 
 
@@ -93,7 +153,7 @@ def get_me(user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
 
 
 @router.patch("/me")
-def update_me(payload: ProfileUpdateRequest, user: dict[str, Any] = Depends(require_user)) -> dict[str, Any]:
+def update_me(payload: ProfileUpdateRequest, user: dict[str, Any] = Depends(require_active_user)) -> dict[str, Any]:
     fields: list[str] = []
     values: list[Any] = []
     if payload.name is not None:

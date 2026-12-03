@@ -7,8 +7,8 @@
 | 目录 | 定位与职责 | 当前状态 |
 | --- | --- | --- |
 | `ui/` 与 `灵感星球-首页预览.html` | **移动端 App 视觉与交互基准原型**。保持原样冻结，不改作桌面网页，也不作为 WebView 套壳产物发布。 | 已定稿，冻结保留 |
-| `server/` | **统一后端 API 服务**（FastAPI + SQLite WAL + HS256 JWT + RBAC + 审计日志）。为所有端提供一致的数据模型与业务规则。 | 已实现并验证 |
-| `admin/` | **商业级运营管理后台 SPA**（由 `server/` 托管于 `/admin`）。负责审核、认证、公告、社区风控与审计。 | 已实现并验证 |
+| `server/` | **企业级 SaaS 统一后端 API 服务 v2.0**（FastAPI + SQLite WAL 31 表 + HS256 JWT/jti + 17 项细粒度 RBAC + SRE 遥测与热备 + 全端口安全核查）。 | 已实现并通过 18/18 测试 |
+| `admin/` | **企业级 SaaS 运营管理后台 SPA v2.0**（托管于 `/admin`，对标 Arco/Vben Pro，零内联脚本 CSP 合规，5 大域 15 个核心模块）。 | 已实现并通过 E2E 验收 |
 | `android-app/` *(下一阶段)* | **纯原生 Android 客户端**（Kotlin + Jetpack Compose + Retrofit/OkHttp），严格**不使用 WebView 嵌套网页**，按 `ui/` 定稿视觉 1:1 原生实现并直连 `/api/v1/*`。 | 待启动开发 |
 | `web/` *(后续阶段)* | **独立重构的桌面端 Web 应用**。重新设计宽屏信息架构与多栏交互，不复用移动端竖屏原型布局。 | 规划中 |
 
@@ -17,24 +17,24 @@
 ## 2. 总体数据流与权限模型
 
 ```text
-  [原生 Android App]          [独立桌面 Web 端]          [运营管理后台 /admin]
-  (Kotlin / Compose)           (桌面重构前端)             (admin/ 商业级 SPA)
+  [原生 Android App]          [独立桌面 Web 端]          [企业级 SaaS 后台 /admin]
+  (Kotlin / Compose)           (桌面重构前端)            (admin/ 5 大域 15 模块 SPA)
           \                         |                         /
            +------------------------+------------------------+
-                                    | HTTPS JSON + Bearer JWT
+                                    | HTTPS JSON + Bearer JWT (HS256 + jti)
                                     v
-                 +-------------------------------------+
-                 |   server/ FastAPI 统一 RESTful API   |
-                 |  /api/v1/auth   /api/v1/home/feed   |
-                 |  /api/v1/works  /api/v1/posts       |
-                 |  /api/v1/messages /api/v1/admin/*   |
-                 +-------------------------------------+
+                 +-----------------------------------------+
+                 |  server/ FastAPI 企业级统一 API (103 路由) |
+                 |  安全中间件: 限流 / IP规则 / 安全头 / 遥测 |
+                 |  业务域: auth / home / works / posts / im |
+                 |  管理域: 运营 / BI / 组织 / RBAC / SRE / 安全 |
+                 +-----------------------------------------+
                                     |
                                     v
-                 +-------------------------------------+
-                 | SQLite (WAL, FK=ON) + server/uploads |
-                 | 21 张规范化业务表 + 不可变审计日志     |
-                 +-------------------------------------+
+                 +-----------------------------------------+
+                 | SQLite (WAL, FK=ON) + 热备 + 沙箱 uploads |
+                 | 31 张规范化表（含租户/RBAC/会话/遥测/作业）|
+                 +-----------------------------------------+
 ```
 
 ### 关键业务铁律（前后端一致）
@@ -43,10 +43,24 @@
    - **学生基础认证（`kind = "student"`）**：审批通过后设置 `student_verified = 1`，用于解锁发布作品权限，**绝不授予官方蓝标**（`verified_badge` 保持 `'none'`）。
    - **高校/企业官方认证（`kind = "school" | "company"`）**：审批通过后设置 `verified_badge` 与 `verified_label`（如 `河北地质大学`），在作品、评论与私信列表展示蓝标与机构名。
 2. **认证与会话安全**：
-   - 密码使用 PBKDF2-SHA256（120,000 次迭代 + 随机盐）。
-   - JWT 载荷内含 `token_version`，登出、修改密码或后台封禁账号时自增 `token_version`，旧令牌立即失效。
+   - 密码使用 PBKDF2-HMAC-SHA256（260,000 次迭代 + 随机盐），并针对未知用户名执行恒定时间哑哈希校验防用户枚举。
+   - JWT 严格校验 `alg/typ/iss/aud/token_version` 与数据库活跃会话 `jti`，支持单设备强踢与全端即时失效；登录接口内置 5 次失败自动锁定。
 3. **无“输入示例/预期输出”冗余字段**：
    - 作品接口已去除冗余的 `输入样例` / `预期输出` 契约，聚焦作品简介、体验地址、版本记录、评分与复测反馈。
+
+## 2.1 企业级 SaaS 运营后台 (`admin/`) 模块划分
+
+后台前端模块化拆分为 `index.html`、`styles.css`、`core.js`、`views_business.js`、`views_enterprise.js`、`app.js`，支持可折叠导航、多标签工作区、3 档密度切换、`Ctrl+K` 全局命令面板与动态权限裁剪，覆盖 **5 大管理域共 15 个功能视图**：
+
+| 管理域 | 视图模块 | 核心能力 |
+| --- | --- | --- |
+| 概览与数据 | `dashboard`（工作台总览）、`analytics`（BI 数据分析） | 核心 KPI 趋势、学院/分类分布、活跃漏斗、CSV 导出（含公式注入防护） |
+| 内容与运营 | `works`、`certifications`、`community`、`announcements`、`governance` | 作品审核与右侧详情抽屉、学生/官方蓝标分流审批、帖子/评论双 Tab 治理、首页公告轮播配置、举报联动下架与意见回复 |
+| 组织与权限 | `organizations`、`users`、`rbac` | 高校/院系/企业多租户组织与配额、用户 360° 抽屉与强踢/重置密码、17 项细粒度 RBAC 权限矩阵配置 |
+| 系统运维 SRE | `ops`（服务监控与遥测）、`ops_db_jobs`（数据库备份与作业） | 24h 请求吞吐与 P50/P95/P99 延迟、慢接口 Top 10、实时请求流、SQLite 在线热备份与安全下载、WAL 压缩与 5 项运维作业手动触发 |
+| 安全与配置 | `security`（端口与安全核查）、`settings`（系统参数与开关）、`audit`（不可变审计日志） | 103 端点鉴权与本机端口实时实扫、登录风控解锁、在线会话踢出、IP/CIDR 规则与 API Key 签发、运行期维护/注册开关、审计 JSON 抽屉与导出 |
+
+> 安全审计明细、全端口核查结论及生产上线 Checklist 见 `docs/SECURITY_AUDIT.md`。
 
 ## 3. 原生 Android App 开发蓝图（非 WebView）
 

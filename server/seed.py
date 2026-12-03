@@ -18,13 +18,19 @@ def _date_to_ms(date_str: str) -> int:
 
 
 def seed_if_empty() -> None:
+    if config.ENABLE_DEMO_SEED:
+        _seed_demo_domain()
+    seed_enterprise_defaults()
+
+
+def _seed_demo_domain() -> None:
     with get_conn() as conn:
         count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
         if count > 0:
             return
 
         now = now_ms()
-        admin_pw = hash_password("admin123456")
+        admin_pw = hash_password(config.ADMIN_INIT_PASSWORD)
         demo_pw = hash_password("student123")
 
         # 1. Core admin + demo student ("小满")
@@ -342,3 +348,142 @@ def seed_if_empty() -> None:
             """,
             (now - 4 * 3600_000,),
         )
+
+
+def seed_enterprise_defaults() -> None:
+    """Idempotently populate enterprise SaaS roles, organizations, settings, and ops jobs."""
+    now = now_ms()
+    with get_conn() as conn:
+        # 1. Admin RBAC roles
+        for role in config.DEFAULT_ADMIN_ROLES:
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO admin_roles (code, name, description, permissions_json, is_system, created_at, updated_at)
+                VALUES (?, ?, ?, ?, 1, ?, ?)
+                """,
+                (
+                    role["code"],
+                    role["name"],
+                    role["description"],
+                    json.dumps(role["permissions"], ensure_ascii=False),
+                    now,
+                    now,
+                ),
+            )
+        # Ensure default admin belongs to super_admin
+        conn.execute(
+            "UPDATE users SET admin_role = 'super_admin' WHERE role = 'admin' AND (admin_role = '' OR admin_role IS NULL)"
+        )
+
+        # Optional scoped demo staff accounts (only if demo seed is enabled)
+        if config.ENABLE_DEMO_SEED:
+            staff_seeds = [
+                (
+                    "staff-auditor",
+                    "auditor",
+                    hash_password("Audit@2026"),
+                    "内容审核专员",
+                    "审",
+                    "admin",
+                    "content_auditor",
+                    "河北地质大学 · 内容审核组",
+                    "负责作品与校园身份认证审核、社区内容治理。",
+                    "#0ea5e9",
+                ),
+                (
+                    "staff-ops",
+                    "ops",
+                    hash_password("Ops@2026"),
+                    "平台运维工程师",
+                    "维",
+                    "admin",
+                    "ops_engineer",
+                    "河北地质大学 · SRE 运维组",
+                    "负责后端性能遥测、数据库备份维护与全端口安全核查。",
+                    "#334155",
+                ),
+            ]
+            for uid, uname, pwh, name, init, role, arole, school, bio, color in staff_seeds:
+                conn.execute(
+                    """
+                    INSERT OR IGNORE INTO users (
+                        id, username, password_hash, name, initial, role, admin_role, school, bio,
+                        avatar_color, avatar_url, student_verified, verified_badge, verified_label,
+                        status, token_version, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', 1, 'school', '平台运营', 'active', 1, ?, ?)
+                    """,
+                    (uid, uname, pwh, name, init, role, arole, school, bio, color, now - 15 * 86400_000, now),
+                )
+
+        # 2. Organizations / Tenants
+        orgs = [
+            ("org-hgu", "HGU-ROOT", "河北地质大学", "university", "enterprise", 2000, 10000, "OPC 运营中心", "opc@hgu.edu.cn", "active"),
+            ("org-geo", "HGU-GEO", "地球科学学院", "college", "pro", 400, 1200, "赵老师", "geo@hgu.edu.cn", "active"),
+            ("org-info", "HGU-INFO", "信息工程学院", "college", "pro", 600, 2000, "信息学院教研室", "info@hgu.edu.cn", "active"),
+            ("org-art", "HGU-ART", "艺术学院", "college", "standard", 300, 900, "艺术视觉中心", "art@hgu.edu.cn", "active"),
+            ("org-mgmt", "HGU-MGMT", "管理学院", "college", "standard", 300, 1100, "管理案例中心", "mgmt@hgu.edu.cn", "active"),
+            ("org-gem", "HGU-GEM", "宝石与材料学院", "college", "pro", 350, 1000, "宝石鉴定实验室", "gem@hgu.edu.cn", "active"),
+            ("org-ent", "OPC-ENT-01", "产教融合 AI 企业联盟", "enterprise", "enterprise", 500, 800, "校企协同办", "partner@opc-planet.cn", "active"),
+        ]
+        for oid, code, name, kind, tier, wq, mq, cname, cemail, st in orgs:
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO organizations (
+                    id, code, name, kind, plan_tier, work_quota, member_quota, contact_name, contact_email, status, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (oid, code, name, kind, tier, wq, mq, cname, cemail, st, now - 25 * 86400_000, now),
+            )
+        # Bind existing users to organizations by school name where unset
+        org_map = {name: oid for oid, _c, name, *_rest in orgs}
+        users_without_org = conn.execute("SELECT id, school, role FROM users WHERE org_id = '' OR org_id IS NULL").fetchall()
+        for u in users_without_org:
+            school = (u["school"] or "").strip()
+            matched_org = org_map.get(school)
+            if not matched_org:
+                if "河北地质大学" in school:
+                    matched_org = "org-hgu"
+                elif u["role"] == "enterprise":
+                    matched_org = "org-ent"
+                else:
+                    matched_org = "org-info"
+            conn.execute("UPDATE users SET org_id = ? WHERE id = ?", (matched_org, u["id"]))
+
+        # 3. System Settings & Feature Flags
+        settings = [
+            ("site_name", "general", "平台名称", "灵感星球 · 见作", "string", "展示在多端与管理后台标题中的品牌名称"),
+            ("registration_enabled", "access", "开放新用户注册", True, "boolean", "关闭后 /api/v1/auth/register 将拒绝新用户自助注册"),
+            ("work_require_review", "content", "作品发布强制审核", True, "boolean", "开启后非管理员发布或编辑作品均需进入待审核队列"),
+            ("student_cert_required", "content", "学生发作品需先完成身份认证", True, "boolean", "学生须通过无蓝标校园身份认证才可发布作品"),
+            ("maintenance_mode", "ops", "平台维护模式", False, "boolean", "开启后普通用户端只读/维护提示，管理后台与健康检查保持可用"),
+            ("login_max_failures", "security", "登录连续失败锁定阈值", 5, "number", "同一账号+IP在锁定期内连续失败达到该次数将触发自动锁定"),
+            ("login_lockout_seconds", "security", "登录失败锁定时长（秒）", 900, "number", "触发暴力破解防护后的自动解锁冷却秒数"),
+            ("max_upload_mb", "ops", "单张图片上传上限（MB）", 5, "number", "上传接口魔数校验与体积拦截上限"),
+            ("banner_autoplay_sec", "general", "App 首页公告轮播间隔（秒）", 5, "number", "同步下发给原生 Android App 的公告切换周期"),
+            ("hot_keywords", "content", "首页热搜推荐词", ["智能体", "地质识别", "招新海报", "论文助手", "原生安卓"], "list", "搜索页热门推荐标签"),
+        ]
+        for key, grp, label, val, vtype, desc in settings:
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO system_settings (key, group_name, label, value_json, value_type, description, updated_by, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, 'system', ?)
+                """,
+                (key, grp, label, json.dumps(val, ensure_ascii=False), vtype, desc, now),
+            )
+
+        # 4. Scheduled Ops Jobs Registry
+        jobs = [
+            ("db_hot_backup", "SQLite 在线热备份", "0 3 * * *", "使用 sqlite3.backup 在线创建一致快照至 server/data/backups/，不阻塞读写。"),
+            ("db_wal_checkpoint", "WAL 日志压缩与完整性校验", "30 3 * * *", "执行 PRAGMA wal_checkpoint(TRUNCATE) 与 PRAGMA integrity_check 检查存储健康。"),
+            ("session_cleanup", "过期会话与历史遥测清理", "0 */6 * * *", "清理过期超过 7 天的已吊销会话与 30 天前的请求明细，控制数据库体积。"),
+            ("heat_recalculate", "作品热度与排行榜重算", "*/30 * * * *", "依据真实点赞、收藏与试用记录校验并刷新作品 7 日热度指标。"),
+            ("security_self_audit", "全端口与路由安全巡检", "0 */4 * * *", "自动扫描 FastAPI 全部注册路由的鉴权覆盖率、CORS、安全头与本机端口绑定状态。"),
+        ]
+        for jkey, jname, sched, desc in jobs:
+            conn.execute(
+                """
+                INSERT OR IGNORE INTO ops_jobs (job_key, name, schedule_expr, description, enabled, last_status, last_duration_ms, last_summary, run_count)
+                VALUES (?, ?, ?, ?, 1, 'idle', 0, '尚未运行，可点击立即执行', 0)
+                """,
+                (jkey, jname, sched, desc),
+            )
