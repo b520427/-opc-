@@ -62,7 +62,9 @@
 
 > 安全审计明细、全端口核查结论及生产上线 Checklist 见 `docs/SECURITY_AUDIT.md`。
 
-## 3. 原生 Android App 开发蓝图（非 WebView）
+## 3. 原生 Android App 实现（纯 Kotlin + Jetpack Compose，非 WebView）
+
+纯原生 Android 客户端已落地于 `android-app/`（零 `WebView`），并已通过 `gradlew.bat testDebugUnitTest assembleDebug` 打包与全接口联调验收。
 
 本机已核验的 Android 原生构建工具链：
 
@@ -70,11 +72,11 @@
 - **Android SDK 34**：`E:/android-sdk/platforms/android-34/android.jar`、`build-tools/34.0.0`
 - **ADB**：`E:\platform-tools-latest-windows\platform-tools\adb.exe`
 
-后续创建 `android-app/` 时采用纯原生架构：
+当前 `android-app/` 纯原生架构实现：
 
-- **UI 层**：Jetpack Compose + Material 3 定制主题（对齐 `ui/` 的天空蓝 `#2F7CF6`、通透浅色卡片、底部悬浮 Dock、3D 吉祥物 PNG 资源与动效）。
-- **网络与状态层**：Retrofit 2 + OkHttp 4（自动注入 `Authorization: Bearer <token>` 拦截器）+ Kotlinx Serialization + StateFlow / ViewModel。
-- **本地存储**：DataStore Preferences（令牌与轻量偏好）+ Room（离线草稿箱与浏览缓存）。
+- **UI 层**：Jetpack Compose + Material 3 定制主题（`ui/theme/Theme.kt`），1:1 对齐冻结版 App 视觉（天空蓝光晕 `#236CF6`、通透浅色卡片、弧形中部凸起 `+` 悬浮 Dock、动态火苗 3 秒热议轮播、5 秒公告轮播与 43 项原生 WebP 3D 吉祥物/图标/封面资产）。
+- **网络与状态层**：`PlanetApiClient`（OkHttp `4.12.0` + Bearer JWT + Multipart 图片上传 + Gson `2.11.0`）+ `PlanetViewModel`（`StateFlow` + 二级页返回栈与搜索筛选保活）。
+- **本地存储**：`SessionStore`（令牌、可切换后端服务地址、搜索历史、发布作品与发帖本地草稿箱自动持久化）。
 - **页面模块与 API 映射**：
   - 首页（推荐 / 最新 / 排行 + 公告轮播 + 热议滚动）：`GET /api/v1/home/feed`
   - 广场与搜索：`GET /api/v1/works`、`GET /api/v1/search/hot`
@@ -83,6 +85,7 @@
   - 私信会话与已读同步：`GET /api/v1/messages/threads`、`GET/POST /api/v1/messages/threads/{peer_id}`
   - 个人中心与货架：`GET /api/v1/me/overview`、`GET /api/v1/me/shelf/{works|articles|liked|saved|recent}`
   - 发布作品/文章与图片上传：`POST /api/v1/uploads`、`POST /api/v1/works`、`POST /api/v1/posts`
+  - 构建与真机/模拟器联调指南见 `android-app/README.md`。
 
 ## 4. 独立桌面 Web 端重构方向（后续阶段）
 
